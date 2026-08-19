@@ -1,0 +1,1170 @@
+{
+  "schema_version": 1,
+  "site_id": "fsaherc.ucm-2026-herc-rover-gallery",
+  "last_reviewed": "2026-08-19",
+  "scope": "This is a research roster assembled from public, attributable sources. It is not an official registration list. It includes the 19 people individually named as team members by student team lead Joseph Arnold and the three named advisers. Arnold also thanked unnamed ENGT 4221 students, so the public roster may be incomplete. Use these names only for manual, source-backed identification. Do not infer identities from faces, private accounts, follower lists, or reactions. Private Instagram posts and stories were not inspected.",
+  "people": [
+    {
+      "id": "aaron-schilli",
+      "display_name": "Aaron Schilli",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Schilli as a 2026 team member. One Chandrika Mani Krista post includes him among fellow mentors, while her celebration post groups him with teammates; no narrower engineering assignment is public.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Described as a fellow mentor in one team-member post",
+          "confidence": "partial",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/aaron-schilli-b270ba253",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold and Krista."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Mentor and teammate wording."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "angel-munguia-vargas",
+      "display_name": "Angel Munguia Vargas",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Munguia Vargas as a 2026 team member. No narrower public engineering assignment was found.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/angel-munguia-vargas-111a742ba",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "ariel-lyons",
+      "display_name": "Ariel Lyons",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Lyons as a 2026 team member. Krista includes Lyons in a four-person pilot group, but UCM Magazine names Morgan Draper and Hunter Nelson as the two competition drivers.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Member of the four-person pilot group",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/ariel-lyons-43b871389",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Included in the four-person pilot group."
+        },
+        {
+          "label": "UCM Magazine, Spring 2026, printed page 32",
+          "url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "supports": "Identifies the published two-person competition driver pair."
+        }
+      ],
+      "notes": [
+        "Do not label Lyons as one of the two competition drivers without a stronger source."
+      ]
+    },
+    {
+      "id": "chandrika-mani-krista",
+      "display_name": "Chandrika Mani Krista",
+      "roster_status": "named-team-member",
+      "summary": "Krista identifies herself as a 2026 HERC mentor, and Besong calls her the Robotics Mentor. Her public posts preserve the Scholars Symposium display, drivetrain poster, competition trip, and team-role wording.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "2026 HERC mentor",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        },
+        {
+          "label": "Robotics mentor",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "evidence_note": "Susan-Carol Besong first-place technical post"
+        },
+        {
+          "label": "Public project documentarian",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "evidence_note": "Chandrika Mani Krista Scholars Symposium post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "confidence": "verified",
+          "evidence_note": "Self-authored HERC posts and public activity."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/chandrika_shiva9/",
+          "confidence": "partial",
+          "evidence_note": "The team follows this private account and its display name is Chandrika Shiva, but the public profile does not close the identity match. Its posts were not inspected."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Chandrika Mani Krista Scholars Symposium post",
+          "url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "supports": "Self-identification as a mentor and symposium documentation."
+        },
+        {
+          "label": "Susan-Carol Besong first-place technical post",
+          "url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "supports": "Robotics Mentor role."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Competition and team-role posts."
+        }
+      ],
+      "notes": [
+        "The Instagram candidate must not be presented as confirmed or used to infer identities."
+      ]
+    },
+    {
+      "id": "conner-meinke",
+      "display_name": "Conner Meinke",
+      "roster_status": "named-team-member",
+      "summary": "Besong credits Meinke as Systems Integration and Technical Lead. Krista includes him in a four-person pilot group, but UCM Magazine does not name him as one of the two competition drivers.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Systems integration lead",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "evidence_note": "Susan-Carol Besong first-place technical post"
+        },
+        {
+          "label": "Technical lead",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "evidence_note": "Susan-Carol Besong first-place technical post"
+        },
+        {
+          "label": "Member of the four-person pilot group",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/conner-meinke-618a22286",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold, Besong, and Krista."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Susan-Carol Besong first-place technical post",
+          "url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "supports": "Systems Integration and Technical Lead roles."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Included in the four-person pilot group."
+        },
+        {
+          "label": "UCM Magazine, Spring 2026, printed page 32",
+          "url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "supports": "Identifies the published two-person competition driver pair."
+        }
+      ],
+      "notes": [
+        "Do not label Meinke as one of the two competition drivers without a stronger source."
+      ]
+    },
+    {
+      "id": "corbin-zimmerschied",
+      "display_name": "Corbin Zimmerschied",
+      "roster_status": "named-team-member",
+      "summary": "Zimmerschied's public profile lists him as HERC NASA Rover Design Lead. He is also a coauthor of the team's 2026 single-speed versus multi-speed drivetrain research poster.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "HERC NASA Rover Design Lead",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/in/corbin-zimmerschied-2a751729a",
+          "evidence_note": "Corbin Zimmerschied public LinkedIn profile"
+        },
+        {
+          "label": "Drivetrain-poster coauthor",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "evidence_note": "Chandrika Mani Krista Scholars Symposium post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/corbin-zimmerschied-2a751729a",
+          "confidence": "verified",
+          "evidence_note": "Public profile supplies the design-lead title."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/corbin.dale.zimmerschied/",
+          "confidence": "verified",
+          "evidence_note": "No HERC-related caption appeared on the first public feed page when checked."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Corbin Zimmerschied public LinkedIn profile",
+          "url": "https://www.linkedin.com/in/corbin-zimmerschied-2a751729a",
+          "supports": "HERC NASA Rover Design Lead title."
+        },
+        {
+          "label": "Chandrika Mani Krista Scholars Symposium post",
+          "url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "supports": "Drivetrain-poster authorship."
+        }
+      ],
+      "notes": [
+
+      ]
+    },
+    {
+      "id": "dave-barabas",
+      "display_name": "Dave Barabas",
+      "roster_status": "team-adviser",
+      "summary": "Arnold and UCM Magazine identify Barabas as one of the team's three advisers. UCM lists him as an associate professor in Engineering Technology.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Team adviser",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "UCM Engineering Technology associate professor",
+          "confidence": "verified",
+          "source_url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/",
+          "evidence_note": "UCM Engineering Technology faculty directory"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/dave-barabas-42701b10",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        },
+        {
+          "platform": "UCM",
+          "url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/",
+          "confidence": "verified",
+          "evidence_note": "Official faculty directory."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Team adviser and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "UCM Magazine, Spring 2026, printed page 32",
+          "url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "supports": "Team adviser."
+        },
+        {
+          "label": "UCM Engineering Technology faculty directory",
+          "url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/",
+          "supports": "UCM faculty title."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "harshit-rajan-ahiwalay",
+      "display_name": "Harshit Rajan Ahiwalay",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Ahiwalay as a 2026 team member. UCM International Student Services credits him and Stephanie Umunna with submitting competition photographs.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Competition photo contributor",
+          "confidence": "verified",
+          "source_url": "https://www.instagram.com/p/DXotbQ4oDX6/",
+          "evidence_note": "UCM International Student Services results post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/harshit-rajan-ahiwalay-93342b3b3",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/harshit_ahiwalay/",
+          "confidence": "partial",
+          "evidence_note": "Exact-name private account followed by the team account. Its posts were not inspected."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "UCM International Student Services results post",
+          "url": "https://www.instagram.com/p/DXotbQ4oDX6/",
+          "supports": "Competition photograph credit."
+        }
+      ],
+      "notes": [
+        "The private Instagram profile should not be treated as confirmed without another public identity link."
+      ]
+    },
+    {
+      "id": "hunter-nelson",
+      "display_name": "Hunter Nelson",
+      "roster_status": "named-team-member",
+      "summary": "UCM Magazine names Nelson as one of the two competition drivers and identifies his program as Mechanical Engineering Technology. He coauthored the drivetrain poster and publicly summarized the team's work on frame weight, drivetrain efficiency, suspension, steering, and rider ergonomics without claiming every subsystem as his own.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Competition driver",
+          "confidence": "verified",
+          "source_url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "evidence_note": "UCM Magazine, Spring 2026, printed page 32"
+        },
+        {
+          "label": "Member of the four-person pilot group",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        },
+        {
+          "label": "Drivetrain-poster coauthor",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "evidence_note": "Chandrika Mani Krista Scholars Symposium post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/hunternelsonkc",
+          "confidence": "verified",
+          "evidence_note": "Public profile lists UCM study from 2024 to 2026 and NASA Rover Team participation."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/hunter.nelson23/",
+          "confidence": "verified",
+          "evidence_note": "The visible NASA competition post is from 2025, not the 2026 rover."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "UCM Magazine, Spring 2026, printed page 32",
+          "url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "supports": "Competition-driver role and Mechanical Engineering Technology program."
+        },
+        {
+          "label": "Hunter Nelson public LinkedIn profile and activity",
+          "url": "https://www.linkedin.com/in/hunternelsonkc",
+          "supports": "NASA Rover Team participation and public engineering summary."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Included in the four-person pilot group."
+        },
+        {
+          "label": "Chandrika Mani Krista Scholars Symposium post",
+          "url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "supports": "Drivetrain-poster authorship."
+        }
+      ],
+      "notes": [
+        "Do not use Nelson's 2025 Instagram post as evidence about the 2026 vehicle."
+      ]
+    },
+    {
+      "id": "ian-couch",
+      "display_name": "Ian Couch",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Couch as a team member, while Krista calls him a mentor. In his own public results post, Couch says he attended the 2026 win as an adviser and had previously been a UCM HERC team member.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Described as a mentor",
+          "confidence": "partial",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        },
+        {
+          "label": "Self-described 2026 adviser and former UCM HERC team member",
+          "confidence": "partial",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/ian-couch-b7abb4252",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/iancouch77/",
+          "confidence": "verified",
+          "evidence_note": "Public 2026 HERC results carousel self-identifies his connection to the team."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Mentor wording."
+        },
+        {
+          "label": "Ian Couch 2026 HERC results carousel",
+          "url": "https://www.instagram.com/p/DXVZy0UDoXg/",
+          "supports": "Self-described adviser and former team member."
+        }
+      ],
+      "notes": [
+        "Public sources use several relationship labels, so the wording is preserved rather than reduced to one formal title."
+      ]
+    },
+    {
+      "id": "joseph-arnold",
+      "display_name": "Joseph Arnold",
+      "roster_status": "named-team-member",
+      "summary": "Arnold says he led project planning, design, fabrication, assembly, budget coordination, subgroup coordination, NASA readiness documentation, machining, and testing. Besong separately credits him with mechanical design, and he coauthored the drivetrain research poster.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Student team lead",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Secretary",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Fabrication lead",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Mechanical design contributor",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "evidence_note": "Susan-Carol Besong first-place technical post"
+        },
+        {
+          "label": "Drivetrain-poster coauthor",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "evidence_note": "Chandrika Mani Krista Scholars Symposium post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/joseph-arnold-3191752a2",
+          "confidence": "verified",
+          "evidence_note": "Author of the strongest public roster and project-summary post."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "First-person leadership, fabrication, documentation, budget, machining, and testing account."
+        },
+        {
+          "label": "Susan-Carol Besong first-place technical post",
+          "url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "supports": "Team Lead and Mechanical Design roles."
+        },
+        {
+          "label": "Chandrika Mani Krista Scholars Symposium post",
+          "url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "supports": "Drivetrain-poster authorship."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "joseph-long",
+      "display_name": "Dr. Joseph Long",
+      "roster_status": "team-adviser",
+      "summary": "Arnold and UCM Magazine identify Long as one of the team's three advisers. UCM lists him as Engineering Technology program coordinator and names the NASA Rover Challenge among his activities.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Team adviser",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "UCM Engineering Technology program coordinator",
+          "confidence": "verified",
+          "source_url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/joseph-long/",
+          "evidence_note": "UCM faculty page for Joseph Long"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "UCM",
+          "url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/joseph-long/",
+          "confidence": "verified",
+          "evidence_note": "Official faculty page."
+        },
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/joseph-long-816186120",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Team adviser and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "UCM Magazine, Spring 2026, printed page 32",
+          "url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "supports": "Team adviser."
+        },
+        {
+          "label": "UCM faculty page for Joseph Long",
+          "url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/joseph-long/",
+          "supports": "Program-coordinator title and NASA Rover Challenge activity."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "kirankumar-malothu",
+      "display_name": "Kirankumar Malothu",
+      "roster_status": "named-team-member",
+      "summary": "Arnold and UCM Magazine name Malothu as part of the 2026 team, and Krista later thanks him as a mentor. The available public record does not establish a specific subsystem assignment.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Later described as a mentor",
+          "confidence": "partial",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://in.linkedin.com/in/kirankumarmalothu",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold. The current profile emphasizes IIT Madras, so no UCM degree or enrollment claim is made."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "UCM Magazine, Spring 2026, printed page 32",
+          "url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "supports": "Named in the UCM event-photo roster."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Mentor wording."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "lane-ray",
+      "display_name": "Lane Ray",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Ray as a 2026 team member. No narrower public engineering assignment was found.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/lane-ray-789aa232b",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "layton-mckee",
+      "display_name": "Layton McKee",
+      "roster_status": "named-team-member",
+      "summary": "Besong credits McKee as Mechanical Design Mentor, and Krista repeatedly uses mentor wording. UCM's Spring 2025 commencement program lists Layton James McKee, consistent with a graduate returning as a mentor.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Mechanical Design Mentor",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "evidence_note": "Susan-Carol Besong first-place technical post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/layton-mckee-b64913222",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold and team members."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/layton.mckee/",
+          "confidence": "partial",
+          "evidence_note": "Exact-name private account followed by the team account. Its posts were not inspected."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Susan-Carol Besong first-place technical post",
+          "url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "supports": "Mechanical Design Mentor role."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Mentor wording."
+        },
+        {
+          "label": "UCM Spring 2025 commencement program",
+          "url": "https://www.ucmo.edu/current-students/office-of-the-registrar-and-student-records/graduation-and-commencement/202520-commencement-program.pdf",
+          "supports": "Public graduation context."
+        }
+      ],
+      "notes": [
+        "The private Instagram profile should not be treated as confirmed without another public identity link."
+      ]
+    },
+    {
+      "id": "miguel-sotelo",
+      "display_name": "Miguel Sotelo",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Sotelo as a 2026 team member. No narrower public engineering assignment was found.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/miguel-sotelo-jr-394867339",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "morgan-draper",
+      "display_name": "Morgan Draper",
+      "roster_status": "named-team-member",
+      "summary": "UCM Magazine names Draper as one of the two competition drivers and identifies the program as Mechanical Engineering Technology. Krista also includes Draper in the broader four-person pilot group.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Competition driver",
+          "confidence": "verified",
+          "source_url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "evidence_note": "UCM Magazine, Spring 2026, printed page 32"
+        },
+        {
+          "label": "Member of the four-person pilot group",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/mo-draper",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged as Morgan Draper by Arnold and Krista."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "UCM Magazine, Spring 2026, printed page 32",
+          "url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "supports": "Competition-driver role and Mechanical Engineering Technology program."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Included in the four-person pilot group."
+        }
+      ],
+      "notes": [
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "nathaniel-koontz",
+      "display_name": "Nathaniel Koontz",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Koontz as a 2026 team member. He coauthored the drivetrain research poster, and Krista's symposium post also uses mentor language for him.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Drivetrain-poster coauthor",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "evidence_note": "Chandrika Mani Krista Scholars Symposium post"
+        },
+        {
+          "label": "Described as a mentor in symposium wording",
+          "confidence": "partial",
+          "source_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "evidence_note": "Chandrika Mani Krista Scholars Symposium post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/nathaniel-koontz-20b3b8320",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold and Krista. A similarly named profile without the numeric suffix belongs to a different person."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/nate_k_16/",
+          "confidence": "partial",
+          "evidence_note": "Exact-name private account followed by the team account. Its posts were not inspected."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Chandrika Mani Krista Scholars Symposium post",
+          "url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "supports": "Drivetrain-poster authorship and mentor wording."
+        }
+      ],
+      "notes": [
+        "The private Instagram profile should not be treated as confirmed without another public identity link."
+      ]
+    },
+    {
+      "id": "stephanie-umunna",
+      "display_name": "Stephanie Umunna",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Umunna as a team member, and Krista calls her a mentor. UCM International Student Services credits her and Harshit Ahiwalay with submitting competition photographs; her public profile and UCM's 2025 commencement program identify her as a Mechanical Engineering Technology graduate.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Described as a mentor",
+          "confidence": "partial",
+          "source_url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "evidence_note": "Chandrika Mani Krista public profile and indexed activity"
+        },
+        {
+          "label": "Competition photo contributor",
+          "confidence": "verified",
+          "source_url": "https://www.instagram.com/p/DXotbQ4oDX6/",
+          "evidence_note": "UCM International Student Services results post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/stephanie-umunna",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/sumunna1130/",
+          "confidence": "partial",
+          "evidence_note": "Exact-name private account followed by the team account. Its posts were not inspected."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Chandrika Mani Krista public profile and indexed activity",
+          "url": "https://www.linkedin.com/in/chandrikamanikrista",
+          "supports": "Mentor wording."
+        },
+        {
+          "label": "UCM International Student Services results post",
+          "url": "https://www.instagram.com/p/DXotbQ4oDX6/",
+          "supports": "Competition photograph credit."
+        },
+        {
+          "label": "UCM Spring 2025 commencement program",
+          "url": "https://www.ucmo.edu/current-students/office-of-the-registrar-and-student-records/graduation-and-commencement/202520-commencement-program.pdf",
+          "supports": "Public graduation context."
+        }
+      ],
+      "notes": [
+        "The private Instagram profile should not be treated as confirmed without another public identity link."
+      ]
+    },
+    {
+      "id": "susan-carol-besong",
+      "display_name": "Susan-Carol Besong",
+      "roster_status": "named-team-member",
+      "summary": "Besong identifies herself as Electrical and Programming Lead for the team's environmental-sensing task system. Her post is also a direct source for the mechanical-design, systems-integration, and mentor roles of several teammates.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Electrical and Programming Lead for the environmental-sensing task system",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "evidence_note": "Susan-Carol Besong first-place technical post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/susan-carol-b-77b424241",
+          "confidence": "verified",
+          "evidence_note": "Author of a detailed first-place technical post."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Susan-Carol Besong first-place technical post",
+          "url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+          "supports": "Electrical and Programming Lead role."
+        }
+      ],
+      "notes": [
+        "Her published role concerns a mission task system rather than the rover drivetrain or chassis.",
+        "No verified Instagram match was found."
+      ]
+    },
+    {
+      "id": "troy-ollison",
+      "display_name": "Dr. Troy Ollison",
+      "roster_status": "team-adviser",
+      "summary": "Arnold and UCM Magazine identify Ollison as one of the team's three advisers. He is also the adviser named on the 2026 drivetrain research poster and a UCM Engineering Technology faculty member.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Team adviser",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Drivetrain research poster adviser",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "evidence_note": "Chandrika Mani Krista Scholars Symposium post"
+        },
+        {
+          "label": "UCM Engineering Technology faculty member",
+          "confidence": "verified",
+          "source_url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/troy-ollison/",
+          "evidence_note": "UCM faculty page for Troy Ollison"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "UCM",
+          "url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/troy-ollison/",
+          "confidence": "verified",
+          "evidence_note": "Official faculty page."
+        },
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/troy-ollison-15867313",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        },
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/ollisontroy/",
+          "confidence": "verified",
+          "evidence_note": "The public account had no posts when checked."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Team adviser and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "UCM Magazine, Spring 2026, printed page 32",
+          "url": "https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg",
+          "supports": "Team adviser."
+        },
+        {
+          "label": "Chandrika Mani Krista Scholars Symposium post",
+          "url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "supports": "Drivetrain-poster adviser."
+        },
+        {
+          "label": "UCM faculty page for Troy Ollison",
+          "url": "https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/troy-ollison/",
+          "supports": "UCM faculty position."
+        }
+      ],
+      "notes": [
+
+      ]
+    },
+    {
+      "id": "zachary-silva",
+      "display_name": "Zachary Silva",
+      "roster_status": "named-team-member",
+      "summary": "Arnold names Zachary Silva as a 2026 team member. The drivetrain poster credits Zack Silva; the shared surname, team context, and Arnold's direct profile tag make the match strong, but the poster does not print the full formal name.",
+      "evidence_status": "verified",
+      "roles": [
+        {
+          "label": "Named team member",
+          "confidence": "verified",
+          "source_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "evidence_note": "Joseph Arnold project summary"
+        },
+        {
+          "label": "Probable drivetrain-poster coauthor under the printed name Zack Silva",
+          "confidence": "partial",
+          "source_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "evidence_note": "Chandrika Mani Krista Scholars Symposium post"
+        }
+      ],
+      "profiles": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/zachary-silva-ba6a35404",
+          "confidence": "verified",
+          "evidence_note": "Directly tagged by Arnold."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joseph Arnold project summary",
+          "url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+          "supports": "Named team member and directly tagged LinkedIn identity."
+        },
+        {
+          "label": "Chandrika Mani Krista Scholars Symposium post",
+          "url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+          "supports": "Poster credits the name Zack Silva."
+        }
+      ],
+      "notes": [
+        "Treat the poster-author identity as probable unless UCM confirms that Zack and Zachary Silva are the same person.",
+        "No verified Instagram match was found."
+      ]
+    }
+  ]
+}

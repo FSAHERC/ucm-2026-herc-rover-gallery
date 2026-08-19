@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "collection_kind": "related_public_social",
+  "title": "UCM 2026 HERC Related Public Social",
+  "scope": "Public HERC posts by identified UCM participants, official university accounts, or posts exposed through the public @nasaroverucm tagged surface. This is separate from the 26-post @nasaroverucm profile archive.",
+  "last_checked": "2026-08-19",
+  "post_count": 4,
+  "media_count": 40,
+  "posts": [
+    {
+      "platform": "linkedin",
+      "account": "susan-carol-b-77b424241",
+      "author": "Susan-Carol B.",
+      "post_id": "7449573956430495744",
+      "post_url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+      "published_date": "2026-04-13",
+      "relationship": "Electrical and Programming Lead; the public caption names her role and names the mechanical and systems leads.",
+      "local_directory": "linkedin/2026-04-13_susan-carol-b_7449573956430495744",
+      "post_metadata": "linkedin/2026-04-13_susan-carol-b_7449573956430495744/post.json",
+      "media_manifest": "linkedin/2026-04-13_susan-carol-b_7449573956430495744/media_manifest.json",
+      "archive_scope": "complete_public_carousel",
+      "media_count": 11,
+      "design_media_positions": [1, 6, 8, 9, 10],
+      "evidence_value": "Five useful vehicle views embedded in a task-tool-focused post; especially positions 8 and 10."
+    },
+    {
+      "platform": "linkedin",
+      "account": "university-of-central-missouri",
+      "author": "University of Central Missouri",
+      "post_id": "7449579952523595776",
+      "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7449579952523595776/",
+      "published_date": "2026-04-13",
+      "relationship": "Official UCM institutional post, discovered through a public repost on competition driver Hunter Nelson's activity page.",
+      "local_directory": "linkedin/2026-04-13_university-of-central-missouri_7449579952523595776",
+      "post_metadata": "linkedin/2026-04-13_university-of-central-missouri_7449579952523595776/post.json",
+      "media_manifest": "linkedin/2026-04-13_university-of-central-missouri_7449579952523595776/media_manifest.json",
+      "archive_scope": "complete_public_carousel",
+      "media_count": 4,
+      "design_media_positions": [
+        2,
+        3,
+        4
+      ],
+      "evidence_value": "Official winning specifications plus strong 1280-pixel front and rear competition action views."
+    },
+    {
+      "platform": "instagram",
+      "account": "iancouch77",
+      "author": "Ian Couch",
+      "post_id": "DXVZy0UDoXg",
+      "post_url": "https://www.instagram.com/iancouch77/p/DXVZy0UDoXg/",
+      "published_date": "2026-04-19",
+      "relationship": "The caption identifies Couch as an adviser and former UCM HERC member; the post appeared on the public @nasaroverucm tagged tab at the August 19 check.",
+      "local_directory": "instagram/2026-04-19_iancouch77_DXVZy0UDoXg",
+      "post_metadata": "instagram/2026-04-19_iancouch77_DXVZy0UDoXg/post.json",
+      "media_manifest": "instagram/2026-04-19_iancouch77_DXVZy0UDoXg/media_manifest.json",
+      "archive_scope": "complete_public_carousel",
+      "media_count": 5,
+      "design_media_positions": [2, 3, 5],
+      "evidence_value": "Competition front and rear-quarter action views plus a clean unoccupied broadside."
+    },
+    {
+      "platform": "linkedin",
+      "account": "joseph-arnold-3191752a2",
+      "author": "Joseph Arnold",
+      "post_id": "7454753882062094336",
+      "post_url": "https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR",
+      "published_date": "2026-04-28",
+      "relationship": "Student Team Lead, Secretary, and Fabrication Lead, as stated in the public caption.",
+      "local_directory": "linkedin/2026-04-28_joseph-arnold_7454753882062094336",
+      "post_metadata": "linkedin/2026-04-28_joseph-arnold_7454753882062094336/post.json",
+      "media_manifest": "linkedin/2026-04-28_joseph-arnold_7454753882062094336/media_manifest.json",
+      "archive_scope": "complete_public_carousel",
+      "media_count": 20,
+      "design_media_positions": [4, 5, 6, 10, 12, 13, 14, 15],
+      "evidence_value": "Primary project record with machining, vehicle-assembly drawings, rider controls, folding/handling, pit, and full-rover views."
+    }
+  ]
+}

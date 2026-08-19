@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "collection_kind": "curated_reference_media",
+  "title": "UCM 2026 HERC Curated Reference Images",
+  "scope": "Standalone high-value reference copies already preserved in the UCM source archive. These complement the complete team-account and related-social collections.",
+  "post_count": 2,
+  "media_count": 12,
+  "posts": [
+    {
+      "platform": "linkedin",
+      "platform_label": "LinkedIn",
+      "author": "Chandrika Mani Krista",
+      "post_id": "7446795102783635456",
+      "post_url": "https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0",
+      "published_date": "2026-04-02",
+      "caption": "UCM Scholars Symposium rover display and drivetrain-research poster. The archive keeps the ten carousel positions plus a second lower-resolution poster representation because the two source URLs have different longevity.",
+      "local_directory": "images",
+      "media_count": 11,
+      "design_media_positions": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11],
+      "media": [
+        {"position": 1, "filename": "01_rover_broadside.gif", "label": "Full rover and team broadside", "width": 800, "height": 600, "bytes": 365629, "sha256": "60db195bbf6504d7cdbf5398484df64cdd494a9703028121defaf1aca7082ab5"},
+        {"position": 2, "filename": "02_research_parts_test_stand.gif", "label": "Drivetrain comparison parts and test stand", "width": 800, "height": 600, "bytes": 330502, "sha256": "80cf225efe2a63140596c648e6b953a4869794fde6fe0a42d1c383bd6ddcd807"},
+        {"position": 3, "filename": "03_seated_drivetrain_wheel.gif", "label": "Seated rider, drivetrain, and wheel", "width": 800, "height": 600, "bytes": 361238, "sha256": "fe180ab275f308a00ec01d8680a602c217869e39fd7c995d94f58d2abc65a7b9"},
+        {"position": 4, "filename": "04_poster_1280.jpg", "label": "Drivetrain research poster, 1280-pixel copy", "width": 1280, "height": 2770, "bytes": 765186, "sha256": "a343e80aa78b2358cf40e8808869396a9d45d094d726587fbaf732e7badb917f"},
+        {"position": 5, "filename": "04_poster_800.jpg", "label": "Drivetrain research poster, 800-pixel fallback copy", "width": 800, "height": 1731, "bytes": 324975, "sha256": "dc1dc92e5b5392deb38ecdc0dbec080073b8bc414423832a282eb6d725a38615"},
+        {"position": 6, "filename": "05_partial_rover_side_rear.gif", "label": "Partial rover side and rear drivetrain", "width": 800, "height": 600, "bytes": 300074, "sha256": "e6239c7eaf1dcec4d2d085432c05c20faaaa82d3de34c809334779fb1382cb35"},
+        {"position": 7, "filename": "06_occupants_controls_wheels.gif", "label": "Occupants, controls, and wheels", "width": 800, "height": 600, "bytes": 376840, "sha256": "0804adbbbd478d0e56879641095a35842e954c48e122ef7845b3b47bf83991c7"},
+        {"position": 8, "filename": "07_selfie_partial_rover.gif", "label": "Context view with partial rover", "width": 800, "height": 600, "bytes": 280298, "sha256": "ecdac964e15bea26e255cacb9e3792cca423e8e3709b055342573e65ed3564cf"},
+        {"position": 9, "filename": "08_rear_module_chassis.gif", "label": "Rear module and chassis detail", "width": 800, "height": 600, "bytes": 359506, "sha256": "a8d6a59cf78217640d9e2bb6783dc5b71a64b36d8df904a1a3896ab767c89d89"},
+        {"position": 10, "filename": "09_selfie_oblique_top_chassis.gif", "label": "Oblique top chassis view", "width": 800, "height": 600, "bytes": 308995, "sha256": "c6bd5fc38f378e0f14561bc26448bf4861995be4713aba2e300d12dbfb105746"},
+        {"position": 11, "filename": "10_selfie_top_seat_view.gif", "label": "Top and seat view", "width": 800, "height": 600, "bytes": 326864, "sha256": "10ec982b135e8e461d2f34dd2a5b7ff35c5c383e9b4d8926392232d85f2ca2bc"}
+      ]
+    },
+    {
+      "platform": "publication",
+      "platform_label": "UCM Magazine",
+      "author": "University of Central Missouri",
+      "post_id": "ucm-magazine-spring-2026-page-32",
+      "post_url": "https://issuu.com/ucentralmo/docs/ucm_magazine_spring26",
+      "published_date": "Spring 2026",
+      "sort_date": "2026-05-01",
+      "caption": "Full-page UCM Magazine article with the winning rover, published specifications, project chronology, pilots, advisers, and a named team photograph.",
+      "local_directory": "images",
+      "media_count": 1,
+      "design_media_positions": [1],
+      "media": [
+        {"position": 1, "filename": "ucm_magazine_spring_2026_page_32.jpg", "label": "UCM Magazine Spring 2026, printed page 32", "width": 2336, "height": 2999, "bytes": 994057, "sha256": "44e5c1b45522b7fad49ff374f2ec6dceae16209db2ac69a08f7aabcd8c851e05"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "title": "UCM 2026 HERC Rover Design Gallery",
+  "site_url": "https://fsaherc.github.io/ucm-2026-herc-rover-gallery/",
+  "repository_url": "https://github.com/FSAHERC/ucm-2026-herc-rover-gallery",
+  "default_filter": "design",
+  "design_item_count": 86,
+  "image_representation_count": 213,
+  "video_count": 1,
+  "sourced_people_count": 22,
+  "annotations": {
+    "schema": "fsaherc-person-annotations",
+    "schema_version": 1,
+    "site_id": "fsaherc.ucm-2026-herc-rover-gallery",
+    "storage": "Browser localStorage; no annotations or personal notes are uploaded by this static site",
+    "people_directory": "data/people.json"
+  },
+  "collections": {
+    "ucm_team_instagram": {
+      "posts": 26,
+      "images": 161,
+      "videos": 1
+    },
+    "related_public_social": {
+      "posts": 4,
+      "images": 40,
+      "videos": 0
+    },
+    "curated_references": {
+      "source_groups": 2,
+      "images": 12,
+      "videos": 0
+    }
+  },
+  "generated_at": "2026-08-19T18:53:28Z"
+}

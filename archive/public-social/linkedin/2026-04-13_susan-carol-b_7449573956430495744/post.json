@@ -1,0 +1,20 @@
+{
+  "platform": "linkedin",
+  "post_url": "https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl",
+  "activity_id": "7449573956430495744",
+  "author": "Susan-Carol B.",
+  "author_profile_url": "https://www.linkedin.com/in/susan-carol-b-77b424241",
+  "published_at": "2026-04-13T21:47:17.586Z",
+  "caption": "Proud to share that our team took 1st Place at the 32nd annual NASA Human Exploration Rover Challenge (HERC) in Huntsville!\n\nAs Electrical and Programming Lead, I developed a real-time embedded sensing system for CO2, pH, and moisture that delivered reliable, low-latency environmental data to the rover crew under competition constraints.\n\nOver the past 9 months, this system has gone through a lot of iterations:\n\nSolving Concurrency:\nEarly on, my sensor scripts blocked each other with infinite loops. I ended up refactoring the entire system, turning it into a modular architecture with a central packet sequencer for BLE transmission. \n\nDriver Development: \nGetting the CO2 sensor working also wasn't straightforward. I found a MicroPython driver for the SCD-40, validated it, and then had to manually port the SDA/SCL logic over to get it working with the Pico 2W.\n\nGrounding & Signal Integrity: \nI dealt with major data loss until I moved from free-standing wires to a stable breadboard configuration. I learned the hard way that a shared ground between the microcontrollers is critical for stable UART communication.\n\nSystem Design: \nWe went back to the drawing board multiple times, especially with shifting from Star Topology to a Hybrid hierarchical architecture with receiver and sender. We also replaced a Raspberry Pi Pico Zero with a second Raspberry Pi Pico 2W for a more stable connection.\n\nThe Final System:\n• Dual Raspberry Pi Pico 2Ws (sensor subsystem + BLE bridge with LCD display)\n• MicroPython firmware using asynchronous/event-driven logic for sensor polling and BLE transmission\n• Custom BLE (Bluetooth Low Energy) protocol for wireless transmission to the rover's LCD display. To save bandwidth while keeping precision, I developed a 12-byte binary struct.\n\nSensors Used & Calibration:\n• CO2 (Adafruit SCD-40): A photoacoustic sensor measuring ppm.\n• pH (Gravity Industrial Analog): I developed a custom calibration system mapping raw voltage to a slope/intercept using pH 4 and 7 buffers for mission accuracy.\n• Moisture (DFRobot Capacitive): Used ADC averaging and percentage-based calibration to detect hydration levels in potted soil.\n\nWinning an international NASA challenge was the result of a lot of late nights and figuring out whether issues were code, wiring, or system design, and then fixing them. Ultimately, this resulted in a stable real-time sensor transmission during full competition runs!\n\nReally grateful for the task tool team, Joseph Arnold (Team Lead/Mechanical design), Conner Meinke (Systems Integration/Technical Lead), Layton McKee (Mechanical Design Mentor), and Chandrika Mani Krista (Robotics Mentor) for helping me turn the code and electronics into a working system.\n\nAnd thank you to the University of Central Missouri for facilitating such an opportunity.\n\n#NASAHerc #Artemis #FirstPlace #EmbeddedSystems #MicroPython #PicoW #Engineering #SpaceTech #IoT #STEM #UCMO\n(Photo credits to: Conner Meinke 6,8)",
+  "media_count": 11,
+  "archive_scope": "complete public carousel",
+  "design_media_positions": [
+    1,
+    6,
+    8,
+    9,
+    10
+  ],
+  "scope_note": "The post is mainly about mission-task electronics. Only positions 1, 6, 8, 9, and 10 are indexed as vehicle-design evidence.",
+  "retrieved_at": "2026-08-19"
+}

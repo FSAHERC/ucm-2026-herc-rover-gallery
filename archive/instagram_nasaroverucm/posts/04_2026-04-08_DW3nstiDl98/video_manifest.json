@@ -1,0 +1,16 @@
+[
+  {
+    "item_index": 5,
+    "filename": "05_video.mp4",
+    "source_url": "https://scontent-atl3-1.cdninstagram.com/o1/v/t2/f2/m367/AQNPMh75xlnwAbW-y9pv7h9Lpd2R5NwzLZgf-JEmQwLev47z6DtWmxx8Dpirk-7HuoDYOjKihzQy8pLJXtWEAEPezlEW_qvYlseWQ3Y.mp4?_nc_cat=100&_nc_sid=5e9851&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_ohc=uQfbQ1SAln8Q7kNvwFE2hgQ&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy45NjAuZGFzaF9iYXNlbGluZV8xX3YxIiwieHB2X2Fzc2V0X2lkIjoxNzkyMTIyODQwOTI5OTU3MCwiYXNzZXRfYWdlX2RheXMiOjEyOCwidmlfdXNlY2FzZV9pZCI6MTAxNDYsImR1cmF0aW9uX3MiOjE4LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=8b19db0aeb69c6f5&_nc_vs=HBksFQIYQGlnX2VwaGVtZXJhbC83NzRFRjI2NjQ3MTE1MUE1NjI4OUYwNTBDMTUwOTFBQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzgwNENCNjdFOTU2NTZFNzNCOERBODUwMUIyMERBRkExX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwKIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRUAACbkibPU5NDVPxUCKAJDMywXQDKqfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAde4HZcSeAQA&_nc_gid=jAagG_S2iGzAMqr9nB5yvg&_nc_ss=7f60f&_nc_zt=28&oh=00_AQG7olyzFp1GvJU_aIGkHnPpVDcFSUn-IC7DcZRzTZizxw&oe=6A85515D",
+    "mime_type": "video/mp4",
+    "width": 960,
+    "height": 720,
+    "duration_seconds": 18.782086,
+    "bytes": 3528647,
+    "sha256": "18c53ae007ec602db0cb500257ae890a0508110b674e526582ff1b7c53a238e3",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "frame_rate": "30/1"
+  }
+]
