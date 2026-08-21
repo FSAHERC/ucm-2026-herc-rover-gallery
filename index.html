@@ -6,7 +6,7 @@
   <title>UCM 2026 HERC Rover Design Gallery</title>
 <script data-ucm-access-bootstrap>
   (() => {
-    const config = Object.freeze({"version":1,"pinHash":"0b84d526ccc9c813035997f20385d9bff46a8ab7870808a5383939a090487ee4"});
+    const config = Object.freeze({"version":1,"pinHash":"923af4835de7a46ff706aea75ff4ce19dc0878457bda631660e039b34f2105b7"});
     const storageKey = "fsaherc.ucm-2026-herc-rover-gallery.access.v1";
     window.__UCM_ACCESS_GATE__ = config;
     document.documentElement.dataset.ucmAccess = "locked";
@@ -215,6 +215,7 @@
 
 .annotation-viewer-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
@@ -626,19 +627,101 @@
 
 .description-editor textarea {
   width: 100%;
-  min-height: 132px;
+  height: 68px;
+  min-height: 68px;
   resize: vertical;
-  padding: 9px 10px;
-  border: 1px solid #747a80;
-  border-radius: 5px;
-  color: #111;
-  background: #fff;
+  padding: 7px 1px;
+  border: 0;
+  border-bottom: 1px solid #6f7479;
+  border-radius: 0;
+  color: #f7f7f7;
+  background: transparent;
   font: inherit;
   line-height: 1.45;
 }
 
+.description-editor textarea:focus-visible {
+  border-color: #ffd166;
+  outline: 0;
+  box-shadow: 0 1px 0 #ffd166;
+}
+
 .description-editor .local-save-state {
-  margin: 9px 0 12px;
+  min-width: 0;
+  min-height: 0;
+  flex-wrap: wrap;
+  margin: 2px 0 0;
+  line-height: 1.3;
+}
+
+.description-editor .local-save-state output {
+  min-width: 0;
+}
+
+.description-editor {
+  width: min(460px, calc(100% - 28px));
+  padding: 9px 12px 10px;
+  overflow: auto;
+  border: 0;
+  border-left: 1px solid rgba(255, 209, 102, .64);
+  border-radius: 0;
+  background: rgba(20, 22, 24, .9);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+
+.description-editor .tag-panel-header {
+  margin-bottom: 2px;
+}
+
+.description-editor .tag-panel-header h3 {
+  margin-bottom: 0;
+  font-size: 15px;
+}
+
+.description-editor .tag-panel-header p {
+  display: none;
+}
+
+.description-editor form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 10px;
+}
+
+.description-editor form > label,
+.description-editor form > textarea {
+  grid-column: 1 / -1;
+}
+
+.description-editor .tag-panel-header button,
+.description-editor .tag-editor-actions button {
+  min-height: 34px;
+  color: #e1e4e6;
+  border-color: transparent;
+  background: transparent;
+}
+
+.description-editor .tag-panel-header button:hover,
+.description-editor .tag-editor-actions button:hover {
+  border-color: transparent;
+  background: #2b2f32;
+}
+
+.description-editor .tag-editor-actions button[type="submit"] {
+  color: #fff4ca;
+}
+
+.description-editor .tag-editor-actions {
+  align-self: center;
+  gap: 2px;
+}
+
+.description-editor .device-only-badge {
+  padding: 2px 0;
+  border: 0;
+  color: #ffd166;
+  background: transparent;
 }
 
 .tag-editor-actions {
@@ -714,6 +797,36 @@
   content: "";
   border-radius: 50%;
   background: #55c58a;
+}
+
+.viewer-footer {
+  border-top-color: rgba(255, 255, 255, .12);
+  background: #17191b;
+}
+
+.viewer-footer .viewer-button,
+.viewer-footer .annotation-toggle,
+.viewer-footer .viewer-links a {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.viewer-footer .viewer-button:hover:not(:disabled),
+.viewer-footer .annotation-toggle:hover:not(:disabled),
+.viewer-footer .viewer-links a:hover {
+  border-color: transparent;
+  background: #2b2f32;
+}
+
+.viewer-footer .annotation-toggle[aria-pressed="true"] {
+  color: #ffd166;
+  border-color: transparent;
+  background: rgba(255, 209, 102, .1);
+}
+
+.viewer-shell:has(.description-editor:not([hidden])) .viewer-description {
+  display: none;
 }
 
 .pen-toggle {
@@ -857,6 +970,121 @@
 
 .people-manager::backdrop {
   background: rgba(0, 0, 0, .68);
+}
+
+.editor-code-dialog {
+  width: min(440px, calc(100vw - 28px));
+  max-width: none;
+  padding: 0;
+  border: 1px solid #747a80;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #f7f8f6;
+}
+
+.editor-code-dialog::backdrop {
+  background: rgba(0, 0, 0, .72);
+}
+
+.editor-code-dialog form {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.editor-code-dialog header,
+.editor-code-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.editor-code-dialog h2,
+.editor-code-dialog p {
+  margin: 0;
+}
+
+.editor-code-dialog h2 {
+  font-size: 19px;
+}
+
+.editor-code-dialog header button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 22px;
+}
+
+.editor-code-dialog input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #8d9296;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.editor-code-dialog output[data-state="error"] {
+  color: #9d263e;
+}
+
+.editor-code-dialog footer {
+  justify-content: flex-end;
+}
+
+.description-conflict-dialog {
+  width: min(720px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(760px, calc(100dvh - 28px));
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #747a80;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #f7f8f6;
+}
+
+.description-conflict-dialog::backdrop {
+  background: rgba(0, 0, 0, .72);
+}
+
+.description-conflict-dialog form {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.description-conflict-dialog h2,
+.description-conflict-dialog h3,
+.description-conflict-dialog p {
+  margin: 0;
+}
+
+.description-conflict-dialog h2 {
+  font-size: 19px;
+}
+
+.description-conflict-dialog h3 {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.conflict-copy {
+  max-height: 180px;
+  padding: 10px;
+  overflow: auto;
+  border-left: 3px solid #9aa0a4;
+  background: #fff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.description-conflict-dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .manager-shell {
@@ -1157,13 +1385,14 @@
   }
 
   .annotation-toggle {
-    min-width: 84px;
+    min-width: 0;
     font-size: 12px;
   }
 
   .annotation-viewer-controls {
     width: 100%;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .viewer-footer {
@@ -1185,6 +1414,15 @@
     right: 8px;
     bottom: 108px;
     width: calc(100% - 16px);
+  }
+
+  .description-editor form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .description-editor .local-save-state,
+  .description-editor .tag-editor-actions {
+    grid-column: 1 / -1;
   }
 
   .people-manager {
@@ -7163,7 +7401,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         <div class="annotation-viewer-controls" aria-label="Person annotation controls">
           <button class="annotation-toggle" id="annotation-toggle" type="button" aria-pressed="false">Tag people</button>
           <button class="annotation-toggle" id="tag-list-button" type="button">Image tags (0)</button>
-          <button class="annotation-toggle" id="description-toggle" type="button">Description</button>
+          <button class="annotation-toggle" id="description-toggle" type="button" aria-controls="description-panel" aria-expanded="false" aria-pressed="false">Description</button>
           <button class="annotation-toggle pen-toggle" id="pen-toggle" type="button" aria-pressed="false" title="Draw temporary notes on this image">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20h9"/>
@@ -7222,10 +7460,10 @@ Teams earn points by successful completion of design reviews, designing and asse
         <label for="image-description">Description</label>
         <textarea id="image-description" maxlength="5000" rows="6" aria-describedby="description-device-scope"></textarea>
         <div class="local-save-state">
-          <span class="device-only-badge">This device only</span>
+          <span class="device-only-badge" id="description-scope-badge">Shared</span>
           <output id="description-save-status" role="status" aria-live="polite">Ready</output>
         </div>
-        <p class="visually-hidden" id="description-device-scope">Descriptions are saved on this device only and are included in JSON exports.</p>
+        <p class="visually-hidden" id="description-device-scope">Descriptions are saved as device-local drafts. When the shared service is configured and online, publishing for every gallery visitor requires a separate editor code that is never embedded in this site.</p>
         <div class="tag-editor-actions">
           <button id="description-cancel" type="button">Cancel</button>
           <button id="description-save" type="submit">Save description</button>
@@ -7254,6 +7492,41 @@ Teams earn points by successful completion of design reviews, designing and asse
   </dialog>
 
   <datalist id="person-options"></datalist>
+  <dialog class="editor-code-dialog" id="editor-code-dialog" aria-labelledby="editor-code-title" aria-describedby="editor-code-help">
+    <form id="editor-code-form">
+      <header>
+        <h2 id="editor-code-title">Open shared publishing</h2>
+        <button id="editor-code-close" type="button" aria-label="Cancel editor-code entry">&times;</button>
+      </header>
+      <p id="editor-code-help">Enter the separate editor code. It is used only to open a one-hour editing session and is not saved by this site.</p>
+      <label for="editor-code-input">Editor code</label>
+      <input id="editor-code-input" type="password" minlength="16" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <output id="editor-code-status" role="status" aria-live="polite">Ready</output>
+      <footer>
+        <button id="editor-code-cancel" type="button">Cancel</button>
+        <button id="editor-code-submit" type="submit">Unlock publishing</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog class="description-conflict-dialog" id="description-conflict-dialog" aria-labelledby="description-conflict-title" aria-describedby="description-conflict-help">
+    <form id="description-conflict-form">
+      <h2 id="description-conflict-title">Description changed elsewhere</h2>
+      <p id="description-conflict-help">Compare both versions. Nothing will be replaced until you choose.</p>
+      <section>
+        <h3>Your device draft</h3>
+        <div id="description-conflict-local" class="conflict-copy" tabindex="0"></div>
+      </section>
+      <section>
+        <h3>Current shared version</h3>
+        <div id="description-conflict-shared" class="conflict-copy" tabindex="0"></div>
+      </section>
+      <footer>
+        <button id="description-conflict-cancel" type="button">Keep my draft</button>
+        <button id="description-conflict-use-shared" type="button">Use shared version</button>
+        <button id="description-conflict-replace" type="button">Replace shared with my draft</button>
+      </footer>
+    </form>
+  </dialog>
   <dialog class="people-manager" id="people-manager" aria-labelledby="people-manager-title">
     <div class="manager-shell">
       <header class="manager-header">
@@ -7303,7 +7576,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         </section>
       </div>
       <footer class="manager-footer">
-        <p>Annotations autosave unencrypted to localStorage. JSON exports are also unencrypted; keep them somewhere appropriate for their contents.</p>
+        <p>Annotations autosave unencrypted to localStorage. JSON exports also include a read-only snapshot of shared descriptions and remain unencrypted; keep them somewhere appropriate for their contents.</p>
         <button class="manager-button" id="export-annotations" type="button">Export JSON</button>
         <button class="manager-button" id="import-merge" type="button">Import &amp; merge</button>
         <button class="manager-button" id="import-replace" type="button">Import &amp; replace</button>
@@ -7314,6 +7587,7 @@ Teams earn points by successful completion of design reviews, designing and asse
   </dialog>
   <p class="annotation-status" id="annotation-status" role="status" aria-live="polite"></p>
   <script id="seed-people-data" type="application/json">{"schema_version":1,"site_id":"fsaherc.ucm-2026-herc-rover-gallery","last_reviewed":"2026-08-19","scope":"This is a research roster assembled from public, attributable sources. It is not an official registration list. It includes the 19 people individually named as team members by student team lead Joseph Arnold and the three named advisers. Arnold also thanked unnamed ENGT 4221 students, so the public roster may be incomplete. Use these names only for manual, source-backed identification. Do not infer identities from faces, private accounts, follower lists, or reactions. Private Instagram posts and stories were not inspected.","people":[{"id":"aaron-schilli","display_name":"Aaron Schilli","roster_status":"named-team-member","summary":"Arnold names Schilli as a 2026 team member. One Chandrika Mani Krista post includes him among fellow mentors, while her celebration post groups him with teammates; no narrower engineering assignment is public.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Described as a fellow mentor in one team-member post","confidence":"partial","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/aaron-schilli-b270ba253","confidence":"verified","evidence_note":"Directly tagged by Arnold and Krista."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Mentor and teammate wording."}],"notes":["No verified Instagram match was found."]},{"id":"angel-munguia-vargas","display_name":"Angel Munguia Vargas","roster_status":"named-team-member","summary":"Arnold names Munguia Vargas as a 2026 team member. No narrower public engineering assignment was found.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/angel-munguia-vargas-111a742ba","confidence":"verified","evidence_note":"Directly tagged by Arnold."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."}],"notes":["No verified Instagram match was found."]},{"id":"ariel-lyons","display_name":"Ariel Lyons","roster_status":"named-team-member","summary":"Arnold names Lyons as a 2026 team member. Krista includes Lyons in a four-person pilot group, but UCM Magazine names Morgan Draper and Hunter Nelson as the two competition drivers.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Member of the four-person pilot group","confidence":"verified","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/ariel-lyons-43b871389","confidence":"verified","evidence_note":"Directly tagged by Arnold."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Included in the four-person pilot group."},{"label":"UCM Magazine, Spring 2026, printed page 32","url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","supports":"Identifies the published two-person competition driver pair."}],"notes":["Do not label Lyons as one of the two competition drivers without a stronger source."]},{"id":"chandrika-mani-krista","display_name":"Chandrika Mani Krista","roster_status":"named-team-member","summary":"Krista identifies herself as a 2026 HERC mentor, and Besong calls her the Robotics Mentor. Her public posts preserve the Scholars Symposium display, drivetrain poster, competition trip, and team-role wording.","evidence_status":"verified","roles":[{"label":"2026 HERC mentor","confidence":"verified","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"},{"label":"Robotics mentor","confidence":"verified","source_url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","evidence_note":"Susan-Carol Besong first-place technical post"},{"label":"Public project documentarian","confidence":"verified","source_url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","evidence_note":"Chandrika Mani Krista Scholars Symposium post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/chandrikamanikrista","confidence":"verified","evidence_note":"Self-authored HERC posts and public activity."},{"platform":"Instagram","url":"https://www.instagram.com/chandrika_shiva9/","confidence":"partial","evidence_note":"The team follows this private account and its display name is Chandrika Shiva, but the public profile does not close the identity match. Its posts were not inspected."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Chandrika Mani Krista Scholars Symposium post","url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","supports":"Self-identification as a mentor and symposium documentation."},{"label":"Susan-Carol Besong first-place technical post","url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","supports":"Robotics Mentor role."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Competition and team-role posts."}],"notes":["The Instagram candidate must not be presented as confirmed or used to infer identities."]},{"id":"conner-meinke","display_name":"Conner Meinke","roster_status":"named-team-member","summary":"Besong credits Meinke as Systems Integration and Technical Lead. Krista includes him in a four-person pilot group, but UCM Magazine does not name him as one of the two competition drivers.","evidence_status":"verified","roles":[{"label":"Systems integration lead","confidence":"verified","source_url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","evidence_note":"Susan-Carol Besong first-place technical post"},{"label":"Technical lead","confidence":"verified","source_url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","evidence_note":"Susan-Carol Besong first-place technical post"},{"label":"Member of the four-person pilot group","confidence":"verified","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/conner-meinke-618a22286","confidence":"verified","evidence_note":"Directly tagged by Arnold, Besong, and Krista."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Susan-Carol Besong first-place technical post","url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","supports":"Systems Integration and Technical Lead roles."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Included in the four-person pilot group."},{"label":"UCM Magazine, Spring 2026, printed page 32","url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","supports":"Identifies the published two-person competition driver pair."}],"notes":["Do not label Meinke as one of the two competition drivers without a stronger source."]},{"id":"corbin-zimmerschied","display_name":"Corbin Zimmerschied","roster_status":"named-team-member","summary":"Zimmerschied's public profile lists him as HERC NASA Rover Design Lead. He is also a coauthor of the team's 2026 single-speed versus multi-speed drivetrain research poster.","evidence_status":"verified","roles":[{"label":"HERC NASA Rover Design Lead","confidence":"verified","source_url":"https://www.linkedin.com/in/corbin-zimmerschied-2a751729a","evidence_note":"Corbin Zimmerschied public LinkedIn profile"},{"label":"Drivetrain-poster coauthor","confidence":"verified","source_url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","evidence_note":"Chandrika Mani Krista Scholars Symposium post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/corbin-zimmerschied-2a751729a","confidence":"verified","evidence_note":"Public profile supplies the design-lead title."},{"platform":"Instagram","url":"https://www.instagram.com/corbin.dale.zimmerschied/","confidence":"verified","evidence_note":"No HERC-related caption appeared on the first public feed page when checked."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Corbin Zimmerschied public LinkedIn profile","url":"https://www.linkedin.com/in/corbin-zimmerschied-2a751729a","supports":"HERC NASA Rover Design Lead title."},{"label":"Chandrika Mani Krista Scholars Symposium post","url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","supports":"Drivetrain-poster authorship."}],"notes":[]},{"id":"dave-barabas","display_name":"Dave Barabas","roster_status":"team-adviser","summary":"Arnold and UCM Magazine identify Barabas as one of the team's three advisers. UCM lists him as an associate professor in Engineering Technology.","evidence_status":"verified","roles":[{"label":"Team adviser","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"UCM Engineering Technology associate professor","confidence":"verified","source_url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/","evidence_note":"UCM Engineering Technology faculty directory"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/dave-barabas-42701b10","confidence":"verified","evidence_note":"Directly tagged by Arnold."},{"platform":"UCM","url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/","confidence":"verified","evidence_note":"Official faculty directory."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Team adviser and directly tagged LinkedIn identity."},{"label":"UCM Magazine, Spring 2026, printed page 32","url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","supports":"Team adviser."},{"label":"UCM Engineering Technology faculty directory","url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/","supports":"UCM faculty title."}],"notes":["No verified Instagram match was found."]},{"id":"harshit-rajan-ahiwalay","display_name":"Harshit Rajan Ahiwalay","roster_status":"named-team-member","summary":"Arnold names Ahiwalay as a 2026 team member. UCM International Student Services credits him and Stephanie Umunna with submitting competition photographs.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Competition photo contributor","confidence":"verified","source_url":"https://www.instagram.com/p/DXotbQ4oDX6/","evidence_note":"UCM International Student Services results post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/harshit-rajan-ahiwalay-93342b3b3","confidence":"verified","evidence_note":"Directly tagged by Arnold."},{"platform":"Instagram","url":"https://www.instagram.com/harshit_ahiwalay/","confidence":"partial","evidence_note":"Exact-name private account followed by the team account. Its posts were not inspected."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"UCM International Student Services results post","url":"https://www.instagram.com/p/DXotbQ4oDX6/","supports":"Competition photograph credit."}],"notes":["The private Instagram profile should not be treated as confirmed without another public identity link."]},{"id":"hunter-nelson","display_name":"Hunter Nelson","roster_status":"named-team-member","summary":"UCM Magazine names Nelson as one of the two competition drivers and identifies his program as Mechanical Engineering Technology. He coauthored the drivetrain poster and publicly summarized the team's work on frame weight, drivetrain efficiency, suspension, steering, and rider ergonomics without claiming every subsystem as his own.","evidence_status":"verified","roles":[{"label":"Competition driver","confidence":"verified","source_url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","evidence_note":"UCM Magazine, Spring 2026, printed page 32"},{"label":"Member of the four-person pilot group","confidence":"verified","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"},{"label":"Drivetrain-poster coauthor","confidence":"verified","source_url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","evidence_note":"Chandrika Mani Krista Scholars Symposium post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/hunternelsonkc","confidence":"verified","evidence_note":"Public profile lists UCM study from 2024 to 2026 and NASA Rover Team participation."},{"platform":"Instagram","url":"https://www.instagram.com/hunter.nelson23/","confidence":"verified","evidence_note":"The visible NASA competition post is from 2025, not the 2026 rover."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"UCM Magazine, Spring 2026, printed page 32","url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","supports":"Competition-driver role and Mechanical Engineering Technology program."},{"label":"Hunter Nelson public LinkedIn profile and activity","url":"https://www.linkedin.com/in/hunternelsonkc","supports":"NASA Rover Team participation and public engineering summary."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Included in the four-person pilot group."},{"label":"Chandrika Mani Krista Scholars Symposium post","url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","supports":"Drivetrain-poster authorship."}],"notes":["Do not use Nelson's 2025 Instagram post as evidence about the 2026 vehicle."]},{"id":"ian-couch","display_name":"Ian Couch","roster_status":"named-team-member","summary":"Arnold names Couch as a team member, while Krista calls him a mentor. In his own public results post, Couch says he attended the 2026 win as an adviser and had previously been a UCM HERC team member.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Described as a mentor","confidence":"partial","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"},{"label":"Self-described 2026 adviser and former UCM HERC team member","confidence":"partial","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/ian-couch-b7abb4252","confidence":"verified","evidence_note":"Directly tagged by Arnold."},{"platform":"Instagram","url":"https://www.instagram.com/iancouch77/","confidence":"verified","evidence_note":"Public 2026 HERC results carousel self-identifies his connection to the team."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Mentor wording."},{"label":"Ian Couch 2026 HERC results carousel","url":"https://www.instagram.com/p/DXVZy0UDoXg/","supports":"Self-described adviser and former team member."}],"notes":["Public sources use several relationship labels, so the wording is preserved rather than reduced to one formal title."]},{"id":"joseph-arnold","display_name":"Joseph Arnold","roster_status":"named-team-member","summary":"Arnold says he led project planning, design, fabrication, assembly, budget coordination, subgroup coordination, NASA readiness documentation, machining, and testing. Besong separately credits him with mechanical design, and he coauthored the drivetrain research poster.","evidence_status":"verified","roles":[{"label":"Student team lead","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Secretary","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Fabrication lead","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Mechanical design contributor","confidence":"verified","source_url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","evidence_note":"Susan-Carol Besong first-place technical post"},{"label":"Drivetrain-poster coauthor","confidence":"verified","source_url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","evidence_note":"Chandrika Mani Krista Scholars Symposium post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/joseph-arnold-3191752a2","confidence":"verified","evidence_note":"Author of the strongest public roster and project-summary post."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"First-person leadership, fabrication, documentation, budget, machining, and testing account."},{"label":"Susan-Carol Besong first-place technical post","url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","supports":"Team Lead and Mechanical Design roles."},{"label":"Chandrika Mani Krista Scholars Symposium post","url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","supports":"Drivetrain-poster authorship."}],"notes":["No verified Instagram match was found."]},{"id":"joseph-long","display_name":"Dr. Joseph Long","roster_status":"team-adviser","summary":"Arnold and UCM Magazine identify Long as one of the team's three advisers. UCM lists him as Engineering Technology program coordinator and names the NASA Rover Challenge among his activities.","evidence_status":"verified","roles":[{"label":"Team adviser","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"UCM Engineering Technology program coordinator","confidence":"verified","source_url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/joseph-long/","evidence_note":"UCM faculty page for Joseph Long"}],"profiles":[{"platform":"UCM","url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/joseph-long/","confidence":"verified","evidence_note":"Official faculty page."},{"platform":"LinkedIn","url":"https://www.linkedin.com/in/joseph-long-816186120","confidence":"verified","evidence_note":"Directly tagged by Arnold."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Team adviser and directly tagged LinkedIn identity."},{"label":"UCM Magazine, Spring 2026, printed page 32","url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","supports":"Team adviser."},{"label":"UCM faculty page for Joseph Long","url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/joseph-long/","supports":"Program-coordinator title and NASA Rover Challenge activity."}],"notes":["No verified Instagram match was found."]},{"id":"kirankumar-malothu","display_name":"Kirankumar Malothu","roster_status":"named-team-member","summary":"Arnold and UCM Magazine name Malothu as part of the 2026 team, and Krista later thanks him as a mentor. The available public record does not establish a specific subsystem assignment.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Later described as a mentor","confidence":"partial","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"}],"profiles":[{"platform":"LinkedIn","url":"https://in.linkedin.com/in/kirankumarmalothu","confidence":"verified","evidence_note":"Directly tagged by Arnold. The current profile emphasizes IIT Madras, so no UCM degree or enrollment claim is made."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"UCM Magazine, Spring 2026, printed page 32","url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","supports":"Named in the UCM event-photo roster."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Mentor wording."}],"notes":["No verified Instagram match was found."]},{"id":"lane-ray","display_name":"Lane Ray","roster_status":"named-team-member","summary":"Arnold names Ray as a 2026 team member. No narrower public engineering assignment was found.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/lane-ray-789aa232b","confidence":"verified","evidence_note":"Directly tagged by Arnold."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."}],"notes":["No verified Instagram match was found."]},{"id":"layton-mckee","display_name":"Layton McKee","roster_status":"named-team-member","summary":"Besong credits McKee as Mechanical Design Mentor, and Krista repeatedly uses mentor wording. UCM's Spring 2025 commencement program lists Layton James McKee, consistent with a graduate returning as a mentor.","evidence_status":"verified","roles":[{"label":"Mechanical Design Mentor","confidence":"verified","source_url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","evidence_note":"Susan-Carol Besong first-place technical post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/layton-mckee-b64913222","confidence":"verified","evidence_note":"Directly tagged by Arnold and team members."},{"platform":"Instagram","url":"https://www.instagram.com/layton.mckee/","confidence":"partial","evidence_note":"Exact-name private account followed by the team account. Its posts were not inspected."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Susan-Carol Besong first-place technical post","url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","supports":"Mechanical Design Mentor role."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Mentor wording."},{"label":"UCM Spring 2025 commencement program","url":"https://www.ucmo.edu/current-students/office-of-the-registrar-and-student-records/graduation-and-commencement/202520-commencement-program.pdf","supports":"Public graduation context."}],"notes":["The private Instagram profile should not be treated as confirmed without another public identity link."]},{"id":"miguel-sotelo","display_name":"Miguel Sotelo","roster_status":"named-team-member","summary":"Arnold names Sotelo as a 2026 team member. No narrower public engineering assignment was found.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/miguel-sotelo-jr-394867339","confidence":"verified","evidence_note":"Directly tagged by Arnold."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."}],"notes":["No verified Instagram match was found."]},{"id":"morgan-draper","display_name":"Morgan Draper","roster_status":"named-team-member","summary":"UCM Magazine names Draper as one of the two competition drivers and identifies the program as Mechanical Engineering Technology. Krista also includes Draper in the broader four-person pilot group.","evidence_status":"verified","roles":[{"label":"Competition driver","confidence":"verified","source_url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","evidence_note":"UCM Magazine, Spring 2026, printed page 32"},{"label":"Member of the four-person pilot group","confidence":"verified","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/mo-draper","confidence":"verified","evidence_note":"Directly tagged as Morgan Draper by Arnold and Krista."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"UCM Magazine, Spring 2026, printed page 32","url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","supports":"Competition-driver role and Mechanical Engineering Technology program."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Included in the four-person pilot group."}],"notes":["No verified Instagram match was found."]},{"id":"nathaniel-koontz","display_name":"Nathaniel Koontz","roster_status":"named-team-member","summary":"Arnold names Koontz as a 2026 team member. He coauthored the drivetrain research poster, and Krista's symposium post also uses mentor language for him.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Drivetrain-poster coauthor","confidence":"verified","source_url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","evidence_note":"Chandrika Mani Krista Scholars Symposium post"},{"label":"Described as a mentor in symposium wording","confidence":"partial","source_url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","evidence_note":"Chandrika Mani Krista Scholars Symposium post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/nathaniel-koontz-20b3b8320","confidence":"verified","evidence_note":"Directly tagged by Arnold and Krista. A similarly named profile without the numeric suffix belongs to a different person."},{"platform":"Instagram","url":"https://www.instagram.com/nate_k_16/","confidence":"partial","evidence_note":"Exact-name private account followed by the team account. Its posts were not inspected."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Chandrika Mani Krista Scholars Symposium post","url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","supports":"Drivetrain-poster authorship and mentor wording."}],"notes":["The private Instagram profile should not be treated as confirmed without another public identity link."]},{"id":"stephanie-umunna","display_name":"Stephanie Umunna","roster_status":"named-team-member","summary":"Arnold names Umunna as a team member, and Krista calls her a mentor. UCM International Student Services credits her and Harshit Ahiwalay with submitting competition photographs; her public profile and UCM's 2025 commencement program identify her as a Mechanical Engineering Technology graduate.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Described as a mentor","confidence":"partial","source_url":"https://www.linkedin.com/in/chandrikamanikrista","evidence_note":"Chandrika Mani Krista public profile and indexed activity"},{"label":"Competition photo contributor","confidence":"verified","source_url":"https://www.instagram.com/p/DXotbQ4oDX6/","evidence_note":"UCM International Student Services results post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/stephanie-umunna","confidence":"verified","evidence_note":"Directly tagged by Arnold."},{"platform":"Instagram","url":"https://www.instagram.com/sumunna1130/","confidence":"partial","evidence_note":"Exact-name private account followed by the team account. Its posts were not inspected."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Chandrika Mani Krista public profile and indexed activity","url":"https://www.linkedin.com/in/chandrikamanikrista","supports":"Mentor wording."},{"label":"UCM International Student Services results post","url":"https://www.instagram.com/p/DXotbQ4oDX6/","supports":"Competition photograph credit."},{"label":"UCM Spring 2025 commencement program","url":"https://www.ucmo.edu/current-students/office-of-the-registrar-and-student-records/graduation-and-commencement/202520-commencement-program.pdf","supports":"Public graduation context."}],"notes":["The private Instagram profile should not be treated as confirmed without another public identity link."]},{"id":"susan-carol-besong","display_name":"Susan-Carol Besong","roster_status":"named-team-member","summary":"Besong identifies herself as Electrical and Programming Lead for the team's environmental-sensing task system. Her post is also a direct source for the mechanical-design, systems-integration, and mentor roles of several teammates.","evidence_status":"verified","roles":[{"label":"Electrical and Programming Lead for the environmental-sensing task system","confidence":"verified","source_url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","evidence_note":"Susan-Carol Besong first-place technical post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/susan-carol-b-77b424241","confidence":"verified","evidence_note":"Author of a detailed first-place technical post."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Susan-Carol Besong first-place technical post","url":"https://www.linkedin.com/posts/susan-carol-b-77b424241_nasaherc-artemis-firstplace-activity-7449573956430495744-utxl","supports":"Electrical and Programming Lead role."}],"notes":["Her published role concerns a mission task system rather than the rover drivetrain or chassis.","No verified Instagram match was found."]},{"id":"troy-ollison","display_name":"Dr. Troy Ollison","roster_status":"team-adviser","summary":"Arnold and UCM Magazine identify Ollison as one of the team's three advisers. He is also the adviser named on the 2026 drivetrain research poster and a UCM Engineering Technology faculty member.","evidence_status":"verified","roles":[{"label":"Team adviser","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Drivetrain research poster adviser","confidence":"verified","source_url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","evidence_note":"Chandrika Mani Krista Scholars Symposium post"},{"label":"UCM Engineering Technology faculty member","confidence":"verified","source_url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/troy-ollison/","evidence_note":"UCM faculty page for Troy Ollison"}],"profiles":[{"platform":"UCM","url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/troy-ollison/","confidence":"verified","evidence_note":"Official faculty page."},{"platform":"LinkedIn","url":"https://www.linkedin.com/in/troy-ollison-15867313","confidence":"verified","evidence_note":"Directly tagged by Arnold."},{"platform":"Instagram","url":"https://www.instagram.com/ollisontroy/","confidence":"verified","evidence_note":"The public account had no posts when checked."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Team adviser and directly tagged LinkedIn identity."},{"label":"UCM Magazine, Spring 2026, printed page 32","url":"https://image.isu.pub/260518204841-a0aafbe81b66d31d0b06ed09087be44f/jpg/page_34.jpg","supports":"Team adviser."},{"label":"Chandrika Mani Krista Scholars Symposium post","url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","supports":"Drivetrain-poster adviser."},{"label":"UCM faculty page for Troy Ollison","url":"https://www.ucmo.edu/college-of-health-science-and-technology/school-of-industrial-sciences-and-technology/engineering-technology/faculty/troy-ollison/","supports":"UCM faculty position."}],"notes":[]},{"id":"zachary-silva","display_name":"Zachary Silva","roster_status":"named-team-member","summary":"Arnold names Zachary Silva as a 2026 team member. The drivetrain poster credits Zack Silva; the shared surname, team context, and Arnold's direct profile tag make the match strong, but the poster does not print the full formal name.","evidence_status":"verified","roles":[{"label":"Named team member","confidence":"verified","source_url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","evidence_note":"Joseph Arnold project summary"},{"label":"Probable drivetrain-poster coauthor under the printed name Zack Silva","confidence":"partial","source_url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","evidence_note":"Chandrika Mani Krista Scholars Symposium post"}],"profiles":[{"platform":"LinkedIn","url":"https://www.linkedin.com/in/zachary-silva-ba6a35404","confidence":"verified","evidence_note":"Directly tagged by Arnold."}],"sources":[{"label":"Joseph Arnold project summary","url":"https://www.linkedin.com/posts/joseph-arnold-3191752a2_ucm-sme-engineeringtechnology-activity-7454753882062094336-7HxR","supports":"Named team member and directly tagged LinkedIn identity."},{"label":"Chandrika Mani Krista Scholars Symposium post","url":"https://www.linkedin.com/posts/chandrikamanikrista_ucmhercrover2026-ucmscholarssymposium-activity-7446795102783635456-r5u0","supports":"Poster credits the name Zack Silva."}],"notes":["Treat the poster-author identity as probable unless UCM confirms that Zack and Zachary Silva are the same person.","No verified Instagram match was found."]}]}</script>
+  <script id="ucm-shared-description-config" type="application/json">{"api_url":"https://fsaherc-ucm-gallery-api.omerbahadireksi.workers.dev"}</script>
 
   <script>
     const posts = [...document.querySelectorAll('.post')];
@@ -7347,6 +7621,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     let lastTrigger = null;
     let baseWidth = 0;
     let baseHeight = 0;
+    let imageRequestId = 0;
     const view = { scale:1, x:0, y:0 };
     const pointers = new Map();
     let gesture = null;
@@ -7423,25 +7698,37 @@ Teams earn points by successful completion of design reviews, designing and asse
       if (typeof window.renderAnnotationMarkers === 'function') window.renderAnnotationMarkers();
     }
 
+    function minimumScale() {
+      if (!baseWidth || !baseHeight || !viewerImage.naturalWidth || !viewerImage.naturalHeight) return 1;
+      return Math.max(.01, Math.min(1, viewerImage.naturalWidth / baseWidth, viewerImage.naturalHeight / baseHeight));
+    }
+
     function fitImage() {
       if (!viewer.open || !viewerImage.naturalWidth || !viewerStage.clientWidth || !viewerStage.clientHeight) return;
       const availableWidth = Math.max(1, viewerStage.clientWidth - 32);
       const availableHeight = Math.max(1, viewerStage.clientHeight - 32);
-      const ratio = Math.min(1, availableWidth / viewerImage.naturalWidth, availableHeight / viewerImage.naturalHeight);
+      const ratio = Math.min(availableWidth / viewerImage.naturalWidth, availableHeight / viewerImage.naturalHeight);
       baseWidth = Math.max(1, viewerImage.naturalWidth * ratio);
       baseHeight = Math.max(1, viewerImage.naturalHeight * ratio);
       viewerImage.style.width = `${baseWidth}px`;
       viewerImage.style.height = `${baseHeight}px`;
+      zoomRange.min = String(Math.max(1, Math.floor(minimumScale() * 100)));
       view.scale = 1;
       view.x = 0;
       view.y = 0;
       renderTransform();
     }
 
+    function scheduleImageFit(requestId = imageRequestId) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (requestId === imageRequestId && viewer.open && viewerImage.complete) fitImage();
+      }));
+    }
+
     function setScale(nextScale, clientX, clientY) {
       if (!baseWidth || !baseHeight) return;
       const oldScale = view.scale;
-      const next = clamp(nextScale, 1, 8);
+      const next = clamp(nextScale, minimumScale(), 8);
       const rect = viewerStage.getBoundingClientRect();
       const pointX = clientX ?? rect.left + rect.width / 2;
       const pointY = clientY ?? rect.top + rect.height / 2;
@@ -7467,6 +7754,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     }
 
     function showImage(link) {
+      const requestId = ++imageRequestId;
       currentImage = link;
       viewerImage.alt = link.dataset.alt || link.querySelector('img')?.alt || 'Archived Instagram image';
       viewerImage.src = link.href;
@@ -7477,6 +7765,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       sourceLink.textContent = `${link.dataset.sourceLabel} source`;
       baseWidth = 0;
       baseHeight = 0;
+      zoomRange.min = '100';
       view.scale = 1;
       view.x = 0;
       view.y = 0;
@@ -7485,7 +7774,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       renderTransform();
       updateNavigation();
       if (typeof window.annotationImageChanged === 'function') window.annotationImageChanged(link);
-      if (viewerImage.complete) requestAnimationFrame(fitImage);
+      if (viewerImage.complete) scheduleImageFit(requestId);
     }
 
     function openViewer(link) {
@@ -7496,7 +7785,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       }
       showImage(link);
       requestAnimationFrame(() => {
-        fitImage();
+        scheduleImageFit();
         closeButton.focus({ preventScroll:true });
       });
     }
@@ -7514,7 +7803,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       openViewer(link);
     }));
 
-    viewerImage.addEventListener('load', fitImage);
+    viewerImage.addEventListener('load', () => scheduleImageFit());
     previousButton.addEventListener('click', () => moveImage(-1));
     nextButton.addEventListener('click', () => moveImage(1));
     closeButton.addEventListener('click', () => viewer.close());
@@ -7522,7 +7811,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     zoomInButton.addEventListener('click', () => setScale(view.scale * 1.25));
     fitButton.addEventListener('click', fitImage);
     actualButton.addEventListener('click', () => {
-      if (baseWidth) setScale(Math.min(8, Math.max(1, viewerImage.naturalWidth / baseWidth)));
+      if (baseWidth) setScale(Math.min(8, viewerImage.naturalWidth / baseWidth));
     });
     zoomRange.addEventListener('input', () => setScale(Number(zoomRange.value) / 100));
 
@@ -7578,7 +7867,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         const midpointY = (pair[0].y + pair[1].y) / 2;
         const fromCenterX = midpointX - (rect.left + rect.width / 2);
         const fromCenterY = midpointY - (rect.top + rect.height / 2);
-        const nextScale = clamp(gesture.startScale * pointerDistance(pair[0], pair[1]) / gesture.startDistance, 1, 8);
+        const nextScale = clamp(gesture.startScale * pointerDistance(pair[0], pair[1]) / gesture.startDistance, minimumScale(), 8);
         view.scale = nextScale;
         view.x = fromCenterX - gesture.contentX * nextScale;
         view.y = fromCenterY - gesture.contentY * nextScale;
@@ -7627,10 +7916,329 @@ Teams earn points by successful completion of design reviews, designing and asse
     });
 
     window.addEventListener('resize', () => {
-      if (viewer.open) fitImage();
+      if (viewer.open) scheduleImageFit();
     });
 
     applyFilters();
+  </script>
+  <script>
+(() => {
+  "use strict";
+
+  const SITE_ID = "fsaherc.ucm-2026-herc-rover-gallery";
+  const SCHEMA = "fsaherc-shared-image-descriptions";
+  const CONFIG_ELEMENT_ID = "ucm-shared-description-config";
+  const CHANGE_EVENT = "ucm:shared-descriptions-changed";
+  const records = new Map();
+  let apiUrl = "";
+  let status = "disabled";
+  let errorMessage = "";
+  let session = null;
+  let authenticationPromise = null;
+  let refreshPromise = null;
+  let lastRefreshAt = 0;
+
+  class SharedDescriptionError extends Error {
+    constructor(message, options = {}) {
+      super(message);
+      this.name = "SharedDescriptionError";
+      this.status = Number(options.status || 0);
+      this.code = String(options.code || "shared_description_error");
+      this.current = options.current || null;
+    }
+  }
+
+  function loadConfig() {
+    const element = document.querySelector(`#${CONFIG_ELEMENT_ID}`);
+    if (!element) return;
+    try {
+      const parsed = JSON.parse(element.textContent);
+      const candidate = String(parsed?.api_url || "").replace(/\/+$/u, "");
+      if (!candidate) return;
+      const url = new URL(candidate);
+      const local = url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+      if (url.protocol !== "https:" && !local) throw new Error("Shared-description API must use HTTPS");
+      apiUrl = url.href.replace(/\/+$/u, "");
+      status = "loading";
+    } catch (error) {
+      status = "unavailable";
+      errorMessage = String(error?.message || error);
+    }
+  }
+
+  function saveSession(next) {
+    session = next;
+  }
+
+  function activeSession() {
+    if (!session) return null;
+    if (Date.parse(session.expires_at) <= Date.now() + 30_000) {
+      saveSession(null);
+      return null;
+    }
+    return session;
+  }
+
+  function cleanDescription(value) {
+    return String(value || "").replace(/\r\n?/g, "\n").trim();
+  }
+
+  function editingContextAllowed() {
+    try {
+      return window.top === window.self && window.opener === null;
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  function requireEditingContext() {
+    if (!editingContextAllowed()) {
+      throw new SharedDescriptionError("Open the gallery directly in a new tab to edit shared descriptions.", { code: "unsafe_editing_context" });
+    }
+  }
+
+  function normalizeRecord(mediaId, value) {
+    const description = cleanDescription(value?.description);
+    const deleted = value?.deleted === true;
+    const revision = Number(value?.revision);
+    const updatedAt = String(value?.updated_at || "");
+    if (!mediaId || (!deleted && !description) || !Number.isInteger(revision) || revision < 1 || !Number.isFinite(Date.parse(updatedAt))) return null;
+    return Object.freeze({ media_id: mediaId, description: deleted ? "" : description, deleted, revision, updated_at: updatedAt });
+  }
+
+  function notify(reason) {
+    window.dispatchEvent(new CustomEvent(CHANGE_EVENT, {
+      detail: { reason, status, count: records.size, authenticated: Boolean(activeSession()), error: errorMessage }
+    }));
+  }
+
+  async function apiFetch(path, options = {}) {
+    if (!apiUrl) throw new SharedDescriptionError("Shared descriptions are not configured for this build.", { code: "sync_disabled" });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12_000);
+    try {
+      const response = await fetch(`${apiUrl}${path}`, {
+        credentials: "omit",
+        ...options,
+        signal: controller.signal,
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (response.status === 401 && payload?.error?.code !== "invalid_editor_code") saveSession(null);
+        throw new SharedDescriptionError(payload?.error?.message || `Shared-description service returned HTTP ${response.status}.`, {
+          status: response.status,
+          code: payload?.error?.code,
+          current: payload?.current,
+        });
+      }
+      return payload;
+    } catch (error) {
+      if (error instanceof SharedDescriptionError) throw error;
+      const message = error?.name === "AbortError" ? "The shared-description service timed out." : "The shared-description service is offline.";
+      throw new SharedDescriptionError(message, { code: "network_error" });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function refreshDescriptions(options = {}) {
+    if (!apiUrl) {
+      notify("disabled");
+      return status;
+    }
+    lastRefreshAt = Date.now();
+    status = "loading";
+    errorMessage = "";
+    try {
+      const payload = await apiFetch("/v1/descriptions", options.fresh ? { cache: "no-store" } : {});
+      if (payload?.schema !== SCHEMA || Number(payload.schema_version) !== 1 || payload.site_id !== SITE_ID || typeof payload.descriptions !== "object") {
+        throw new SharedDescriptionError("The shared-description service returned incompatible data.", { code: "invalid_snapshot" });
+      }
+      records.clear();
+      Object.entries(payload.descriptions || {}).forEach(([mediaId, raw]) => {
+        const record = normalizeRecord(mediaId, raw);
+        if (record) records.set(mediaId, record);
+      });
+      status = "ready";
+      notify("snapshot");
+    } catch (error) {
+      status = "unavailable";
+      errorMessage = error.message;
+      notify("error");
+    }
+    return status;
+  }
+
+  function startRefresh(options) {
+    const pending = refreshDescriptions(options);
+    refreshPromise = pending;
+    pending.finally(() => {
+      if (refreshPromise === pending) refreshPromise = null;
+    });
+    return pending;
+  }
+
+  function refresh(options = {}) {
+    if (refreshPromise) {
+      return options.fresh ? refreshPromise.then(() => startRefresh(options)) : refreshPromise;
+    }
+    return startRefresh(options);
+  }
+
+  function refreshIfStale() {
+    if (apiUrl && Date.now() - lastRefreshAt >= 15_000) void refresh();
+  }
+
+  async function authenticate(editorCode) {
+    if (!apiUrl) return false;
+    requireEditingContext();
+    if (activeSession()) return true;
+    if (authenticationPromise) return authenticationPromise;
+    authenticationPromise = (async () => {
+      try {
+        const payload = await apiFetch("/v1/session", {
+          method: "POST",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ editor_code: String(editorCode || "") }),
+        });
+        if (typeof payload.token !== "string" || !Number.isFinite(Date.parse(payload.expires_at || ""))) {
+          throw new SharedDescriptionError("The shared-description service returned an invalid editing session.", { code: "invalid_session_response" });
+        }
+        saveSession({ token: payload.token, expires_at: payload.expires_at });
+        notify("authenticated");
+        return true;
+      } finally {
+        authenticationPromise = null;
+      }
+    })();
+    return authenticationPromise;
+  }
+
+  async function ensureSession(editorCodeProvider) {
+    requireEditingContext();
+    if (activeSession()) return true;
+    if (authenticationPromise && await authenticationPromise) return true;
+    const editorCode = await editorCodeProvider();
+    if (!editorCode) throw new SharedDescriptionError("The description remains saved on this device; publishing was cancelled.", { code: "authentication_cancelled" });
+    return authenticate(editorCode);
+  }
+
+  function rememberConflict(mediaId, error) {
+    if (!(error instanceof SharedDescriptionError) || error.code !== "revision_conflict") return;
+    const latest = normalizeRecord(mediaId, error.current);
+    if (latest) records.set(mediaId, latest);
+    else records.delete(mediaId);
+    notify("conflict");
+  }
+
+  async function save(mediaId, description, options = {}) {
+    requireEditingContext();
+    let current = records.get(mediaId) || null;
+    const cleaned = cleanDescription(description);
+    const suppliedRevision = Number(options.expectedRevision);
+    const expectedRevision = Number.isInteger(suppliedRevision) && suppliedRevision >= 0
+      ? suppliedRevision
+      : (current?.revision || 0);
+    const token = activeSession()?.token;
+    if (!token) throw new SharedDescriptionError("Enter the separate editor code before publishing.", { code: "session_required" });
+    let payload;
+    if (!cleaned) {
+      // A failed or unfinished initial snapshot cannot prove that there is
+      // nothing to delete. Refresh before treating an empty edit as a no-op.
+      if (!current && status !== "ready") {
+        await refresh();
+        if (status !== "ready") {
+          throw new SharedDescriptionError(errorMessage || "The shared-description service is offline.", { code: "snapshot_unavailable" });
+        }
+        current = records.get(mediaId) || null;
+      }
+      try {
+        payload = await apiFetch(`/v1/descriptions/${encodeURIComponent(mediaId)}`, {
+          method: "DELETE",
+          cache: "no-store",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ expected_revision: expectedRevision }),
+        });
+      } catch (error) {
+        rememberConflict(mediaId, error);
+        throw error;
+      }
+      const tombstone = normalizeRecord(mediaId, payload.description);
+      if (tombstone) records.set(mediaId, tombstone);
+      else records.delete(mediaId);
+      notify("deleted");
+      return null;
+    }
+    try {
+      payload = await apiFetch(`/v1/descriptions/${encodeURIComponent(mediaId)}`, {
+        method: "PUT",
+        cache: "no-store",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ description: cleaned, expected_revision: expectedRevision }),
+      });
+    } catch (error) {
+      rememberConflict(mediaId, error);
+      throw error;
+    }
+    const saved = normalizeRecord(mediaId, payload.description);
+    if (!saved) throw new SharedDescriptionError("The service returned an invalid saved description.", { code: "invalid_save_response" });
+    records.set(mediaId, saved);
+    notify("saved");
+    return saved;
+  }
+
+  function logout() {
+    saveSession(null);
+    notify("logout");
+  }
+
+  function exportSnapshot() {
+    const descriptions = {};
+    [...records.entries()].sort(([first], [second]) => first.localeCompare(second)).forEach(([mediaId, record]) => {
+      descriptions[mediaId] = {
+        description: record.description,
+        deleted: record.deleted,
+        revision: record.revision,
+        updated_at: record.updated_at,
+      };
+    });
+    return {
+      schema: SCHEMA,
+      schema_version: 1,
+      site_id: SITE_ID,
+      service_status: status,
+      descriptions,
+    };
+  }
+
+  loadConfig();
+  window.addEventListener("focus", refreshIfStale);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshIfStale();
+  });
+  const ready = refresh();
+  window.UCMSharedDescriptions = Object.freeze({
+    siteId: SITE_ID,
+    schema: SCHEMA,
+    changeEvent: CHANGE_EVENT,
+    get enabled() { return Boolean(apiUrl); },
+    get status() { return status; },
+    get error() { return errorMessage; },
+    get authenticated() { return Boolean(activeSession()); },
+    get editingContextAllowed() { return editingContextAllowed(); },
+    get count() { return records.size; },
+    get(mediaId) { return records.get(String(mediaId || "")) || null; },
+    refresh,
+    authenticate,
+    ensureSession,
+    save,
+    logout,
+    exportSnapshot,
+    ready,
+    SharedDescriptionError,
+  });
+})();
   </script>
   <script>
 (() => {
@@ -7737,6 +8345,7 @@ Teams earn points by successful completion of design reviews, designing and asse
   function lock({ forget = true } = {}) {
     clearTimeout(expiryTimer);
     if (forget) removeRememberedAccess();
+    globalThis.UCMSharedDescriptions?.logout?.();
     document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
     root.dataset.ucmAccess = "locked";
     gate.hidden = false;
@@ -7901,8 +8510,11 @@ Teams earn points by successful completion of design reviews, designing and asse
 
   const SCHEMA = "fsaherc-person-annotations";
   const SCHEMA_VERSION = 1;
+  const SHARED_DESCRIPTION_SCHEMA = "fsaherc-shared-image-descriptions";
+  const SHARED_DESCRIPTION_SCHEMA_VERSION = 1;
   const SITE_ID = "fsaherc.ucm-2026-herc-rover-gallery";
   const STORAGE_KEY = `${SITE_ID}.annotations.v1`;
+  const UI_PREFERENCES_KEY = `${SITE_ID}.ui.v1`;
   const SOURCE_URL = document.querySelector('link[rel="canonical"]')?.href || location.href;
   const seedDirectory = JSON.parse(document.querySelector("#seed-people-data").textContent);
   const seededPeople = seedDirectory.people || [];
@@ -7937,7 +8549,9 @@ Teams earn points by successful completion of design reviews, designing and asse
   const imageDescription = document.querySelector("#image-description");
   const descriptionSave = document.querySelector("#description-save");
   const descriptionSaveStatus = document.querySelector("#description-save-status");
+  const descriptionScopeBadge = document.querySelector("#description-scope-badge");
   const viewerDescription = document.querySelector("#viewer-description");
+  const viewerFooter = document.querySelector(".viewer-footer");
   const penToggle = document.querySelector("#pen-toggle");
   const penCanvas = document.querySelector("#pen-canvas");
   const penControls = document.querySelector("#pen-controls");
@@ -7972,6 +8586,20 @@ Teams earn points by successful completion of design reviews, designing and asse
   const importFile = document.querySelector("#import-file");
   const clearAnnotations = document.querySelector("#clear-annotations");
   const annotationStatus = document.querySelector("#annotation-status");
+  const editorCodeDialog = document.querySelector("#editor-code-dialog");
+  const editorCodeForm = document.querySelector("#editor-code-form");
+  const editorCodeInput = document.querySelector("#editor-code-input");
+  const editorCodeStatus = document.querySelector("#editor-code-status");
+  const editorCodeClose = document.querySelector("#editor-code-close");
+  const editorCodeCancel = document.querySelector("#editor-code-cancel");
+  const editorCodeSubmit = document.querySelector("#editor-code-submit");
+  const descriptionConflictDialog = document.querySelector("#description-conflict-dialog");
+  const descriptionConflictLocal = document.querySelector("#description-conflict-local");
+  const descriptionConflictShared = document.querySelector("#description-conflict-shared");
+  const descriptionConflictCancel = document.querySelector("#description-conflict-cancel");
+  const descriptionConflictUseShared = document.querySelector("#description-conflict-use-shared");
+  const descriptionConflictReplace = document.querySelector("#description-conflict-replace");
+  const sharedDescriptions = globalThis.UCMSharedDescriptions || null;
 
   let statusTimer = null;
   let storageAvailable = true;
@@ -7986,15 +8614,39 @@ Teams earn points by successful completion of design reviews, designing and asse
   let touchCount = 0;
   let tagSaveInProgress = false;
   let descriptionSaveInProgress = false;
+  let descriptionPanelPreferredOpen = loadDescriptionPanelPreference();
   let penMode = false;
   let penColor = "#ffd166";
   let penThickness = 5;
   let penStrokes = [];
   let activePenStroke = null;
   let activePenPointer = null;
+  let editorCodeResolver = null;
+  let editorCodePreviousFocus = null;
+  let descriptionConflictResolver = null;
+  let descriptionConflictPreviousFocus = null;
 
   function now() {
     return new Date().toISOString();
+  }
+
+  function loadDescriptionPanelPreference() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(UI_PREFERENCES_KEY) || "{}");
+      return saved.description_panel_open === true;
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  function rememberDescriptionPanel(open) {
+    descriptionPanelPreferredOpen = Boolean(open);
+    try {
+      const saved = JSON.parse(localStorage.getItem(UI_PREFERENCES_KEY) || "{}");
+      localStorage.setItem(UI_PREFERENCES_KEY, JSON.stringify({ ...saved, description_panel_open: descriptionPanelPreferredOpen }));
+    } catch (_error) {
+      // The viewer preference is optional; annotation-storage errors are surfaced separately.
+    }
   }
 
   function announce(message) {
@@ -8003,6 +8655,53 @@ Teams earn points by successful completion of design reviews, designing and asse
     statusTimer = setTimeout(() => {
       annotationStatus.textContent = "";
     }, 4500);
+  }
+
+  function finishEditorCodeDialog(authenticated) {
+    const resolve = editorCodeResolver;
+    const previousFocus = editorCodePreviousFocus;
+    editorCodeResolver = null;
+    editorCodePreviousFocus = null;
+    editorCodeInput.value = "";
+    editorCodeSubmit.disabled = false;
+    editorCodeSubmit.removeAttribute("aria-busy");
+    editorCodeSubmit.textContent = "Unlock publishing";
+    if (editorCodeDialog.open) editorCodeDialog.close();
+    resolve?.(authenticated);
+    if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+  }
+
+  function requestEditorAuthentication() {
+    if (sharedDescriptions?.authenticated) return Promise.resolve(true);
+    if (editorCodeResolver) return Promise.resolve(false);
+    editorCodePreviousFocus = document.activeElement;
+    editorCodeStatus.textContent = "Ready";
+    editorCodeStatus.dataset.state = "ready";
+    editorCodeDialog.showModal();
+    requestAnimationFrame(() => editorCodeInput.focus({ preventScroll: true }));
+    return new Promise(resolve => { editorCodeResolver = resolve; });
+  }
+
+  function finishDescriptionConflict(action) {
+    const resolve = descriptionConflictResolver;
+    const previousFocus = descriptionConflictPreviousFocus;
+    descriptionConflictResolver = null;
+    descriptionConflictPreviousFocus = null;
+    descriptionConflictLocal.textContent = "";
+    descriptionConflictShared.textContent = "";
+    if (descriptionConflictDialog.open) descriptionConflictDialog.close();
+    resolve?.(action);
+    if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+  }
+
+  function requestDescriptionConflict(localDraft, sharedVersion) {
+    if (descriptionConflictResolver) return Promise.resolve("cancel");
+    descriptionConflictPreviousFocus = document.activeElement;
+    descriptionConflictLocal.textContent = localDraft || "(Empty description)";
+    descriptionConflictShared.textContent = sharedVersion || "(The shared description was removed.)";
+    descriptionConflictDialog.showModal();
+    requestAnimationFrame(() => descriptionConflictCancel.focus({ preventScroll: true }));
+    return new Promise(resolve => { descriptionConflictResolver = resolve; });
   }
 
   function nextPaint() {
@@ -8131,7 +8830,10 @@ Teams earn points by successful completion of design reviews, designing and asse
         identity,
         tags,
         description: cleanText(entry.description),
-        description_updated_at: cleanText(entry.description_updated_at, 40)
+        description_updated_at: cleanText(entry.description_updated_at, 40),
+        description_base_revision: Number.isSafeInteger(entry.description_base_revision) && entry.description_base_revision >= 0
+          ? entry.description_base_revision
+          : null
       };
     });
     return normalized;
@@ -8277,8 +8979,21 @@ Teams earn points by successful completion of design reviews, designing and asse
     const identity = identityFor(link);
     if (!identity) return null;
     const key = mediaKey(identity);
-    if (create && !state.media[key]) state.media[key] = { identity, tags: [], description: "", description_updated_at: "" };
+    if (create && !state.media[key]) state.media[key] = { identity, tags: [], description: "", description_updated_at: "", description_base_revision: null };
     return state.media[key] || null;
+  }
+
+  function descriptionForLink(link) {
+    const identity = identityFor(link);
+    if (!identity) return { description: "", scope: "none", revision: 0 };
+    const local = entryForLink(link);
+    if (local?.description_updated_at) {
+      return { description: cleanText(local.description), scope: "local", revision: 0 };
+    }
+    const shared = sharedDescriptions?.get(mediaKey(identity));
+    return shared && !shared.deleted
+      ? { description: cleanText(shared.description), scope: "shared", revision: Number(shared.revision) || 0 }
+      : { description: "", scope: "none", revision: 0 };
   }
 
   function currentTags() {
@@ -8354,7 +9069,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         const tags = taggable(link) ? entry?.tags || [] : [];
         tags.forEach(tag => names.add(displayName(tag.person_id, tag.display_name)));
         const tagNames = [...new Set(tags.map(tag => displayName(tag.person_id, tag.display_name)))];
-        const description = cleanText(entry?.description);
+        const description = descriptionForLink(link).description;
         const itemSearch = [...tagNames, description].filter(Boolean).join(" ").toLocaleLowerCase();
         item.dataset.annotationSearch = itemSearch;
         if (itemSearch) localSearchTerms.add(itemSearch);
@@ -8717,38 +9432,69 @@ Teams earn points by successful completion of design reviews, designing and asse
   }
 
   function currentDescription() {
-    return identityFor(currentImage) ? cleanText(entryForLink(currentImage)?.description) : "";
+    return descriptionForLink(currentImage).description;
   }
 
   function renderViewerDescription() {
-    const description = currentDescription();
+    const record = descriptionForLink(currentImage);
+    const description = record.description;
     viewerDescription.hidden = !description || !viewer.open;
     viewerDescription.textContent = description;
     viewerDescription.title = description;
     descriptionToggle.dataset.hasDescription = String(Boolean(description));
-    descriptionToggle.title = description ? "Edit this device's saved image description" : "Add a searchable image description on this device";
+    descriptionToggle.dataset.descriptionScope = record.scope;
+    descriptionToggle.title = description
+      ? `Edit this ${record.scope === "shared" ? "shared" : "device-local"} image description`
+      : "Add a searchable image description";
     descriptionToggle.disabled = !identityFor(currentImage);
+    descriptionToggle.setAttribute("aria-pressed", String(!descriptionPanel.hidden));
+    descriptionToggle.setAttribute("aria-expanded", String(!descriptionPanel.hidden));
+  }
+
+  function positionDescriptionPanel() {
+    if (descriptionPanel.hidden || !viewerFooter || !viewerStage.clientHeight) return;
+    const gap = 8;
+    descriptionPanel.style.bottom = `${viewerFooter.offsetHeight + gap}px`;
+    descriptionPanel.style.maxHeight = `${Math.max(140, viewerStage.clientHeight - gap * 2)}px`;
   }
 
   function closeDescriptionPanel(options = {}) {
     const wasOpen = !descriptionPanel.hidden;
+    if (options.remember !== false) rememberDescriptionPanel(false);
     descriptionPanel.hidden = true;
+    descriptionToggle.setAttribute("aria-pressed", "false");
+    descriptionToggle.setAttribute("aria-expanded", "false");
+    descriptionToggle.title = currentDescription() ? "Open the image description editor" : "Add a searchable image description";
     descriptionSaveInProgress = false;
     descriptionSave.disabled = false;
     descriptionSave.removeAttribute("aria-busy");
     if (wasOpen && options.restoreFocus !== false && viewer.open && !descriptionToggle.disabled) descriptionToggle.focus({ preventScroll: true });
   }
 
-  function openDescriptionPanel() {
+  function openDescriptionPanel(options = {}) {
     if (!identityFor(currentImage)) return;
+    if (options.remember !== false) rememberDescriptionPanel(true);
     setAnnotationMode(false);
     setPenMode(false);
     closeTagPanel();
+    const entry = entryForLink(currentImage, true);
+    const currentIdentity = identityFor(currentImage);
+    if (entry && !entry.description_updated_at && entry.description_base_revision === null && currentIdentity) {
+      entry.description_base_revision = sharedDescriptions?.get(mediaKey(currentIdentity))?.revision || 0;
+    }
     imageDescription.value = currentDescription();
-    descriptionSaveStatus.textContent = "Ready / this device only";
+    const sharedReady = sharedDescriptions?.enabled && sharedDescriptions.status === "ready";
+    descriptionSaveStatus.textContent = sharedReady
+      ? (sharedDescriptions.authenticated ? "Ready to save for everyone" : "Ready; the separate editor code is required to publish")
+      : (sharedDescriptions?.enabled ? "Shared service offline; changes stay on this device" : "Ready / this device only");
     descriptionSaveStatus.dataset.state = "ready";
+    if (descriptionScopeBadge) descriptionScopeBadge.textContent = sharedReady ? "Shared" : "This device only";
     descriptionPanel.hidden = false;
-    imageDescription.focus({ preventScroll: true });
+    descriptionToggle.setAttribute("aria-pressed", "true");
+    descriptionToggle.setAttribute("aria-expanded", "true");
+    descriptionToggle.title = "Close the image description editor";
+    positionDescriptionPanel();
+    if (options.focus !== false) imageDescription.focus({ preventScroll: true });
   }
 
   function updatePenButtons() {
@@ -8977,10 +9723,40 @@ Teams earn points by successful completion of design reviews, designing and asse
     persist(`Deleted ${person.display_name}`);
   }
 
-  function exportData() {
+  function sharedDescriptionExportSnapshot() {
+    const snapshot = sharedDescriptions?.exportSnapshot?.() || {
+      schema: SHARED_DESCRIPTION_SCHEMA,
+      schema_version: SHARED_DESCRIPTION_SCHEMA_VERSION,
+      site_id: SITE_ID,
+      service_status: "disabled",
+      descriptions: {},
+    };
+    return {
+      schema: SHARED_DESCRIPTION_SCHEMA,
+      schema_version: SHARED_DESCRIPTION_SCHEMA_VERSION,
+      site_id: SITE_ID,
+      captured_at: now(),
+      read_only: true,
+      import_behavior: "ignored_by_annotation_import_and_never_republished",
+      service_status: cleanText(snapshot.service_status, 40) || "unknown",
+      descriptions: snapshot.descriptions && typeof snapshot.descriptions === "object" ? snapshot.descriptions : {},
+    };
+  }
+
+  function importedSharedDescriptionCount(raw) {
+    const snapshot = raw?.shared_descriptions_read_only;
+    if (!snapshot || snapshot.schema !== SHARED_DESCRIPTION_SCHEMA || Number(snapshot.schema_version) !== SHARED_DESCRIPTION_SCHEMA_VERSION) return 0;
+    if (snapshot.site_id !== SITE_ID || snapshot.read_only !== true || !snapshot.descriptions || typeof snapshot.descriptions !== "object") return 0;
+    return Object.values(snapshot.descriptions).filter(record => cleanText(record?.description)).length;
+  }
+
+  async function exportData() {
+    if (sharedDescriptions?.enabled) await sharedDescriptions.refresh();
     const exported = JSON.parse(JSON.stringify(state));
     exported.exported_at = now();
     exported.source_url = SOURCE_URL;
+    exported.shared_descriptions_read_only = sharedDescriptionExportSnapshot();
+    const sharedCount = Object.values(exported.shared_descriptions_read_only.descriptions).filter(record => !record?.deleted).length;
     const blob = new Blob([`${JSON.stringify(exported, null, 2)}\n`], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -8990,7 +9766,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    announce("Exported person tags, image descriptions, personal notes, and custom people as JSON");
+    announce(`Exported local annotations and ${sharedCount} shared ${sharedCount === 1 ? "description" : "descriptions"} as a read-only JSON snapshot`);
   }
 
   function sameTag(first, second) {
@@ -9025,14 +9801,16 @@ Teams earn points by successful completion of design reviews, designing and asse
     });
     Object.values(imported.media).forEach(importedEntry => {
       const key = mediaKey(importedEntry.identity);
-      const target = state.media[key] || (state.media[key] = { identity: importedEntry.identity, tags: [], description: "", description_updated_at: "" });
+      const target = state.media[key] || (state.media[key] = { identity: importedEntry.identity, tags: [], description: "", description_updated_at: "", description_base_revision: null });
       if (importedEntry.description_updated_at && (!target.description_updated_at || String(importedEntry.description_updated_at) > String(target.description_updated_at))) {
         target.description = importedEntry.description;
         target.description_updated_at = importedEntry.description_updated_at;
+        target.description_base_revision = importedEntry.description_base_revision;
         updatedDescriptions += 1;
       } else if (importedEntry.description && !target.description) {
         target.description = importedEntry.description;
         target.description_updated_at = importedEntry.description_updated_at || now();
+        target.description_base_revision = importedEntry.description_base_revision;
         updatedDescriptions += 1;
       }
       importedEntry.tags.forEach(importedTag => {
@@ -9056,19 +9834,25 @@ Teams earn points by successful completion of design reviews, designing and asse
     importFile.value = "";
     if (!file) return;
     try {
-      const imported = normalizeState(JSON.parse(await file.text()));
+      const raw = JSON.parse(await file.text());
+      const ignoredSharedCount = importedSharedDescriptionCount(raw);
+      const imported = normalizeState(raw);
       const importedTagCount = Object.values(imported.media).reduce((sum, entry) => sum + entry.tags.length, 0);
       const importedDescriptionCount = Object.values(imported.media).filter(entry => cleanText(entry.description)).length;
+      const sharedNotice = ignoredSharedCount
+        ? ` The file's ${ignoredSharedCount} read-only shared ${ignoredSharedCount === 1 ? "description" : "descriptions"} will be ignored and never republished.`
+        : "";
       const question = importMode === "replace"
-        ? `Replace all current local annotations with ${importedTagCount} person tags and ${importedDescriptionCount} image descriptions from ${file.name}?`
-        : `Merge ${importedTagCount} person tags and ${importedDescriptionCount} image descriptions from ${file.name} into the current annotations?`;
+        ? `Replace all current local annotations with ${importedTagCount} person tags and ${importedDescriptionCount} image descriptions from ${file.name}?${sharedNotice}`
+        : `Merge ${importedTagCount} person tags and ${importedDescriptionCount} image descriptions from ${file.name} into the current annotations?${sharedNotice}`;
       if (!confirm(question)) return;
+      const ignoredSuffix = ignoredSharedCount ? `; ignored ${ignoredSharedCount} read-only shared descriptions` : "";
       if (importMode === "replace") {
         state = imported;
-        persist(`Replaced local data with ${importedTagCount} tags and ${importedDescriptionCount} descriptions`);
+        persist(`Replaced local data with ${importedTagCount} tags and ${importedDescriptionCount} descriptions${ignoredSuffix}`);
       } else {
         const result = mergeImported(imported);
-        persist(`Merged ${result.addedTags} new tags and ${result.updatedDescriptions} descriptions${result.conflicts ? `; resolved ${result.conflicts} ID conflicts` : ""}`);
+        persist(`Merged ${result.addedTags} new tags and ${result.updatedDescriptions} descriptions${result.conflicts ? `; resolved ${result.conflicts} ID conflicts` : ""}${ignoredSuffix}`);
       }
     } catch (error) {
       announce(`Import failed: ${error.message}`);
@@ -9108,18 +9892,22 @@ Teams earn points by successful completion of design reviews, designing and asse
   window.renderAnnotationMarkers = () => {
     positionMarkers();
     renderPenCanvas();
+    positionDescriptionPanel();
   };
   window.annotationImageChanged = () => {
+    const restoreDescription = descriptionPanelPreferredOpen;
     setAnnotationMode(false);
     closeTagPanel();
-    closeDescriptionPanel({ restoreFocus: false });
+    closeDescriptionPanel({ restoreFocus: false, remember: false });
     resetPenDrawing();
     updateViewerAnnotationControls();
+    // Opening the editor is a durable viewer preference; navigation only swaps its content.
+    if (restoreDescription) openDescriptionPanel({ focus: false, remember: false });
   };
   window.annotationViewerClosed = () => {
     setAnnotationMode(false);
     closeTagPanel();
-    closeDescriptionPanel({ restoreFocus: false });
+    closeDescriptionPanel({ restoreFocus: false, remember: false });
     resetPenDrawing();
     annotationLayer.replaceChildren();
   };
@@ -9235,14 +10023,70 @@ Teams earn points by successful completion of design reviews, designing and asse
     }
   });
 
-  descriptionToggle.addEventListener("click", openDescriptionPanel);
+  descriptionToggle.addEventListener("click", () => {
+    if (descriptionPanel.hidden) openDescriptionPanel();
+    else closeDescriptionPanel();
+  });
   descriptionClose.addEventListener("click", closeDescriptionPanel);
   descriptionCancel.addEventListener("click", closeDescriptionPanel);
+  editorCodeClose.addEventListener("click", () => finishEditorCodeDialog(false));
+  editorCodeCancel.addEventListener("click", () => finishEditorCodeDialog(false));
+  editorCodeDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    finishEditorCodeDialog(false);
+  });
+  editorCodeDialog.addEventListener("close", () => {
+    if (editorCodeResolver) finishEditorCodeDialog(false);
+  });
+  descriptionConflictCancel.addEventListener("click", () => finishDescriptionConflict("cancel"));
+  descriptionConflictUseShared.addEventListener("click", () => finishDescriptionConflict("shared"));
+  descriptionConflictReplace.addEventListener("click", () => finishDescriptionConflict("replace"));
+  descriptionConflictDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    finishDescriptionConflict("cancel");
+  });
+  descriptionConflictDialog.addEventListener("close", () => {
+    if (descriptionConflictResolver) finishDescriptionConflict("cancel");
+  });
+  editorCodeForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const editorCode = editorCodeInput.value;
+    if (editorCode.length < 16 || editorCode.length > 128 || /\s/u.test(editorCode)) {
+      editorCodeStatus.textContent = "Use the 16-128 character editor code without spaces.";
+      editorCodeStatus.dataset.state = "error";
+      editorCodeInput.focus();
+      editorCodeInput.select();
+      return;
+    }
+    editorCodeSubmit.disabled = true;
+    editorCodeSubmit.setAttribute("aria-busy", "true");
+    editorCodeSubmit.textContent = "Checking...";
+    editorCodeStatus.textContent = "Checking the editor code...";
+    editorCodeStatus.dataset.state = "saving";
+    try {
+      await sharedDescriptions.authenticate(editorCode);
+      editorCodeStatus.textContent = "Publishing unlocked for this tab.";
+      editorCodeStatus.dataset.state = "saved";
+      finishEditorCodeDialog(true);
+    } catch (error) {
+      editorCodeStatus.textContent = error?.code === "invalid_editor_code"
+        ? "That editor code was not accepted."
+        : (error?.message || "The publishing service could not open a session.");
+      editorCodeStatus.dataset.state = "error";
+      editorCodeInput.value = "";
+      editorCodeInput.focus();
+      editorCodeSubmit.disabled = false;
+      editorCodeSubmit.removeAttribute("aria-busy");
+      editorCodeSubmit.textContent = "Unlock publishing";
+    }
+  });
   descriptionForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (descriptionSaveInProgress) return;
+    const savedIdentity = identityFor(currentImage);
     const entry = entryForLink(currentImage, true);
-    if (!entry) return;
+    if (!entry || !savedIdentity) return;
+    const savedMediaKey = mediaKey(savedIdentity);
     descriptionSaveInProgress = true;
     descriptionSave.disabled = true;
     descriptionSave.setAttribute("aria-busy", "true");
@@ -9251,16 +10095,86 @@ Teams earn points by successful completion of design reviews, designing and asse
     descriptionSaveStatus.dataset.state = "saving";
     await nextPaint();
     await new Promise(resolve => setTimeout(resolve, 120));
+    const hadUnbasedDraft = Boolean(entry.description_updated_at) && entry.description_base_revision === null;
     entry.description = cleanText(imageDescription.value);
     entry.description_updated_at = now();
     const saved = persist("");
-    descriptionSaveStatus.textContent = saved ? "Description saved on this device" : "Description is held in memory only; storage save failed";
-    descriptionSaveStatus.dataset.state = saved ? "saved" : "error";
+    let finalMessage = saved ? "Description saved on this device" : "Description is held in memory only; storage save failed";
+    let finalState = saved ? "saved" : "error";
+
+    if (sharedDescriptions?.enabled) {
+      descriptionSave.textContent = "Publishing...";
+      descriptionSaveStatus.textContent = saved ? "Saved here; publishing for everyone..." : "Publishing while local storage is unavailable...";
+      const acceptPublished = (published, message) => {
+        entry.description = "";
+        entry.description_updated_at = "";
+        entry.description_base_revision = null;
+        persist("");
+        if (identityFor(currentImage) && mediaKey(identityFor(currentImage)) === savedMediaKey) imageDescription.value = published?.description || "";
+        finalMessage = message;
+        finalState = "saved";
+      };
+      try {
+        const authenticated = await requestEditorAuthentication();
+        if (!authenticated) throw new sharedDescriptions.SharedDescriptionError("Publishing was cancelled.", { code: "authentication_cancelled" });
+        if (hadUnbasedDraft) {
+          await sharedDescriptions.refresh({ fresh: true });
+          if (sharedDescriptions.status !== "ready") {
+            throw new sharedDescriptions.SharedDescriptionError(
+              sharedDescriptions.error || "The shared-description snapshot is unavailable.",
+              { code: "snapshot_unavailable" }
+            );
+          }
+          const currentShared = sharedDescriptions.get(savedMediaKey);
+          const action = await requestDescriptionConflict(entry.description, currentShared?.description || "");
+          if (action === "shared") {
+            acceptPublished(currentShared, currentShared && !currentShared.deleted ? "Device draft discarded; using the shared description" : "Device draft discarded; the shared description is empty");
+          } else if (action === "replace") {
+            const published = await sharedDescriptions.save(savedMediaKey, entry.description, { expectedRevision: currentShared?.revision || 0 });
+            acceptPublished(published, published ? "Shared description deliberately replaced with your draft" : "Shared description deliberately removed");
+          } else {
+            finalMessage = "Your device draft was kept. Nothing shared was changed.";
+            finalState = "error";
+          }
+        } else {
+          const published = await sharedDescriptions.save(savedMediaKey, entry.description, { expectedRevision: entry.description_base_revision });
+          acceptPublished(published, published ? "Description saved for everyone" : "Shared description removed for everyone");
+        }
+      } catch (error) {
+        if (error?.code === "revision_conflict") {
+          const action = await requestDescriptionConflict(entry.description, error.current?.description || "");
+          if (action === "shared") {
+            acceptPublished(error.current, error.current && !error.current.deleted ? "Device draft discarded; using the newer shared description" : "Device draft discarded; the shared description was removed");
+          } else if (action === "replace") {
+            try {
+              const published = await sharedDescriptions.save(savedMediaKey, entry.description, { expectedRevision: error.current?.revision || 0 });
+              acceptPublished(published, published ? "Newer shared description deliberately replaced with your draft" : "Shared description deliberately removed");
+            } catch (replacementError) {
+              finalMessage = replacementError?.code === "revision_conflict"
+                ? "The shared description changed again. Your device draft is still saved; compare the versions again before replacing it."
+                : `${replacementError?.message || "Shared publishing failed"} Your description remains saved on this device.`;
+              finalState = "error";
+            }
+          } else {
+            finalMessage = "Another device changed this description. Your device draft was kept and nothing shared was replaced.";
+            finalState = "error";
+          }
+        } else if (error?.code === "invalid_editor_code") {
+          finalMessage = "That editor code could not open an editing session. The description remains saved on this device.";
+        } else {
+          finalMessage = `${error?.message || "Shared publishing failed"} The description remains saved on this device.`;
+        }
+        finalState = "error";
+      }
+    }
+
+    descriptionSaveStatus.textContent = finalMessage;
+    descriptionSaveStatus.dataset.state = finalState;
     descriptionSaveInProgress = false;
     descriptionSave.disabled = false;
     descriptionSave.removeAttribute("aria-busy");
     descriptionSave.textContent = "Save description";
-    if (saved) announce(entry.description ? "Saved the searchable image description on this device" : "Removed the saved image description on this device");
+    announce(finalMessage);
   });
 
   penToggle.addEventListener("click", () => setPenMode(!penMode));
@@ -9422,6 +10336,11 @@ Teams earn points by successful completion of design reviews, designing and asse
       announce("Another tab changed local gallery data, but this tab could not read it");
     }
   });
+
+  if (sharedDescriptions) {
+    window.addEventListener(sharedDescriptions.changeEvent, () => renderAnnotationState());
+    sharedDescriptions.ready?.then(() => renderAnnotationState());
+  }
 
   renderAnnotationState();
 })();

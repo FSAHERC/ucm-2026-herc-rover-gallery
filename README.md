@@ -13,9 +13,10 @@ This repository hosts a source-linked visual archive of the University of Centra
 - A dependency-free browser with search, source and person filters, full-screen viewing, zoom, pan, downloads, and keyboard navigation
 - A sourced 22-person UCM roster with public roles, bios, evidence notes, confidence labels, and profile links in [`data/people.json`](./data/people.json)
 - Manual image nametags with small image-relative anchors, offset labels, accessible tag lists, and no face recognition
-- Searchable per-image descriptions, device-local personal notes, and custom people, autosaved unencrypted in browser localStorage and never uploaded by this static site
+- Searchable per-image descriptions with device-local drafts, plus publishing through the configured API using a separate editor code that is never embedded in Pages
+- Device-local personal notes and custom people, autosaved unencrypted in browser localStorage and never uploaded
 - A temporary viewer pen for visual markup; strokes are deliberately discarded on image change or viewer close
-- Versioned annotation JSON export plus confirmed merge or replacement import
+- Versioned annotation JSON export containing local data and a read-only shared-description snapshot; import never republishes the shared snapshot
 - A remembered client-side PIN curtain with an explicit **Lock site** control
 
 The 213 count describes archived image representations, not 213 claims of unique authorship or copyright. One video position has both its cover image and the exposed MP4. Two resolutions of the public symposium poster are retained because they came from separate source renditions.
@@ -40,4 +41,4 @@ Each gallery item links back to its original Instagram, LinkedIn, UCM Magazine, 
 
 ## Rebuild
 
-This site is assembled from the maintained research archive by `scripts/build_ucm_pages_site.rb` in the source research repository. An initial build accepts a plaintext PIN at build time through `--pin` or `UCM_GALLERY_PIN`; repeat builds accept the existing SHA-256 through `--pin-hash` or `UCM_GALLERY_PIN_HASH`. The builder hashes the PIN immediately and never writes it, although a literal `--pin` value may remain visible in shell history or a process listing. The build deliberately excludes saved HTML pages, browser logs, network traces, cookies, and session data.
+This site is assembled from the maintained research archive by `scripts/build_ucm_pages_site.rb` in the source research repository. An initial build accepts a plaintext PIN at build time through `--pin` or `UCM_GALLERY_PIN`; repeat builds accept the existing SHA-256 through `--pin-hash` or `UCM_GALLERY_PIN_HASH`. The optional shared-description Worker URL is supplied with `--api-url` or `UCM_GALLERY_API_URL`; only that public URL is embedded. The builder hashes the PIN immediately and never writes it, although a literal `--pin` value may remain visible in shell history or a process listing. The build deliberately excludes saved HTML pages, browser logs, network traces, cookies, and session data.
