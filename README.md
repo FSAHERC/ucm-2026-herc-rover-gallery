@@ -12,9 +12,11 @@ This repository hosts a source-linked visual archive of the University of Centra
 - Original post links, captions, carousel order, dimensions, SHA-256 hashes, and normalized source metadata
 - A dependency-free browser with search, source and person filters, full-screen viewing, zoom, pan, downloads, and keyboard navigation
 - A sourced 22-person UCM roster with public roles, bios, evidence notes, confidence labels, and profile links in [`data/people.json`](./data/people.json)
-- Manual image nametags with image-relative positioning, accessible tag lists, and no face recognition
-- Private-local personal notes and custom people, autosaved in browser localStorage and never uploaded by this static site
+- Manual image nametags with small image-relative anchors, offset labels, accessible tag lists, and no face recognition
+- Searchable per-image descriptions, device-local personal notes, and custom people, autosaved unencrypted in browser localStorage and never uploaded by this static site
+- A temporary viewer pen for visual markup; strokes are deliberately discarded on image change or viewer close
 - Versioned annotation JSON export plus confirmed merge or replacement import
+- A remembered client-side PIN curtain with an explicit **Lock site** control
 
 The 213 count describes archived image representations, not 213 claims of unique authorship or copyright. One video position has both its cover image and the exposed MP4. Two resolutions of the public symposium poster are retained because they came from separate source renditions.
 
@@ -26,7 +28,11 @@ The 213 count describes archived image representations, not 213 claims of unique
 - [Site inventory](./site_manifest.json)
 - [SHA-256 checksums](./SHA256SUMS)
 
-The gallery works without a build step. Open `index.html` locally or serve this directory with any static web server.
+The gallery works without a build step. Open `index.html` locally or serve this directory with any static web server; both entry points ask for the PIN.
+
+## PIN privacy boundary
+
+The PIN is a casual viewer curtain, not an authentication service or encryption. It blocks normal interaction with `index.html` and remembers a successful entry in that browser for 30 days. The unsalted SHA-256 hash is public, so a short PIN can be guessed offline. The repository, direct media URLs, unencrypted localStorage annotations, and unencrypted JSON exports also remain outside a real security boundary. Do not use the gate or personal-notes field to protect sensitive information.
 
 ## Sources and reuse
 
@@ -34,4 +40,4 @@ Each gallery item links back to its original Instagram, LinkedIn, UCM Magazine, 
 
 ## Rebuild
 
-This site is assembled from the maintained research archive by `scripts/build_ucm_pages_site.rb` in the source research repository. The build deliberately excludes saved HTML pages, browser logs, network traces, cookies, and session data.
+This site is assembled from the maintained research archive by `scripts/build_ucm_pages_site.rb` in the source research repository. An initial build accepts a plaintext PIN at build time through `--pin` or `UCM_GALLERY_PIN`; repeat builds accept the existing SHA-256 through `--pin-hash` or `UCM_GALLERY_PIN_HASH`. The builder hashes the PIN immediately and never writes it, although a literal `--pin` value may remain visible in shell history or a process listing. The build deliberately excludes saved HTML pages, browser logs, network traces, cookies, and session data.

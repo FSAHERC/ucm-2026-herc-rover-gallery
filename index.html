@@ -1,9 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ucm-access="locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UCM 2026 HERC Rover Design Gallery</title>
+<script data-ucm-access-bootstrap>
+  (() => {
+    const config = Object.freeze({"version":1,"pinHash":"0b84d526ccc9c813035997f20385d9bff46a8ab7870808a5383939a090487ee4"});
+    const storageKey = "fsaherc.ucm-2026-herc-rover-gallery.access.v1";
+    window.__UCM_ACCESS_GATE__ = config;
+    document.documentElement.dataset.ucmAccess = "locked";
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      const expiresAt = Number(saved?.expiresAt);
+      if (saved?.version === config.version && saved?.pinHash === config.pinHash && Number.isFinite(expiresAt) && expiresAt > Date.now()) {
+        document.documentElement.dataset.ucmAccess = "unlocked";
+      } else if (saved) {
+        localStorage.removeItem(storageKey);
+      }
+    } catch (_error) {
+      // Storage is optional; the full gate reports the fallback after parsing.
+    }
+  })();
+</script>
   <style>
     :root { color-scheme:light; --ink:#18191b; --muted:#62676c; --line:#d5d8da; --paper:#f5f6f4; --panel:#fff; --accent:#a6192e; --accent-dark:#781221; --teal:#156b69; --focus:#0078d4; }
     * { box-sizing:border-box; }
@@ -227,32 +246,63 @@
 
 .annotation-marker {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transform: translate(-12px, -50%);
-  pointer-events: auto;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
-.annotation-marker[data-edge="right"] {
-  flex-direction: row-reverse;
-  transform: translate(calc(-100% + 12px), -50%);
+.annotation-marker[hidden] {
+  display: none;
 }
 
 .annotation-pin {
-  width: 25px;
-  height: 25px;
-  flex: none;
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 2px solid #fff;
+  transform: translate(-50%, -50%);
+  border: 0;
   border-radius: 50%;
   color: #fff;
-  background: var(--accent);
-  box-shadow: 0 1px 5px rgba(0, 0, 0, .65);
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1;
+  background: transparent;
   cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.annotation-pin::before {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  content: "";
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 2px var(--accent), 0 1px 4px rgba(0, 0, 0, .78);
+}
+
+.annotation-index {
+  position: absolute;
+  left: calc(50% + 7px);
+  top: calc(50% - 17px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border: 1px solid rgba(255, 255, 255, .86);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(17, 19, 21, .94);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 14px;
+  opacity: 0;
+  transition: opacity 120ms ease;
 }
 
 .annotation-pin:active {
@@ -265,10 +315,68 @@
   outline-offset: 2px;
 }
 
+.annotation-pin:focus-visible::before,
+.annotation-marker:hover .annotation-pin::before,
+.annotation-marker[data-active="true"] .annotation-pin::before {
+  background: var(--accent);
+}
+
+.annotation-layer.annotation-mode-active .annotation-index,
+.annotation-marker:hover .annotation-index,
+.annotation-marker:focus-within .annotation-index,
+.annotation-marker[data-active="true"] .annotation-index {
+  opacity: 1;
+}
+
+.annotation-leader {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  height: 2px;
+  transform-origin: left center;
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .75);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.annotation-details {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  max-width: min(250px, calc(100vw - 24px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.annotation-marker:hover .annotation-details,
+.annotation-marker:focus-within .annotation-details,
+.annotation-marker[data-active="true"] .annotation-details,
+.annotation-marker:hover .annotation-leader,
+.annotation-marker:focus-within .annotation-leader,
+.annotation-marker[data-active="true"] .annotation-leader {
+  opacity: 1;
+  visibility: visible;
+}
+
+.annotation-marker:hover .annotation-details,
+.annotation-marker:focus-within .annotation-details,
+.annotation-marker[data-active="true"] .annotation-details {
+  pointer-events: auto;
+}
+
 .annotation-label {
   max-width: 190px;
+  min-height: 28px;
   overflow: hidden;
-  padding: 5px 7px;
+  padding: 4px 7px;
   border: 1px solid rgba(255, 255, 255, .72);
   border-radius: 5px;
   color: #fff;
@@ -289,7 +397,10 @@
 }
 
 .annotation-external {
-  padding: 4px 5px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 6px;
   border: 1px solid rgba(255, 255, 255, .72);
   border-radius: 4px;
   color: #fff;
@@ -441,6 +552,95 @@
   line-height: 1.4;
 }
 
+.tag-selection-status {
+  min-height: 24px;
+  margin: 8px 0 0;
+  padding: 4px 7px;
+  border-left: 3px solid #8e9499;
+  color: #e6e8e9;
+  background: #292d31;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.tag-selection-status[data-state="selected"] {
+  border-color: #55c58a;
+  color: #dff9ea;
+}
+
+.tag-selection-status[data-state="selected"]::before,
+.local-save-state output[data-state="saved"]::before {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  margin-right: 5px;
+  content: "";
+  border-radius: 50%;
+  background: #55c58a;
+  vertical-align: 1px;
+}
+
+.tag-selection-status[data-state="new"] {
+  border-color: #ffd166;
+  color: #fff4ca;
+}
+
+.local-save-state {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 0 11px;
+  color: #d8dbde;
+  font-size: 12px;
+}
+
+.device-only-badge {
+  flex: none;
+  padding: 3px 6px;
+  border: 1px solid #ffd166;
+  border-radius: 4px;
+  color: #111;
+  background: #ffd166;
+  font-size: 10px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.local-save-state output[data-state="saving"] {
+  color: #fff4ca;
+}
+
+.local-save-state output[data-state="saved"] {
+  color: #b9f3d4;
+}
+
+.local-save-state output[data-state="error"] {
+  color: #ffb6c1;
+}
+
+.tag-editor button[aria-busy="true"] {
+  cursor: wait;
+  opacity: .72;
+}
+
+.description-editor textarea {
+  width: 100%;
+  min-height: 132px;
+  resize: vertical;
+  padding: 9px 10px;
+  border: 1px solid #747a80;
+  border-radius: 5px;
+  color: #111;
+  background: #fff;
+  font: inherit;
+  line-height: 1.45;
+}
+
+.description-editor .local-save-state {
+  margin: 9px 0 12px;
+}
+
 .tag-editor-actions {
   display: flex;
   flex-wrap: wrap;
@@ -471,6 +671,171 @@
 
 .tag-summary:hover {
   text-decoration: underline;
+}
+
+.description-summary {
+  display: -webkit-box;
+  width: 100%;
+  margin: 5px 0 0;
+  overflow: hidden;
+  color: #43484c;
+  font-size: 11px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.description-summary[hidden] {
+  display: none;
+}
+
+.viewer-description {
+  min-width: 0;
+  flex: 1 0 100%;
+  margin: 0;
+  overflow: hidden;
+  color: #e4e7e9;
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewer-description::before {
+  color: #ffd166;
+  content: "Description: ";
+  font-weight: 800;
+}
+
+.annotation-toggle[data-has-description="true"]::after {
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  content: "";
+  border-radius: 50%;
+  background: #55c58a;
+}
+
+.pen-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.pen-toggle svg {
+  flex: none;
+}
+
+.pen-canvas {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.pen-canvas[hidden] {
+  display: none;
+}
+
+.pen-canvas.is-active {
+  cursor: crosshair;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.viewer-stage.pen-mode {
+  cursor: crosshair;
+}
+
+.pen-controls {
+  position: absolute;
+  z-index: 8;
+  right: 14px;
+  bottom: 72px;
+  width: min(360px, calc(100% - 28px));
+  display: grid;
+  grid-template-columns: auto minmax(110px, 1fr) auto;
+  align-items: center;
+  gap: 9px 12px;
+  padding: 11px 12px;
+  border: 1px solid #747a80;
+  border-radius: 6px;
+  color: #f7f7f7;
+  background: #1c1f22;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+}
+
+.pen-controls[hidden] {
+  display: none;
+}
+
+.pen-controls-heading {
+  display: grid;
+  gap: 2px;
+}
+
+.pen-controls-heading span {
+  color: #ffd166;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.pen-swatches {
+  display: flex;
+  gap: 6px;
+}
+
+.pen-swatches button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #72777c;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.pen-swatches button[aria-pressed="true"] {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #69b9ff;
+}
+
+.pen-size {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(90px, 1fr) 42px;
+  align-items: center;
+  gap: 8px;
+  color: #d7dade;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pen-size input {
+  width: 100%;
+}
+
+.pen-size output {
+  text-align: right;
+}
+
+.pen-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.pen-actions button {
+  min-height: 32px;
+  padding: 4px 7px;
+  border: 1px solid #747a80;
+  border-radius: 5px;
+  color: #fff;
+  background: #25292d;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
 }
 
 .media-item.has-person-tags {
@@ -862,18 +1227,259 @@
     overflow: auto;
   }
 
-  .annotation-marker {
-    transform: translate(-11px, -50%);
-  }
-
   .annotation-label {
     max-width: 125px;
+  }
+
+  .pen-controls {
+    right: 8px;
+    bottom: 108px;
+    width: calc(100% - 16px);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pen-swatches {
+    justify-content: flex-end;
+  }
+
+  .pen-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .annotation-index,
+  .annotation-leader,
+  .annotation-details,
   .annotation-status {
+    transition: none;
     scroll-behavior: auto;
+  }
+}
+html[data-ucm-access="locked"] {
+  color-scheme: light;
+  background: #eef0ee;
+  overflow: hidden;
+}
+
+html[data-ucm-access="locked"] body {
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+html[data-ucm-access="locked"] body > :not(#ucm-access-gate) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.ucm-access-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 18px;
+  overflow: auto;
+  place-items: center;
+  color: #202326;
+  background: #eef0ee;
+}
+
+html[data-ucm-access="locked"] .ucm-access-gate {
+  display: grid;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+html[data-ucm-access="unlocked"] .ucm-access-gate {
+  display: none;
+}
+
+.ucm-access-panel {
+  width: min(100%, 410px);
+  box-sizing: border-box;
+  padding: 28px;
+  border: 1px solid #b8bdba;
+  border-top: 5px solid #bd2031;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(20, 24, 22, .16);
+}
+
+.ucm-access-kicker {
+  margin: 0 0 8px;
+  color: #a41d2b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ucm-access-panel h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.ucm-access-intro {
+  margin: 10px 0 22px;
+  color: #555d59;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ucm-access-panel label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.ucm-access-pin {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid #8d9691;
+  border-radius: 5px;
+  color: #202326;
+  background: #fff;
+  font: inherit;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.ucm-access-pin:focus {
+  border-color: #11716d;
+  outline: 3px solid rgba(17, 113, 109, .2);
+  outline-offset: 1px;
+}
+
+.ucm-access-pin[aria-invalid="true"] {
+  border-color: #bd2031;
+}
+
+.ucm-access-submit {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px solid #9f1928;
+  border-radius: 5px;
+  color: #fff;
+  background: #bd2031;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ucm-access-submit:hover:not(:disabled) {
+  background: #a41d2b;
+}
+
+.ucm-access-submit:focus-visible,
+.ucm-lock-site:focus-visible {
+  outline: 3px solid rgba(17, 113, 109, .3);
+  outline-offset: 2px;
+}
+
+.ucm-access-submit:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.ucm-access-status {
+  min-height: 20px;
+  margin: 9px 0 0;
+  color: #a41d2b;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ucm-access-remember,
+.ucm-access-caveat {
+  color: #626a66;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ucm-access-remember {
+  margin: 18px 0 0;
+}
+
+.ucm-access-caveat {
+  margin: 11px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid #dde0de;
+}
+
+.ucm-lock-site {
+  min-height: 38px;
+  margin-left: auto;
+  padding: 7px 10px;
+  border: 1px solid #7f8883;
+  border-radius: 5px;
+  color: #202326;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ucm-lock-site:hover {
+  border-color: #bd2031;
+  color: #a41d2b;
+}
+
+.ucm-storage-notice {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  max-width: min(360px, calc(100vw - 24px));
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #9a7a25;
+  border-radius: 5px;
+  color: #352b12;
+  background: #fff5cf;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(20, 24, 22, .15);
+}
+
+@media (max-width: 420px) {
+  .ucm-access-gate {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .ucm-access-panel {
+    padding: 22px 18px;
+  }
+
+  .ucm-access-panel h1 {
+    font-size: 23px;
+  }
+
+  .ucm-lock-site {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ucm-access-submit,
+  .ucm-lock-site {
+    transition: none;
   }
 }
     </style>
@@ -887,6 +1493,20 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body data-layout="grid">
+  <section class="ucm-access-gate" id="ucm-access-gate" role="dialog" aria-modal="true" aria-labelledby="ucm-access-title">
+    <form class="ucm-access-panel" id="ucm-access-form" novalidate>
+      <p class="ucm-access-kicker">FSAHERC research gallery</p>
+      <h1 id="ucm-access-title">Access required</h1>
+      <p class="ucm-access-intro">Enter the gallery PIN to view and edit this research archive.</p>
+      <label for="ucm-access-pin">PIN</label>
+      <input class="ucm-access-pin" id="ucm-access-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="12" autocomplete="off" required aria-describedby="ucm-access-status ucm-access-remember">
+      <button class="ucm-access-submit" id="ucm-access-submit" type="submit">Open gallery</button>
+      <p class="ucm-access-status" id="ucm-access-status" role="status" aria-live="polite"></p>
+      <p class="ucm-access-remember" id="ucm-access-remember">Successful entry remembers this browser for 30 days. Use <strong>Lock site</strong> when the device should forget it.</p>
+      <p class="ucm-access-caveat">This is a casual privacy curtain, not encryption. Its hash and files are public, short PINs can be guessed offline, and device-local notes are stored unencrypted.</p>
+      <noscript><p class="ucm-access-status">JavaScript is required to check the gallery PIN.</p></noscript>
+    </form>
+  </section>
   <a class="skip-link" href="#gallery">Skip to images</a>
   <header class="masthead">
     <h1>UCM 2026 HERC Rover Design Gallery</h1>
@@ -914,6 +1534,8 @@
     <a href="NOTICE.md">Rights and source notice</a>
   </div>
 </details>
+<button class="ucm-lock-site" id="ucm-lock-site" type="button">Lock site</button>
+<p class="ucm-storage-notice" id="ucm-storage-notice" role="status" hidden>Unlocked for this tab. This browser could not remember the PIN.</p>
     </div>
   </header>
   <nav class="toolbar" aria-label="Gallery controls">
@@ -6524,9 +7146,11 @@ Teams earn points by successful completion of design reviews, designing and asse
       <div class="viewer-stage" id="viewer-stage" tabindex="0" aria-label="Zoomable image">
         <img class="viewer-image" id="viewer-image" alt="" draggable="false">
         <div class="annotation-layer" id="annotation-layer" aria-label="Person tags on this image"></div>
+        <canvas class="pen-canvas" id="pen-canvas" aria-label="Temporary drawing surface" tabindex="-1" hidden></canvas>
         <p class="annotation-hint" id="annotation-hint" hidden>Click inside the image to place a person tag. Pinch and drag still navigate on touch screens.</p>
       </div>
       <footer class="viewer-footer">
+        <p class="viewer-description" id="viewer-description" hidden></p>
         <div class="zoom-controls" aria-label="Zoom controls">
           <button class="viewer-button" id="zoom-out" type="button" title="Zoom out" aria-label="Zoom out">&minus;</button>
           <label class="visually-hidden" for="zoom-range">Zoom level</label>
@@ -6539,6 +7163,15 @@ Teams earn points by successful completion of design reviews, designing and asse
         <div class="annotation-viewer-controls" aria-label="Person annotation controls">
           <button class="annotation-toggle" id="annotation-toggle" type="button" aria-pressed="false">Tag people</button>
           <button class="annotation-toggle" id="tag-list-button" type="button">Image tags (0)</button>
+          <button class="annotation-toggle" id="description-toggle" type="button">Description</button>
+          <button class="annotation-toggle pen-toggle" id="pen-toggle" type="button" aria-pressed="false" title="Draw temporary notes on this image">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              <path d="m15 5 3 3"/>
+            </svg>
+            <span>Pen</span>
+          </button>
         </div>
         <div class="viewer-links">
           <a id="viewer-original" href="#" target="_blank">Open original</a>
@@ -6554,6 +7187,10 @@ Teams earn points by successful completion of design reviews, designing and asse
         </div>
         <button id="tag-panel-close" type="button" aria-label="Close person-tag panel">&times;</button>
       </header>
+      <div class="local-save-state">
+        <span class="device-only-badge">This device only</span>
+        <output id="tag-save-status" role="status" aria-live="polite">Ready</output>
+      </div>
       <div id="tag-list-view">
         <ul class="current-tag-list" id="tag-list"></ul>
         <button id="add-centered-tag" type="button">Add tag at image center</button>
@@ -6561,15 +7198,58 @@ Teams earn points by successful completion of design reviews, designing and asse
       <form id="tag-form" hidden>
         <h3 id="tag-form-title">Add person tag</h3>
         <label for="tag-name">Person</label>
-        <input id="tag-name" name="person" list="person-options" maxlength="120" autocomplete="off" required>
+        <input id="tag-name" name="person" list="person-options" maxlength="120" autocomplete="off" aria-describedby="tag-selection-status tag-person-context tag-device-scope" required>
+        <p class="tag-selection-status" id="tag-selection-status" aria-live="polite"></p>
         <p class="tag-person-context" id="tag-person-context"></p>
+        <p class="visually-hidden" id="tag-device-scope">Person tags are saved on this device only.</p>
         <div class="tag-editor-actions">
           <button class="danger" id="tag-delete" type="button">Remove tag</button>
           <button id="tag-cancel" type="button">Back to tags</button>
-          <button type="submit">Save tag</button>
+          <button id="tag-save" type="submit">Save tag</button>
         </div>
       </form>
     </aside>
+
+    <aside class="tag-editor description-editor" id="description-panel" role="dialog" aria-labelledby="description-panel-title" hidden>
+      <header class="tag-panel-header">
+        <div>
+          <h3 id="description-panel-title">Image description</h3>
+          <p>Write what this image shows so it can be found from gallery search.</p>
+        </div>
+        <button id="description-close" type="button" aria-label="Close image-description editor">&times;</button>
+      </header>
+      <form id="description-form">
+        <label for="image-description">Description</label>
+        <textarea id="image-description" maxlength="5000" rows="6" aria-describedby="description-device-scope"></textarea>
+        <div class="local-save-state">
+          <span class="device-only-badge">This device only</span>
+          <output id="description-save-status" role="status" aria-live="polite">Ready</output>
+        </div>
+        <p class="visually-hidden" id="description-device-scope">Descriptions are saved on this device only and are included in JSON exports.</p>
+        <div class="tag-editor-actions">
+          <button id="description-cancel" type="button">Cancel</button>
+          <button id="description-save" type="submit">Save description</button>
+        </div>
+      </form>
+    </aside>
+
+    <div class="pen-controls" id="pen-controls" role="group" aria-label="Temporary pen controls" hidden>
+      <div class="pen-controls-heading">
+        <strong>Temporary pen</strong>
+        <span>Not saved</span>
+      </div>
+      <div class="pen-swatches" aria-label="Pen color">
+        <button type="button" data-pen-color="#ffd166" style="--swatch:#ffd166" aria-pressed="true" aria-label="Yellow pen"></button>
+        <button type="button" data-pen-color="#ef476f" style="--swatch:#ef476f" aria-pressed="false" aria-label="Red pen"></button>
+        <button type="button" data-pen-color="#38bdf8" style="--swatch:#38bdf8" aria-pressed="false" aria-label="Blue pen"></button>
+        <button type="button" data-pen-color="#f8fafc" style="--swatch:#f8fafc" aria-pressed="false" aria-label="White pen"></button>
+      </div>
+      <label class="pen-size" for="pen-size">Width <input id="pen-size" type="range" min="2" max="18" step="1" value="5"><output id="pen-size-output" for="pen-size">5 px</output></label>
+      <div class="pen-actions">
+        <button id="pen-undo" type="button" title="Undo last stroke" aria-label="Undo last pen stroke" disabled>Undo</button>
+        <button id="pen-clear" type="button" title="Clear temporary drawing" disabled>Clear</button>
+      </div>
+    </div>
     </div>
   </dialog>
 
@@ -6579,7 +7259,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       <header class="manager-header">
         <div>
           <h2 id="people-manager-title">People, profiles, and annotation data</h2>
-          <p>Sourced roster facts remain separate from private-local notes.</p>
+          <p>Sourced roster facts remain separate from device-local notes.</p>
         </div>
         <button class="manager-close" id="manager-close" type="button" aria-label="Close people manager">&times;</button>
       </header>
@@ -6608,9 +7288,9 @@ Teams earn points by successful completion of design reviews, designing and asse
           <ul class="profile-list" id="profile-evidence-notes"></ul>
           <div class="personal-fields">
             <label for="profile-notes">Personal notes
-              <textarea id="profile-notes" maxlength="5000" placeholder="Private notes, identification context, or bio additions"></textarea>
+              <textarea id="profile-notes" maxlength="5000" placeholder="Personal notes, identification context, or bio additions"></textarea>
             </label>
-            <p class="field-help">These notes are not sourced facts. They stay in this browser unless included in an annotation export.</p>
+            <p class="field-help">These notes are not sourced facts. They are stored unencrypted in this browser and included in JSON exports; do not enter sensitive information.</p>
             <label id="custom-profile-field" for="custom-profile-url">Custom public profile URL
               <input id="custom-profile-url" type="url" inputmode="url" placeholder="https://...">
             </label>
@@ -6623,7 +7303,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         </section>
       </div>
       <footer class="manager-footer">
-        <p>Annotations autosave to localStorage. Export a JSON backup before changing browsers or clearing site data.</p>
+        <p>Annotations autosave unencrypted to localStorage. JSON exports are also unencrypted; keep them somewhere appropriate for their contents.</p>
         <button class="manager-button" id="export-annotations" type="button">Export JSON</button>
         <button class="manager-button" id="import-merge" type="button">Import &amp; merge</button>
         <button class="manager-button" id="import-replace" type="button">Import &amp; replace</button>
@@ -6689,7 +7369,9 @@ Teams earn points by successful completion of design reviews, designing and asse
           item.hidden = !(designMatches && personMatches);
         });
         const visibleItems = [...post.querySelectorAll('.media-item')].filter(item => !item.hidden).length;
-        if (!post.hidden && typeof window.annotationPersonFilterActive === 'function' && window.annotationPersonFilterActive() && visibleItems === 0) post.hidden = true;
+        // Item-level annotation filters (person tags and saved descriptions)
+        // can narrow a matching post to one image. Never count an empty post.
+        if (!post.hidden && visibleItems === 0) post.hidden = true;
         if (!post.hidden) {
           visiblePostCount += 1;
           visibleItemCount += visibleItems;
@@ -6954,6 +7636,269 @@ Teams earn points by successful completion of design reviews, designing and asse
 (() => {
   "use strict";
 
+  const config = globalThis.__UCM_ACCESS_GATE__;
+  const root = document.documentElement;
+  const gate = document.querySelector("#ucm-access-gate");
+  const form = document.querySelector("#ucm-access-form");
+  const pinInput = document.querySelector("#ucm-access-pin");
+  const submit = document.querySelector("#ucm-access-submit");
+  const status = document.querySelector("#ucm-access-status");
+  const lockButton = document.querySelector("#ucm-lock-site");
+  const storageNotice = document.querySelector("#ucm-storage-notice");
+  const STORAGE_KEY = "fsaherc.ucm-2026-herc-rover-gallery.access.v1";
+  const REMEMBER_MS = 30 * 24 * 60 * 60 * 1000;
+
+  if (!config || !gate || !form || !pinInput || !submit || !status || !lockButton || !storageNotice) return;
+
+  let storageAvailable = true;
+  let busy = false;
+  let expiryTimer = null;
+
+  function setContentLocked(locked) {
+    [...document.body.children].forEach(child => {
+      if (child === gate || child.tagName === "SCRIPT") return;
+      child.toggleAttribute("inert", locked);
+      if (locked) child.setAttribute("aria-hidden", "true");
+      else child.removeAttribute("aria-hidden");
+    });
+  }
+
+  function removeRememberedAccess() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (_error) {
+      storageAvailable = false;
+    }
+  }
+
+  function rememberedExpiry(raw) {
+    if (!raw) return 0;
+    try {
+      const saved = JSON.parse(raw);
+      const expiresAt = Number(saved?.expiresAt);
+      return saved?.version === config.version
+        && saved?.pinHash === config.pinHash
+        && Number.isFinite(expiresAt)
+        && expiresAt > Date.now()
+        ? expiresAt
+        : 0;
+    } catch (_error) {
+      return 0;
+    }
+  }
+
+  function scheduleExpiry(expiresAt) {
+    clearTimeout(expiryTimer);
+    if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return;
+    // setTimeout is limited to roughly 24.8 days in browsers, while remembered
+    // access lasts 30 days. Recheck in bounded steps rather than overflowing.
+    const delay = Math.min(expiresAt - Date.now(), 2_147_000_000);
+    expiryTimer = setTimeout(() => {
+      if (expiresAt <= Date.now()) lock({ forget: true });
+      else scheduleExpiry(expiresAt);
+    }, delay);
+  }
+
+  function rememberAccess() {
+    const expiresAt = Date.now() + REMEMBER_MS;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: config.version,
+        pinHash: config.pinHash,
+        expiresAt
+      }));
+      return { saved: true, expiresAt };
+    } catch (_error) {
+      storageAvailable = false;
+      return { saved: false, expiresAt };
+    }
+  }
+
+  function setBusy(nextBusy) {
+    busy = nextBusy;
+    form.setAttribute("aria-busy", String(nextBusy));
+    pinInput.disabled = nextBusy;
+    submit.disabled = nextBusy;
+    submit.textContent = nextBusy ? "Checking..." : "Open gallery";
+  }
+
+  function unlock({ storageWarning = false, expiresAt = 0 } = {}) {
+    root.dataset.ucmAccess = "unlocked";
+    setContentLocked(false);
+    gate.hidden = true;
+    pinInput.value = "";
+    pinInput.removeAttribute("aria-invalid");
+    status.textContent = "";
+    storageNotice.hidden = !storageWarning;
+    scheduleExpiry(expiresAt);
+    document.querySelector("#search")?.focus({ preventScroll: true });
+  }
+
+  function lock({ forget = true } = {}) {
+    clearTimeout(expiryTimer);
+    if (forget) removeRememberedAccess();
+    document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
+    root.dataset.ucmAccess = "locked";
+    gate.hidden = false;
+    storageNotice.hidden = true;
+    setContentLocked(true);
+    pinInput.value = "";
+    pinInput.removeAttribute("aria-invalid");
+    status.textContent = storageAvailable ? "" : "Device memory is unavailable. The PIN will be required again after a reload.";
+    setBusy(false);
+    requestAnimationFrame(() => pinInput.focus({ preventScroll: true }));
+  }
+
+  function fallbackSha256(text) {
+    const rotateRight = (value, amount) => (value >>> amount) | (value << (32 - amount));
+    const maxWord = 2 ** 32;
+    const words = [];
+    const initial = [];
+    const constants = [];
+    let primeCounter = 0;
+
+    for (let candidate = 2; primeCounter < 64; candidate += 1) {
+      let isPrime = true;
+      for (let factor = 2; factor * factor <= candidate; factor += 1) {
+        if (candidate % factor === 0) {
+          isPrime = false;
+          break;
+        }
+      }
+      if (!isPrime) continue;
+      if (primeCounter < 8) initial[primeCounter] = (candidate ** .5 * maxWord) | 0;
+      constants[primeCounter] = (candidate ** (1 / 3) * maxWord) | 0;
+      primeCounter += 1;
+    }
+
+    const bytes = [...text].map(character => character.charCodeAt(0) & 255);
+    const bitLength = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    const high = Math.floor(bitLength / maxWord);
+    const low = bitLength >>> 0;
+    [high, low].forEach(value => {
+      bytes.push((value >>> 24) & 255, (value >>> 16) & 255, (value >>> 8) & 255, value & 255);
+    });
+    bytes.forEach((byte, index) => {
+      words[index >> 2] = (words[index >> 2] || 0) | (byte << ((3 - index % 4) * 8));
+    });
+
+    let hash = initial.slice();
+    for (let block = 0; block < words.length; block += 16) {
+      const schedule = words.slice(block, block + 16);
+      const previous = hash.slice();
+      let working = hash.slice();
+      for (let index = 0; index < 64; index += 1) {
+        const w15 = schedule[index - 15];
+        const w2 = schedule[index - 2];
+        schedule[index] = index < 16 ? schedule[index] : (
+          schedule[index - 16]
+          + (rotateRight(w15, 7) ^ rotateRight(w15, 18) ^ (w15 >>> 3))
+          + schedule[index - 7]
+          + (rotateRight(w2, 17) ^ rotateRight(w2, 19) ^ (w2 >>> 10))
+        ) | 0;
+        const e = working[4];
+        const a = working[0];
+        const temp1 = (
+          working[7]
+          + (rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25))
+          + ((e & working[5]) ^ (~e & working[6]))
+          + constants[index]
+          + schedule[index]
+        ) | 0;
+        const temp2 = (
+          (rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22))
+          + ((a & working[1]) ^ (a & working[2]) ^ (working[1] & working[2]))
+        ) | 0;
+        working = [(temp1 + temp2) | 0, working[0], working[1], working[2], (working[3] + temp1) | 0, working[4], working[5], working[6]];
+      }
+      hash = working.map((value, index) => (value + previous[index]) | 0);
+    }
+
+    return hash.map(value => (value >>> 0).toString(16).padStart(8, "0")).join("");
+  }
+
+  async function sha256(text) {
+    if (globalThis.crypto?.subtle && globalThis.TextEncoder) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+    }
+    return fallbackSha256(text);
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (busy) return;
+    const pin = pinInput.value.trim();
+    if (!/^\d{4,12}$/.test(pin)) {
+      pinInput.setAttribute("aria-invalid", "true");
+      status.textContent = "Enter the numeric PIN.";
+      pinInput.focus();
+      return;
+    }
+
+    setBusy(true);
+    status.textContent = "Checking PIN...";
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    try {
+      const matches = await sha256(pin) === config.pinHash;
+      if (!matches) {
+        pinInput.setAttribute("aria-invalid", "true");
+        status.textContent = "That PIN is not correct.";
+        pinInput.select();
+        return;
+      }
+      const remembered = rememberAccess();
+      unlock({ storageWarning: !remembered.saved, expiresAt: remembered.expiresAt });
+    } catch (_error) {
+      status.textContent = "The PIN could not be checked in this browser. Reload and try again.";
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  form.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    pinInput.value = "";
+    pinInput.removeAttribute("aria-invalid");
+    status.textContent = "";
+    pinInput.focus();
+  });
+
+  pinInput.addEventListener("input", () => {
+    pinInput.removeAttribute("aria-invalid");
+    if (!busy) status.textContent = "";
+  });
+
+  lockButton.addEventListener("click", () => lock({ forget: true }));
+
+  window.addEventListener("storage", event => {
+    if (event.key !== STORAGE_KEY) return;
+    const expiresAt = rememberedExpiry(event.newValue);
+    if (expiresAt) unlock({ expiresAt });
+    else lock({ forget: false });
+  });
+
+  if (root.dataset.ucmAccess === "unlocked") {
+    let expiresAt = 0;
+    try {
+      expiresAt = rememberedExpiry(localStorage.getItem(STORAGE_KEY));
+    } catch (_error) {
+      storageAvailable = false;
+    }
+    if (expiresAt) unlock({ expiresAt });
+    else lock({ forget: true });
+  } else {
+    lock({ forget: false });
+  }
+})();
+  </script>
+  <script>
+(() => {
+  "use strict";
+
   const SCHEMA = "fsaherc-person-annotations";
   const SCHEMA_VERSION = 1;
   const SITE_ID = "fsaherc.ucm-2026-herc-rover-gallery";
@@ -6978,9 +7923,29 @@ Teams earn points by successful completion of design reviews, designing and asse
   const tagForm = document.querySelector("#tag-form");
   const tagFormTitle = document.querySelector("#tag-form-title");
   const tagName = document.querySelector("#tag-name");
+  const tagSelectionStatus = document.querySelector("#tag-selection-status");
   const tagPersonContext = document.querySelector("#tag-person-context");
   const tagDelete = document.querySelector("#tag-delete");
   const tagCancel = document.querySelector("#tag-cancel");
+  const tagSave = document.querySelector("#tag-save");
+  const tagSaveStatus = document.querySelector("#tag-save-status");
+  const descriptionToggle = document.querySelector("#description-toggle");
+  const descriptionPanel = document.querySelector("#description-panel");
+  const descriptionClose = document.querySelector("#description-close");
+  const descriptionCancel = document.querySelector("#description-cancel");
+  const descriptionForm = document.querySelector("#description-form");
+  const imageDescription = document.querySelector("#image-description");
+  const descriptionSave = document.querySelector("#description-save");
+  const descriptionSaveStatus = document.querySelector("#description-save-status");
+  const viewerDescription = document.querySelector("#viewer-description");
+  const penToggle = document.querySelector("#pen-toggle");
+  const penCanvas = document.querySelector("#pen-canvas");
+  const penControls = document.querySelector("#pen-controls");
+  const penColorButtons = [...document.querySelectorAll("[data-pen-color]")];
+  const penSize = document.querySelector("#pen-size");
+  const penSizeOutput = document.querySelector("#pen-size-output");
+  const penUndo = document.querySelector("#pen-undo");
+  const penClear = document.querySelector("#pen-clear");
   const personOptions = document.querySelector("#person-options");
   const peopleManager = document.querySelector("#people-manager");
   const managerClose = document.querySelector("#manager-close");
@@ -7019,6 +7984,14 @@ Teams earn points by successful completion of design reviews, designing and asse
   let importMode = "merge";
   let stageGesture = null;
   let touchCount = 0;
+  let tagSaveInProgress = false;
+  let descriptionSaveInProgress = false;
+  let penMode = false;
+  let penColor = "#ffd166";
+  let penThickness = 5;
+  let penStrokes = [];
+  let activePenStroke = null;
+  let activePenPointer = null;
 
   function now() {
     return new Date().toISOString();
@@ -7030,6 +8003,10 @@ Teams earn points by successful completion of design reviews, designing and asse
     statusTimer = setTimeout(() => {
       annotationStatus.textContent = "";
     }, 4500);
+  }
+
+  function nextPaint() {
+    return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }
 
   function makeId(prefix) {
@@ -7150,7 +8127,12 @@ Teams earn points by successful completion of design reviews, designing and asse
       const identity = normalizeIdentity(entry?.identity);
       if (!identity) return;
       const tags = Array.isArray(entry.tags) ? entry.tags.map(normalizeTag).filter(Boolean) : [];
-      normalized.media[mediaKey(identity)] = { identity, tags };
+      normalized.media[mediaKey(identity)] = {
+        identity,
+        tags,
+        description: cleanText(entry.description),
+        description_updated_at: cleanText(entry.description_updated_at, 40)
+      };
     });
     return normalized;
   }
@@ -7181,18 +8163,27 @@ Teams earn points by successful completion of design reviews, designing and asse
     }
   }
 
-  function persist(message = "Annotations saved locally") {
+  function persist(message = "Annotations saved locally", options = {}) {
     state.updated_at = now();
+    let saved = storageAvailable;
+    let failureMessage = "";
     if (storageAvailable) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (error) {
         storageAvailable = false;
-        announce(`Local storage could not save this change; export your annotations before closing. ${error.message}`);
+        saved = false;
+        failureMessage = `Local storage could not save this change; export your annotations before closing. ${error.message}`;
       }
     }
     renderAnnotationState();
-    if (message) announce(storageAvailable ? message : `${message}; currently held in memory only`);
+    if (options.focusTagId) {
+      const marker = [...annotationLayer.querySelectorAll(".annotation-marker")].find(candidate => candidate.dataset.tagId === options.focusTagId);
+      marker?.querySelector(".annotation-pin")?.focus({ preventScroll: true });
+    }
+    if (failureMessage) announce(failureMessage);
+    else if (message) announce(saved ? message : `${message}; currently held in memory only`);
+    return saved;
   }
 
   function allPeople() {
@@ -7286,7 +8277,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     const identity = identityFor(link);
     if (!identity) return null;
     const key = mediaKey(identity);
-    if (create && !state.media[key]) state.media[key] = { identity, tags: [] };
+    if (create && !state.media[key]) state.media[key] = { identity, tags: [], description: "", description_updated_at: "" };
     return state.media[key] || null;
   }
 
@@ -7356,10 +8347,17 @@ Teams earn points by successful completion of design reviews, designing and asse
   function updateGallerySummaries() {
     posts.forEach(post => {
       const names = new Set();
+      const localSearchTerms = new Set();
       post.querySelectorAll(".media-item").forEach(item => {
         const link = item.querySelector(".gallery-image");
-        const tags = taggable(link) ? entryForLink(link)?.tags || [] : [];
+        const entry = identityFor(link) ? entryForLink(link) : null;
+        const tags = taggable(link) ? entry?.tags || [] : [];
         tags.forEach(tag => names.add(displayName(tag.person_id, tag.display_name)));
+        const tagNames = [...new Set(tags.map(tag => displayName(tag.person_id, tag.display_name)))];
+        const description = cleanText(entry?.description);
+        const itemSearch = [...tagNames, description].filter(Boolean).join(" ").toLocaleLowerCase();
+        item.dataset.annotationSearch = itemSearch;
+        if (itemSearch) localSearchTerms.add(itemSearch);
         item.classList.toggle("has-person-tags", tags.length > 0);
         let summary = item.querySelector(".tag-summary");
         if (!summary && taggable(link)) {
@@ -7370,15 +8368,27 @@ Teams earn points by successful completion of design reviews, designing and asse
           item.querySelector("figcaption").append(summary);
         }
         if (summary) {
-          const tagNames = [...new Set(tags.map(tag => displayName(tag.person_id, tag.display_name)))];
           summary.hidden = tags.length === 0;
           summary.textContent = tags.length ? `${tags.length} ${tags.length === 1 ? "person tag" : "person tags"}: ${tagNames.join(", ")}` : "";
           summary.title = summary.textContent;
           summary.setAttribute("aria-label", tags.length ? `Open image tagged with ${tagNames.join(", ")}` : "No person tags");
         }
+
+        let descriptionSummary = item.querySelector(".description-summary");
+        if (!descriptionSummary && identityFor(link)) {
+          descriptionSummary = createElement("p", { className: "description-summary" });
+          descriptionSummary.hidden = true;
+          item.querySelector("figcaption").append(descriptionSummary);
+        }
+        if (descriptionSummary) {
+          descriptionSummary.hidden = !description;
+          descriptionSummary.textContent = description;
+          descriptionSummary.title = description;
+        }
       });
-      post.dataset.annotationSearch = [...names].join(" ").toLocaleLowerCase();
+      post.dataset.annotationSearch = [...names, ...localSearchTerms].join(" ").toLocaleLowerCase();
     });
+    renderViewerDescription();
   }
 
   function imageMetrics() {
@@ -7410,10 +8420,48 @@ Teams earn points by successful completion of design reviews, designing and asse
     annotationLayer.querySelectorAll(".annotation-marker").forEach(marker => {
       const tag = findTag(marker.dataset.tagId);
       if (!tag) return;
-      marker.style.left = `${metrics.left + tag.x * metrics.width}px`;
-      marker.style.top = `${metrics.top + tag.y * metrics.height}px`;
-      marker.dataset.edge = tag.x > .7 ? "right" : "left";
+      const anchorX = metrics.left + tag.x * metrics.width;
+      const anchorY = metrics.top + tag.y * metrics.height;
+      marker.style.left = `${anchorX}px`;
+      marker.style.top = `${anchorY}px`;
+      marker.hidden = anchorX < 0 || anchorX > annotationLayer.clientWidth || anchorY < 0 || anchorY > annotationLayer.clientHeight;
+      if (!marker.hidden) positionMarkerDetails(marker, anchorX, anchorY);
     });
+  }
+
+  function positionMarkerDetails(marker, anchorX, anchorY) {
+    const details = marker.querySelector(".annotation-details");
+    const leader = marker.querySelector(".annotation-leader");
+    if (!details || !leader) return;
+
+    details.style.left = "0px";
+    details.style.top = "0px";
+    const width = details.offsetWidth;
+    const height = details.offsetHeight;
+    const layerWidth = annotationLayer.clientWidth;
+    const layerHeight = annotationLayer.clientHeight;
+    const margin = 9;
+    const horizontalGap = 30;
+    const verticalGap = 18;
+    const roomRight = layerWidth - anchorX;
+    const roomLeft = anchorX;
+    const side = roomRight >= width + horizontalGap || roomRight >= roomLeft ? "right" : "left";
+    const vertical = anchorY >= height + verticalGap + margin ? "above" : "below";
+    const idealLeft = side === "right" ? horizontalGap : -horizontalGap - width;
+    const idealTop = vertical === "above" ? -height - verticalGap : verticalGap;
+    const left = Math.min(layerWidth - margin - width - anchorX, Math.max(margin - anchorX, idealLeft));
+    const top = Math.min(layerHeight - margin - height - anchorY, Math.max(margin - anchorY, idealTop));
+
+    details.style.left = `${left}px`;
+    details.style.top = `${top}px`;
+    marker.dataset.side = side;
+    marker.dataset.vertical = vertical;
+
+    const targetX = left > 0 ? left : left + width < 0 ? left + width : 0;
+    const targetY = top > 0 ? top : top + height < 0 ? top + height : 0;
+    const length = Math.hypot(targetX, targetY);
+    leader.style.width = `${length}px`;
+    leader.style.transform = `rotate(${Math.atan2(targetY, targetX)}rad)`;
   }
 
   function removeTag(tagId) {
@@ -7456,7 +8504,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     pin.addEventListener("pointerup", event => {
       if (!drag) return;
       suppressClick = drag.moved;
-      if (drag.moved) persist(`Moved ${displayName(tag.person_id, tag.display_name)}`);
+      if (drag.moved) persist(`Moved ${displayName(tag.person_id, tag.display_name)}`, { focusTagId: tag.id });
       drag = null;
       setTimeout(() => { suppressClick = false; }, 0);
     });
@@ -7474,7 +8522,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         if (event.key === "ArrowUp") tag.y = clamp(tag.y - step);
         if (event.key === "ArrowDown") tag.y = clamp(tag.y + step);
         tag.updated_at = now();
-        persist(`Moved ${displayName(tag.person_id, tag.display_name)}`);
+        persist(`Moved ${displayName(tag.person_id, tag.display_name)}`, { focusTagId: tag.id });
       } else if (event.key === "Enter") {
         event.preventDefault();
         event.stopPropagation();
@@ -7497,16 +8545,24 @@ Teams earn points by successful completion of design reviews, designing and asse
       const name = displayName(tag.person_id, tag.display_name);
       const marker = createElement("div", { className: "annotation-marker" });
       marker.dataset.tagId = tag.id;
+      marker.dataset.active = String(tag.id === editingTagId);
       marker.addEventListener("pointerdown", event => event.stopPropagation());
       marker.addEventListener("pointerup", event => event.stopPropagation());
-      const pin = createElement("button", { className: "annotation-pin", text: String(index + 1) });
+      const leader = createElement("span", { className: "annotation-leader" });
+      leader.setAttribute("aria-hidden", "true");
+      marker.append(leader);
+      const pin = createElement("button", { className: "annotation-pin" });
       pin.type = "button";
       pin.setAttribute("aria-label", `Edit or move the tag for ${name}. Use arrow keys to reposition; press Delete to remove.`);
       pin.title = `Edit or drag ${name}`;
+      const indexBadge = createElement("span", { className: "annotation-index", text: String(index + 1) });
+      indexBadge.setAttribute("aria-hidden", "true");
+      pin.append(indexBadge);
       attachMarkerDragging(pin, tag);
       marker.append(pin);
 
       const profile = primaryProfile(tag.person_id);
+      const details = createElement("span", { className: "annotation-details" });
       const label = createElement("button", { className: "annotation-label", text: name });
       label.type = "button";
       label.dataset.confidence = profile?.confidence || "";
@@ -7515,7 +8571,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         event.stopPropagation();
         openPersonProfile(tag.person_id);
       });
-      marker.append(label);
+      details.append(label);
       if (profile) {
         const external = createElement("a", { className: "annotation-external", text: "Link" });
         external.href = safeUrl(profile.url);
@@ -7523,8 +8579,9 @@ Teams earn points by successful completion of design reviews, designing and asse
         external.rel = "noreferrer";
         external.dataset.confidence = profile.confidence || "";
         external.title = `Open ${profile.platform || "public"} profile (${profile.confidence || "unspecified"} match)`;
-        marker.append(external);
+        details.append(external);
       }
+      marker.append(details);
       annotationLayer.append(marker);
     });
     positionMarkers();
@@ -7562,12 +8619,15 @@ Teams earn points by successful completion of design reviews, designing and asse
 
   function showTagList() {
     if (!taggable(currentImage)) return;
+    setPenMode(false);
+    closeDescriptionPanel();
     editingTagId = null;
     pendingPoint = null;
     tagForm.hidden = true;
     tagListView.hidden = false;
     tagPanel.hidden = false;
     renderTagList();
+    renderMarkers();
     tagPanelClose.focus({ preventScroll: true });
   }
 
@@ -7578,15 +8638,21 @@ Teams earn points by successful completion of design reviews, designing and asse
     tagListView.hidden = false;
     editingTagId = null;
     pendingPoint = null;
+    renderMarkers();
     if (wasOpen && viewer.open && !tagListButton.disabled) tagListButton.focus({ preventScroll: true });
   }
 
   function describeNameInput() {
     const person = personByName(tagName.value);
     if (!person) {
-      tagPersonContext.textContent = tagName.value.trim() ? "A new private-local person record will be created. You can add notes and a public profile link in People & data." : "Choose a researched roster name or type a custom name.";
+      const customName = cleanText(tagName.value, 120);
+      tagSelectionStatus.textContent = customName ? `New local person: ${customName}` : "No person selected";
+      tagSelectionStatus.dataset.state = customName ? "new" : "empty";
+      tagPersonContext.textContent = customName ? "A new device-local person record will be created. You can add notes and a public profile link in People & data." : "Choose a researched roster name or type a custom name.";
       return;
     }
+    tagSelectionStatus.textContent = `Selected: ${person.display_name}`;
+    tagSelectionStatus.dataset.state = "selected";
     if (person.custom) {
       tagPersonContext.textContent = "Custom local person. Personal notes and links stay in this browser unless exported.";
       return;
@@ -7600,6 +8666,8 @@ Teams earn points by successful completion of design reviews, designing and asse
       announce("Person tagging is unavailable for video cover frames");
       return;
     }
+    setPenMode(false);
+    closeDescriptionPanel();
     editingTagId = tag?.id || null;
     pendingPoint = point || (tag ? { x: tag.x, y: tag.y } : { x: .5, y: .5 });
     tagFormTitle.textContent = tag ? "Edit person tag" : "Add person tag";
@@ -7608,16 +8676,23 @@ Teams earn points by successful completion of design reviews, designing and asse
     tagListView.hidden = true;
     tagForm.hidden = false;
     tagPanel.hidden = false;
+    tagSaveStatus.textContent = "Ready / this device only";
+    tagSaveStatus.dataset.state = "ready";
+    tagSave.disabled = false;
+    tagSave.removeAttribute("aria-busy");
     describeNameInput();
+    renderMarkers();
     tagName.focus({ preventScroll: true });
     tagName.select();
   }
 
   function setAnnotationMode(enabled) {
+    if (enabled) setPenMode(false);
     annotationMode = Boolean(enabled && taggable(currentImage));
     annotationToggle.setAttribute("aria-pressed", String(annotationMode));
     annotationToggle.textContent = annotationMode ? "Tagging on" : "Tag people";
     viewerStage.classList.toggle("annotation-mode", annotationMode);
+    annotationLayer.classList.toggle("annotation-mode-active", annotationMode);
     annotationHint.hidden = !annotationMode;
     if (annotationMode) {
       showTagList();
@@ -7630,12 +8705,136 @@ Teams earn points by successful completion of design reviews, designing and asse
     annotationToggle.disabled = !enabled;
     tagListButton.disabled = !enabled;
     annotationToggle.title = enabled ? "Click the image to add a person tag" : "Person tags are disabled for video cover frames";
+    penToggle.disabled = !currentImage;
     if (!enabled) {
       setAnnotationMode(false);
       closeTagPanel();
     }
     renderMarkers();
     renderTagList();
+    renderViewerDescription();
+    renderPenCanvas();
+  }
+
+  function currentDescription() {
+    return identityFor(currentImage) ? cleanText(entryForLink(currentImage)?.description) : "";
+  }
+
+  function renderViewerDescription() {
+    const description = currentDescription();
+    viewerDescription.hidden = !description || !viewer.open;
+    viewerDescription.textContent = description;
+    viewerDescription.title = description;
+    descriptionToggle.dataset.hasDescription = String(Boolean(description));
+    descriptionToggle.title = description ? "Edit this device's saved image description" : "Add a searchable image description on this device";
+    descriptionToggle.disabled = !identityFor(currentImage);
+  }
+
+  function closeDescriptionPanel(options = {}) {
+    const wasOpen = !descriptionPanel.hidden;
+    descriptionPanel.hidden = true;
+    descriptionSaveInProgress = false;
+    descriptionSave.disabled = false;
+    descriptionSave.removeAttribute("aria-busy");
+    if (wasOpen && options.restoreFocus !== false && viewer.open && !descriptionToggle.disabled) descriptionToggle.focus({ preventScroll: true });
+  }
+
+  function openDescriptionPanel() {
+    if (!identityFor(currentImage)) return;
+    setAnnotationMode(false);
+    setPenMode(false);
+    closeTagPanel();
+    imageDescription.value = currentDescription();
+    descriptionSaveStatus.textContent = "Ready / this device only";
+    descriptionSaveStatus.dataset.state = "ready";
+    descriptionPanel.hidden = false;
+    imageDescription.focus({ preventScroll: true });
+  }
+
+  function updatePenButtons() {
+    penUndo.disabled = penStrokes.length === 0;
+    penClear.disabled = penStrokes.length === 0;
+  }
+
+  function renderPenCanvas() {
+    if (!penCanvas || !viewerStage.clientWidth || !viewerStage.clientHeight) return;
+    const cssWidth = viewerStage.clientWidth;
+    const cssHeight = viewerStage.clientHeight;
+    const ratio = Math.min(2, Math.max(1, globalThis.devicePixelRatio || 1));
+    const pixelWidth = Math.max(1, Math.round(cssWidth * ratio));
+    const pixelHeight = Math.max(1, Math.round(cssHeight * ratio));
+    if (penCanvas.width !== pixelWidth || penCanvas.height !== pixelHeight) {
+      penCanvas.width = pixelWidth;
+      penCanvas.height = pixelHeight;
+    }
+    penCanvas.style.width = `${cssWidth}px`;
+    penCanvas.style.height = `${cssHeight}px`;
+    penCanvas.hidden = !viewer.open || (!penMode && penStrokes.length === 0);
+    if (penCanvas.hidden) return;
+
+    const context = penCanvas.getContext("2d");
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.clearRect(0, 0, cssWidth, cssHeight);
+    const metrics = imageMetrics();
+    if (!metrics) return;
+    context.save();
+    context.beginPath();
+    context.rect(metrics.left, metrics.top, metrics.width, metrics.height);
+    context.clip();
+    const thicknessScale = Math.max(1, Math.min(metrics.width, metrics.height));
+    penStrokes.forEach(stroke => {
+      if (stroke.points.length < 1) return;
+      context.beginPath();
+      context.strokeStyle = stroke.color;
+      context.fillStyle = stroke.color;
+      context.lineWidth = Math.max(1, stroke.width * thicknessScale);
+      context.lineCap = "round";
+      context.lineJoin = "round";
+      const first = stroke.points[0];
+      context.moveTo(metrics.left + first.x * metrics.width, metrics.top + first.y * metrics.height);
+      stroke.points.slice(1).forEach(point => context.lineTo(metrics.left + point.x * metrics.width, metrics.top + point.y * metrics.height));
+      if (stroke.points.length === 1) {
+        context.arc(metrics.left + first.x * metrics.width, metrics.top + first.y * metrics.height, context.lineWidth / 2, 0, Math.PI * 2);
+        context.fill();
+      } else {
+        context.stroke();
+      }
+    });
+    context.restore();
+    updatePenButtons();
+  }
+
+  function setPenMode(enabled) {
+    const next = Boolean(enabled && currentImage && viewer.open);
+    if (next) {
+      setAnnotationMode(false);
+      closeTagPanel();
+      closeDescriptionPanel({ restoreFocus: false });
+    }
+    penMode = next;
+    penToggle.setAttribute("aria-pressed", String(penMode));
+    penToggle.classList.toggle("is-active", penMode);
+    penControls.hidden = !penMode;
+    penCanvas.classList.toggle("is-active", penMode);
+    penCanvas.tabIndex = penMode ? 0 : -1;
+    viewerStage.classList.toggle("pen-mode", penMode);
+    renderPenCanvas();
+    if (penMode) penCanvas.focus({ preventScroll: true });
+  }
+
+  function resetPenDrawing() {
+    penMode = false;
+    penStrokes = [];
+    activePenStroke = null;
+    activePenPointer = null;
+    penToggle.setAttribute("aria-pressed", "false");
+    penToggle.classList.remove("is-active");
+    penControls.hidden = true;
+    penCanvas.classList.remove("is-active");
+    penCanvas.hidden = true;
+    penCanvas.tabIndex = -1;
+    viewerStage.classList.remove("pen-mode");
+    updatePenButtons();
   }
 
   function renderPeopleList() {
@@ -7760,7 +8959,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     };
     state.custom_people[person.id] = person;
     selectedProfileId = person.id;
-    persist("Created a private-local person entry");
+    persist("Created a device-local person entry");
     profileName.focus();
     profileName.select();
   }
@@ -7786,12 +8985,12 @@ Teams earn points by successful completion of design reviews, designing and asse
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `ucm-rover-person-annotations-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `ucm-rover-gallery-data-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.append(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    announce("Exported annotations, personal notes, and custom people as JSON");
+    announce("Exported person tags, image descriptions, personal notes, and custom people as JSON");
   }
 
   function sameTag(first, second) {
@@ -7802,6 +9001,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     const personMap = new Map();
     let conflicts = 0;
     let addedTags = 0;
+    let updatedDescriptions = 0;
     Object.values(imported.custom_people).forEach(person => {
       const sameId = state.custom_people[person.id];
       const sameName = Object.values(state.custom_people).find(candidate => candidate.display_name.toLocaleLowerCase() === person.display_name.toLocaleLowerCase());
@@ -7825,7 +9025,16 @@ Teams earn points by successful completion of design reviews, designing and asse
     });
     Object.values(imported.media).forEach(importedEntry => {
       const key = mediaKey(importedEntry.identity);
-      const target = state.media[key] || (state.media[key] = { identity: importedEntry.identity, tags: [] });
+      const target = state.media[key] || (state.media[key] = { identity: importedEntry.identity, tags: [], description: "", description_updated_at: "" });
+      if (importedEntry.description_updated_at && (!target.description_updated_at || String(importedEntry.description_updated_at) > String(target.description_updated_at))) {
+        target.description = importedEntry.description;
+        target.description_updated_at = importedEntry.description_updated_at;
+        updatedDescriptions += 1;
+      } else if (importedEntry.description && !target.description) {
+        target.description = importedEntry.description;
+        target.description_updated_at = importedEntry.description_updated_at || now();
+        updatedDescriptions += 1;
+      }
       importedEntry.tags.forEach(importedTag => {
         const mapped = { ...importedTag, person_id: personMap.get(importedTag.person_id) || importedTag.person_id };
         const sameId = target.tags.find(tag => tag.id === mapped.id);
@@ -7839,7 +9048,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         addedTags += 1;
       });
     });
-    return { addedTags, conflicts };
+    return { addedTags, conflicts, updatedDescriptions };
   }
 
   async function importSelectedFile() {
@@ -7849,16 +9058,17 @@ Teams earn points by successful completion of design reviews, designing and asse
     try {
       const imported = normalizeState(JSON.parse(await file.text()));
       const importedTagCount = Object.values(imported.media).reduce((sum, entry) => sum + entry.tags.length, 0);
+      const importedDescriptionCount = Object.values(imported.media).filter(entry => cleanText(entry.description)).length;
       const question = importMode === "replace"
-        ? `Replace all current local annotations with ${importedTagCount} person tags from ${file.name}?`
-        : `Merge ${importedTagCount} person tags from ${file.name} into the current annotations?`;
+        ? `Replace all current local annotations with ${importedTagCount} person tags and ${importedDescriptionCount} image descriptions from ${file.name}?`
+        : `Merge ${importedTagCount} person tags and ${importedDescriptionCount} image descriptions from ${file.name} into the current annotations?`;
       if (!confirm(question)) return;
       if (importMode === "replace") {
         state = imported;
-        persist(`Replaced local data with ${importedTagCount} imported tags`);
+        persist(`Replaced local data with ${importedTagCount} tags and ${importedDescriptionCount} descriptions`);
       } else {
         const result = mergeImported(imported);
-        persist(`Merged ${result.addedTags} new tags${result.conflicts ? `; resolved ${result.conflicts} ID conflicts` : ""}`);
+        persist(`Merged ${result.addedTags} new tags and ${result.updatedDescriptions} descriptions${result.conflicts ? `; resolved ${result.conflicts} ID conflicts` : ""}`);
       }
     } catch (error) {
       announce(`Import failed: ${error.message}`);
@@ -7867,7 +9077,8 @@ Teams earn points by successful completion of design reviews, designing and asse
 
   function clearLocalData() {
     const count = Object.values(state.media).reduce((sum, entry) => sum + entry.tags.length, 0);
-    if (!confirm(`Clear ${count} person tags, all personal notes, and all custom people from this browser? Export first if you may need them later.`)) return;
+    const descriptionCount = Object.values(state.media).filter(entry => cleanText(entry.description)).length;
+    if (!confirm(`Clear ${count} person tags, ${descriptionCount} image descriptions, all personal notes, and all custom people from this browser? Export first if you may need them later.`)) return;
     state = blankState();
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -7877,24 +9088,39 @@ Teams earn points by successful completion of design reviews, designing and asse
     }
     selectedProfileId = seededPeople[0]?.id || null;
     renderAnnotationState();
-    announce("Cleared local annotations and personal notes");
+    announce("Cleared local tags, descriptions, and personal notes");
   }
 
   window.annotationItemMatches = item => {
-    if (!activePersonFilter) return true;
     const link = item.querySelector(".gallery-image");
+    const query = search.value.trim().toLocaleLowerCase();
+    const sourceMatches = !query || item.closest(".post")?.dataset.search.includes(query);
+    const localMatches = !query || (item.dataset.annotationSearch || "").includes(query);
+    if (!sourceMatches && !localMatches) return false;
+    if (!activePersonFilter) return true;
     return taggable(link) && Boolean(entryForLink(link)?.tags.some(tag => tag.person_id === activePersonFilter));
   };
   window.annotationPersonFilterActive = () => Boolean(activePersonFilter);
-  window.renderAnnotationMarkers = positionMarkers;
+  window.annotationLocalSearchActive = () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    return Boolean(query && posts.some(post => !post.dataset.search.includes(query) && (post.dataset.annotationSearch || "").includes(query)));
+  };
+  window.renderAnnotationMarkers = () => {
+    positionMarkers();
+    renderPenCanvas();
+  };
   window.annotationImageChanged = () => {
     setAnnotationMode(false);
     closeTagPanel();
+    closeDescriptionPanel({ restoreFocus: false });
+    resetPenDrawing();
     updateViewerAnnotationControls();
   };
   window.annotationViewerClosed = () => {
     setAnnotationMode(false);
     closeTagPanel();
+    closeDescriptionPanel({ restoreFocus: false });
+    resetPenDrawing();
     annotationLayer.replaceChildren();
   };
 
@@ -7946,8 +9172,9 @@ Teams earn points by successful completion of design reviews, designing and asse
   tagDelete.addEventListener("click", () => {
     if (editingTagId) removeTag(editingTagId);
   });
-  tagForm.addEventListener("submit", event => {
+  tagForm.addEventListener("submit", async event => {
     event.preventDefault();
+    if (tagSaveInProgress) return;
     const person = ensurePerson(tagName.value);
     if (!person) {
       announce("Enter or choose a person name");
@@ -7956,16 +9183,30 @@ Teams earn points by successful completion of design reviews, designing and asse
     }
     const entry = entryForLink(currentImage, true);
     if (!entry) return;
+    tagSaveInProgress = true;
+    tagSave.disabled = true;
+    tagSave.setAttribute("aria-busy", "true");
+    tagSave.textContent = "Saving...";
+    tagSaveStatus.textContent = `Saving ${person.display_name} on this device...`;
+    tagSaveStatus.dataset.state = "saving";
+    await nextPaint();
+    await new Promise(resolve => setTimeout(resolve, 120));
     const timestamp = now();
+    let savedTagId = editingTagId;
     if (editingTagId) {
       const tag = entry.tags.find(candidate => candidate.id === editingTagId);
-      if (!tag) return;
+      if (!tag) {
+        tagSaveInProgress = false;
+        tagSave.disabled = false;
+        tagSave.removeAttribute("aria-busy");
+        tagSave.textContent = "Save tag";
+        return;
+      }
       tag.person_id = person.id;
       tag.display_name = person.display_name;
       tag.updated_at = timestamp;
-      persist(`Updated the tag for ${person.display_name}`);
     } else {
-      entry.tags.push({
+      const tag = {
         id: makeId("tag"),
         person_id: person.id,
         display_name: person.display_name,
@@ -7973,10 +9214,128 @@ Teams earn points by successful completion of design reviews, designing and asse
         y: clamp(pendingPoint?.y ?? .5),
         created_at: timestamp,
         updated_at: timestamp
-      });
-      persist(`Tagged ${person.display_name}`);
+      };
+      entry.tags.push(tag);
+      savedTagId = tag.id;
     }
-    showTagList();
+    const saved = persist("");
+    tagSaveStatus.textContent = saved ? `Saved ${person.display_name} on this device` : `Not saved to storage; ${person.display_name} is held in memory only`;
+    tagSaveStatus.dataset.state = saved ? "saved" : "error";
+    tagSaveInProgress = false;
+    tagSave.disabled = false;
+    tagSave.removeAttribute("aria-busy");
+    tagSave.textContent = "Save tag";
+    if (saved) {
+      announce(`Saved the tag for ${person.display_name} on this device`);
+      showTagList();
+    } else {
+      editingTagId = savedTagId;
+      tagDelete.hidden = false;
+      renderMarkers();
+    }
+  });
+
+  descriptionToggle.addEventListener("click", openDescriptionPanel);
+  descriptionClose.addEventListener("click", closeDescriptionPanel);
+  descriptionCancel.addEventListener("click", closeDescriptionPanel);
+  descriptionForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (descriptionSaveInProgress) return;
+    const entry = entryForLink(currentImage, true);
+    if (!entry) return;
+    descriptionSaveInProgress = true;
+    descriptionSave.disabled = true;
+    descriptionSave.setAttribute("aria-busy", "true");
+    descriptionSave.textContent = "Saving...";
+    descriptionSaveStatus.textContent = "Saving description on this device...";
+    descriptionSaveStatus.dataset.state = "saving";
+    await nextPaint();
+    await new Promise(resolve => setTimeout(resolve, 120));
+    entry.description = cleanText(imageDescription.value);
+    entry.description_updated_at = now();
+    const saved = persist("");
+    descriptionSaveStatus.textContent = saved ? "Description saved on this device" : "Description is held in memory only; storage save failed";
+    descriptionSaveStatus.dataset.state = saved ? "saved" : "error";
+    descriptionSaveInProgress = false;
+    descriptionSave.disabled = false;
+    descriptionSave.removeAttribute("aria-busy");
+    descriptionSave.textContent = "Save description";
+    if (saved) announce(entry.description ? "Saved the searchable image description on this device" : "Removed the saved image description on this device");
+  });
+
+  penToggle.addEventListener("click", () => setPenMode(!penMode));
+  penColorButtons.forEach(button => button.addEventListener("click", () => {
+    penColor = button.dataset.penColor;
+    penColorButtons.forEach(candidate => candidate.setAttribute("aria-pressed", String(candidate === button)));
+  }));
+  penSize.addEventListener("input", () => {
+    penThickness = Number(penSize.value);
+    penSizeOutput.textContent = `${penThickness} px`;
+  });
+  penUndo.addEventListener("click", () => {
+    penStrokes.pop();
+    renderPenCanvas();
+    announce("Undid the last temporary pen stroke");
+  });
+  penClear.addEventListener("click", () => {
+    penStrokes = [];
+    activePenStroke = null;
+    renderPenCanvas();
+    announce("Cleared the temporary pen drawing");
+  });
+
+  penCanvas.addEventListener("pointerdown", event => {
+    if (!penMode || activePenPointer !== null) return;
+    const point = pointFromClient(event.clientX, event.clientY);
+    if (!point) {
+      announce("Start the pen inside the displayed image");
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    activePenPointer = event.pointerId;
+    const metrics = imageMetrics();
+    activePenStroke = {
+      color: penColor,
+      width: penThickness / Math.max(1, Math.min(metrics.width, metrics.height)),
+      points: [point]
+    };
+    penStrokes.push(activePenStroke);
+    penCanvas.setPointerCapture(event.pointerId);
+    renderPenCanvas();
+  });
+  penCanvas.addEventListener("pointermove", event => {
+    if (!penMode || event.pointerId !== activePenPointer || !activePenStroke) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const point = pointFromClient(event.clientX, event.clientY);
+    if (!point) {
+      activePenStroke = null;
+      return;
+    }
+    const previous = activePenStroke.points.at(-1);
+    if (Math.hypot(point.x - previous.x, point.y - previous.y) >= .0005) activePenStroke.points.push(point);
+    renderPenCanvas();
+  });
+  const endPenStroke = event => {
+    if (event.pointerId !== activePenPointer) return;
+    event.preventDefault();
+    event.stopPropagation();
+    activePenPointer = null;
+    activePenStroke = null;
+    renderPenCanvas();
+  };
+  penCanvas.addEventListener("pointerup", endPenStroke);
+  penCanvas.addEventListener("pointercancel", endPenStroke);
+  penCanvas.addEventListener("keydown", event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLocaleLowerCase() === "z") {
+      event.preventDefault();
+      penUndo.click();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      setPenMode(false);
+      penToggle.focus({ preventScroll: true });
+    }
   });
 
   viewerStage.addEventListener("pointerdown", event => {
@@ -8035,12 +9394,32 @@ Teams earn points by successful completion of design reviews, designing and asse
       else closeTagPanel();
     }
   }, true);
+  descriptionPanel.addEventListener("keydown", event => {
+    event.stopPropagation();
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeDescriptionPanel();
+    }
+  }, true);
   viewer.addEventListener("cancel", event => {
-    if (!tagPanel.hidden || annotationMode) {
+    if (!tagPanel.hidden || !descriptionPanel.hidden || annotationMode || penMode) {
       event.preventDefault();
       if (!tagForm.hidden) showTagList();
       else if (!tagPanel.hidden) closeTagPanel();
+      else if (!descriptionPanel.hidden) closeDescriptionPanel();
+      else if (penMode) setPenMode(false);
       else setAnnotationMode(false);
+    }
+  });
+
+  window.addEventListener("storage", event => {
+    if (event.key !== STORAGE_KEY) return;
+    try {
+      state = event.newValue ? normalizeState(JSON.parse(event.newValue)) : blankState();
+      renderAnnotationState();
+      announce("Updated local gallery data from another tab on this device");
+    } catch (_error) {
+      announce("Another tab changed local gallery data, but this tab could not read it");
     }
   });
 
@@ -8048,4 +9427,5 @@ Teams earn points by successful completion of design reviews, designing and asse
 })();
   </script>
 </body>
+
 </html>

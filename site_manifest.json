@@ -12,8 +12,15 @@
     "schema": "fsaherc-person-annotations",
     "schema_version": 1,
     "site_id": "fsaherc.ucm-2026-herc-rover-gallery",
-    "storage": "Browser localStorage; no annotations or personal notes are uploaded by this static site",
+    "storage": "Browser localStorage; no person tags, image descriptions, or personal notes are uploaded by this static site",
     "people_directory": "data/people.json"
+  },
+  "access_gate": {
+    "version": 1,
+    "kind": "Client-side privacy curtain",
+    "remember_for_days": 30,
+    "security_boundary": "None; the public static repository and direct asset URLs bypass the viewer gate",
+    "published_pin_material": "Public unsalted SHA-256 hash only; short PINs are offline-guessable and plaintext is never written by the builder"
   },
   "collections": {
     "ucm_team_instagram": {
@@ -32,5 +39,5 @@
       "videos": 0
     }
   },
-  "generated_at": "2026-08-19T18:53:28Z"
+  "generated_at": "2026-08-21T19:10:36Z"
 }
