@@ -867,7 +867,7 @@
   z-index: 8;
   right: 14px;
   bottom: 72px;
-  width: min(360px, calc(100% - 28px));
+  width: min(430px, calc(100% - 28px));
   display: grid;
   grid-template-columns: auto minmax(110px, 1fr) auto;
   align-items: center;
@@ -949,6 +949,37 @@
   font: inherit;
   font-size: 11px;
   font-weight: 750;
+}
+
+.pen-actions #pen-save {
+  border-color: #d6aa45;
+  color: #17191b;
+  background: #ffd166;
+}
+
+#pen-save-status {
+  grid-column: 1 / -1;
+  min-height: 16px;
+  color: #d7dade;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+#pen-save-status[data-state="saving"] {
+  color: #fff4ca;
+}
+
+#pen-save-status[data-state="saved"] {
+  color: #b9f3d4;
+}
+
+#pen-save-status[data-state="error"] {
+  color: #ffb6c1;
+}
+
+.pen-controls button[aria-busy="true"] {
+  cursor: wait;
+  opacity: .72;
 }
 
 .media-item.has-person-tags {
@@ -1237,6 +1268,24 @@
   background: #fff7dc;
 }
 
+.profile-status[data-status="saving"] {
+  border-color: #9b792c;
+  color: #6e510d;
+  background: #fff7dc;
+}
+
+.profile-status[data-status="shared"] {
+  border-color: #438060;
+  color: #245c3e;
+  background: #edf8f2;
+}
+
+.profile-status[data-status="error"] {
+  border-color: #a74756;
+  color: #7f2331;
+  background: #fff0f2;
+}
+
 .profile-summary,
 .profile-caution {
   max-width: 760px;
@@ -1323,6 +1372,23 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+
+.profile-save-status {
+  display: block;
+  min-height: 18px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.profile-save-status[data-state="saved"] {
+  color: #245c3e;
+}
+
+.profile-save-status[data-state="error"] {
+  color: #8a2736;
 }
 
 .manager-footer {
@@ -7384,7 +7450,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       <div class="viewer-stage" id="viewer-stage" tabindex="0" aria-label="Zoomable image">
         <img class="viewer-image" id="viewer-image" alt="" draggable="false">
         <div class="annotation-layer" id="annotation-layer" aria-label="Person tags on this image"></div>
-        <canvas class="pen-canvas" id="pen-canvas" aria-label="Temporary drawing surface" tabindex="-1" hidden></canvas>
+        <canvas class="pen-canvas" id="pen-canvas" aria-label="Shared drawing layer" tabindex="-1" hidden></canvas>
         <p class="annotation-hint" id="annotation-hint" hidden>Click inside the image to place a person tag. Pinch and drag still navigate on touch screens.</p>
       </div>
       <footer class="viewer-footer">
@@ -7402,7 +7468,7 @@ Teams earn points by successful completion of design reviews, designing and asse
           <button class="annotation-toggle" id="annotation-toggle" type="button" aria-pressed="false">Tag people</button>
           <button class="annotation-toggle" id="tag-list-button" type="button">Image tags (0)</button>
           <button class="annotation-toggle" id="description-toggle" type="button" aria-controls="description-panel" aria-expanded="false" aria-pressed="false">Description</button>
-          <button class="annotation-toggle pen-toggle" id="pen-toggle" type="button" aria-pressed="false" title="Draw temporary notes on this image">
+          <button class="annotation-toggle pen-toggle" id="pen-toggle" type="button" aria-pressed="false" title="Draw a shared markup layer on this image">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20h9"/>
               <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
@@ -7421,12 +7487,12 @@ Teams earn points by successful completion of design reviews, designing and asse
       <header class="tag-panel-header">
         <div>
           <h3 id="tag-panel-title">People in this image</h3>
-          <p>Manual labels only. No face recognition is used. Your tags stay in this browser until exported.</p>
+          <p>Manual labels only. No face recognition is used. Changes save locally first, then publish with the editor code.</p>
         </div>
         <button id="tag-panel-close" type="button" aria-label="Close person-tag panel">&times;</button>
       </header>
       <div class="local-save-state">
-        <span class="device-only-badge">This device only</span>
+        <span class="device-only-badge">Shared</span>
         <output id="tag-save-status" role="status" aria-live="polite">Ready</output>
       </div>
       <div id="tag-list-view">
@@ -7439,7 +7505,7 @@ Teams earn points by successful completion of design reviews, designing and asse
         <input id="tag-name" name="person" list="person-options" maxlength="120" autocomplete="off" aria-describedby="tag-selection-status tag-person-context tag-device-scope" required>
         <p class="tag-selection-status" id="tag-selection-status" aria-live="polite"></p>
         <p class="tag-person-context" id="tag-person-context"></p>
-        <p class="visually-hidden" id="tag-device-scope">Person tags are saved on this device only.</p>
+        <p class="visually-hidden" id="tag-device-scope">Person tags save as local drafts first and are shared after the server acknowledges them.</p>
         <div class="tag-editor-actions">
           <button class="danger" id="tag-delete" type="button">Remove tag</button>
           <button id="tag-cancel" type="button">Back to tags</button>
@@ -7471,10 +7537,10 @@ Teams earn points by successful completion of design reviews, designing and asse
       </form>
     </aside>
 
-    <div class="pen-controls" id="pen-controls" role="group" aria-label="Temporary pen controls" hidden>
+    <div class="pen-controls" id="pen-controls" role="group" aria-label="Drawing controls" hidden>
       <div class="pen-controls-heading">
-        <strong>Temporary pen</strong>
-        <span>Not saved</span>
+        <strong>Drawing</strong>
+        <span class="device-only-badge" id="pen-scope-badge">Shared</span>
       </div>
       <div class="pen-swatches" aria-label="Pen color">
         <button type="button" data-pen-color="#ffd166" style="--swatch:#ffd166" aria-pressed="true" aria-label="Yellow pen"></button>
@@ -7485,8 +7551,10 @@ Teams earn points by successful completion of design reviews, designing and asse
       <label class="pen-size" for="pen-size">Width <input id="pen-size" type="range" min="2" max="18" step="1" value="5"><output id="pen-size-output" for="pen-size">5 px</output></label>
       <div class="pen-actions">
         <button id="pen-undo" type="button" title="Undo last stroke" aria-label="Undo last pen stroke" disabled>Undo</button>
-        <button id="pen-clear" type="button" title="Clear temporary drawing" disabled>Clear</button>
+        <button id="pen-clear" type="button" title="Clear drawing" disabled>Clear</button>
+        <button id="pen-save" type="button">Save drawing</button>
       </div>
+      <output id="pen-save-status" role="status" aria-live="polite">Ready to save for everyone</output>
     </div>
     </div>
   </dialog>
@@ -7510,14 +7578,14 @@ Teams earn points by successful completion of design reviews, designing and asse
   </dialog>
   <dialog class="description-conflict-dialog" id="description-conflict-dialog" aria-labelledby="description-conflict-title" aria-describedby="description-conflict-help">
     <form id="description-conflict-form">
-      <h2 id="description-conflict-title">Description changed elsewhere</h2>
+      <h2 id="description-conflict-title">Shared item changed elsewhere</h2>
       <p id="description-conflict-help">Compare both versions. Nothing will be replaced until you choose.</p>
       <section>
-        <h3>Your device draft</h3>
+        <h3 id="description-conflict-local-heading">Your device draft</h3>
         <div id="description-conflict-local" class="conflict-copy" tabindex="0"></div>
       </section>
       <section>
-        <h3>Current shared version</h3>
+        <h3 id="description-conflict-shared-heading">Current shared version</h3>
         <div id="description-conflict-shared" class="conflict-copy" tabindex="0"></div>
       </section>
       <footer>
@@ -7560,6 +7628,10 @@ Teams earn points by successful completion of design reviews, designing and asse
           <h4>Research cautions</h4>
           <ul class="profile-list" id="profile-evidence-notes"></ul>
           <div class="personal-fields">
+            <label id="custom-summary-field" for="custom-profile-summary">Shared bio or summary
+              <textarea id="custom-profile-summary" maxlength="5000" placeholder="What this person worked on or how they relate to the rover"></textarea>
+            </label>
+            <p class="field-help">The display name, summary, and public profile URL are visible to every gallery visitor after publishing.</p>
             <label for="profile-notes">Personal notes
               <textarea id="profile-notes" maxlength="5000" placeholder="Personal notes, identification context, or bio additions"></textarea>
             </label>
@@ -7569,14 +7641,15 @@ Teams earn points by successful completion of design reviews, designing and asse
             </label>
           </div>
           <div class="profile-actions">
-            <button id="save-profile" type="button">Save personal details</button>
+            <button id="save-profile" type="button">Save details</button>
             <button id="filter-profile" type="button">Show tagged images</button>
             <button class="danger" id="delete-custom-person" type="button">Delete custom person</button>
           </div>
+          <output class="profile-save-status" id="profile-save-status" role="status" aria-live="polite">Ready</output>
         </section>
       </div>
       <footer class="manager-footer">
-        <p>Annotations autosave unencrypted to localStorage. JSON exports also include a read-only snapshot of shared descriptions and remain unencrypted; keep them somewhere appropriate for their contents.</p>
+        <p>Edits autosave unencrypted as device drafts, then publish with the editor code. Personal notes never leave this browser. JSON imports never auto-publish; exports include a read-only shared snapshot.</p>
         <button class="manager-button" id="export-annotations" type="button">Export JSON</button>
         <button class="manager-button" id="import-merge" type="button">Import &amp; merge</button>
         <button class="manager-button" id="import-replace" type="button">Import &amp; replace</button>
@@ -7925,25 +7998,32 @@ Teams earn points by successful completion of design reviews, designing and asse
 (() => {
   "use strict";
 
+  // Keep the original global name so older gallery builds remain compatible.
+  // This client now carries every shared annotation type, not only descriptions.
   const SITE_ID = "fsaherc.ucm-2026-herc-rover-gallery";
-  const SCHEMA = "fsaherc-shared-image-descriptions";
+  const SCHEMA = "fsaherc-shared-gallery";
   const CONFIG_ELEMENT_ID = "ucm-shared-description-config";
   const CHANGE_EVENT = "ucm:shared-descriptions-changed";
-  const records = new Map();
+  const descriptions = new Map();
+  const people = new Map();
+  const tags = new Map();
+  const drawings = new Map();
   let apiUrl = "";
   let status = "disabled";
   let errorMessage = "";
   let session = null;
   let authenticationPromise = null;
   let refreshPromise = null;
+  const drawingPromises = new Map();
   let lastRefreshAt = 0;
+  let visiblePoll = null;
 
   class SharedDescriptionError extends Error {
     constructor(message, options = {}) {
       super(message);
-      this.name = "SharedDescriptionError";
+      this.name = "SharedAnnotationError";
       this.status = Number(options.status || 0);
-      this.code = String(options.code || "shared_description_error");
+      this.code = String(options.code || "shared_annotation_error");
       this.current = options.current || null;
     }
   }
@@ -7957,7 +8037,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       if (!candidate) return;
       const url = new URL(candidate);
       const local = url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
-      if (url.protocol !== "https:" && !local) throw new Error("Shared-description API must use HTTPS");
+      if (url.protocol !== "https:" && !local) throw new Error("Shared-annotation API must use HTTPS");
       apiUrl = url.href.replace(/\/+$/u, "");
       status = "loading";
     } catch (error) {
@@ -7966,21 +8046,108 @@ Teams earn points by successful completion of design reviews, designing and asse
     }
   }
 
-  function saveSession(next) {
-    session = next;
-  }
-
   function activeSession() {
     if (!session) return null;
     if (Date.parse(session.expires_at) <= Date.now() + 30_000) {
-      saveSession(null);
+      session = null;
       return null;
     }
     return session;
   }
 
-  function cleanDescription(value) {
-    return String(value || "").replace(/\r\n?/g, "\n").trim();
+  function cleanText(value, maximum = 5000) {
+    return String(value || "").replace(/\r\n?/gu, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/gu, "").trim().slice(0, maximum);
+  }
+
+  function safeUrl(value) {
+    const cleaned = cleanText(value, 2000);
+    if (!cleaned) return "";
+    try {
+      const parsed = new URL(cleaned);
+      return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : "";
+    } catch (_error) {
+      return "";
+    }
+  }
+
+  function revisionFields(value) {
+    const revision = Number(value?.revision);
+    const updatedAt = String(value?.updated_at || "");
+    if (!Number.isInteger(revision) || revision < 1 || !Number.isFinite(Date.parse(updatedAt))) return null;
+    return { revision, updated_at: updatedAt, deleted: value?.deleted === true };
+  }
+
+  function normalizeDescription(mediaId, value) {
+    const common = revisionFields(value);
+    const description = cleanText(value?.description);
+    if (!mediaId || !common || (!common.deleted && !description)) return null;
+    return Object.freeze({ media_id: mediaId, description: common.deleted ? "" : description, ...common });
+  }
+
+  function normalizePerson(personId, value) {
+    const common = revisionFields(value);
+    const displayName = cleanText(value?.display_name, 120);
+    if (!personId || !common || (!common.deleted && !displayName)) return null;
+    return Object.freeze({
+      id: personId,
+      display_name: common.deleted ? "" : displayName,
+      summary: common.deleted ? "" : cleanText(value?.summary, 5000),
+      profile_url: common.deleted ? "" : safeUrl(value?.profile_url),
+      ...common,
+    });
+  }
+
+  function normalizeTag(tagId, value) {
+    const common = revisionFields(value);
+    const mediaId = cleanText(value?.media_id, 600);
+    const personId = cleanText(value?.person_id, 180);
+    const displayName = cleanText(value?.display_name, 120);
+    const x = Number(value?.x);
+    const y = Number(value?.y);
+    if (!tagId || !common || !mediaId) return null;
+    if (!common.deleted && (!personId || !displayName || !Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1)) return null;
+    return Object.freeze({
+      id: tagId,
+      media_id: mediaId,
+      person_id: common.deleted ? "" : personId,
+      display_name: common.deleted ? "" : displayName,
+      x: common.deleted ? 0 : x,
+      y: common.deleted ? 0 : y,
+      ...common,
+    });
+  }
+
+  function normalizeStroke(stroke) {
+    const color = cleanText(stroke?.color, 20);
+    const width = Number(stroke?.width);
+    if (!/^#[0-9a-f]{6}$/iu.test(color) || !Number.isFinite(width) || width < 0.0001 || width > 0.1 || !Array.isArray(stroke?.points)) return null;
+    const points = stroke.points.map(point => ({ x: Number(point?.x), y: Number(point?.y) }))
+      .filter(point => Number.isFinite(point.x) && Number.isFinite(point.y) && point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1)
+      .slice(0, 2000);
+    if (!points.length) return null;
+    return Object.freeze({ color: color.toLowerCase(), width, points: Object.freeze(points.map(Object.freeze)) });
+  }
+
+  function cleanStrokes(value) {
+    if (!Array.isArray(value)) return [];
+    let remainingPoints = 20_000;
+    const cleaned = [];
+    for (const raw of value.slice(0, 200)) {
+      const stroke = normalizeStroke(raw);
+      if (!stroke || remainingPoints <= 0) continue;
+      const points = stroke.points.slice(0, remainingPoints);
+      if (points.length) cleaned.push(Object.freeze({ ...stroke, points: Object.freeze(points) }));
+      remainingPoints -= points.length;
+    }
+    return cleaned;
+  }
+
+  function normalizeDrawing(mediaId, value) {
+    const common = revisionFields(value);
+    if (!mediaId || !common) return null;
+    const loaded = common.deleted || Array.isArray(value?.strokes);
+    const strokes = loaded && !common.deleted ? cleanStrokes(value.strokes) : [];
+    return Object.freeze({ media_id: mediaId, strokes: Object.freeze(strokes), loaded, ...common });
   }
 
   function editingContextAllowed() {
@@ -7993,39 +8160,32 @@ Teams earn points by successful completion of design reviews, designing and asse
 
   function requireEditingContext() {
     if (!editingContextAllowed()) {
-      throw new SharedDescriptionError("Open the gallery directly in a new tab to edit shared descriptions.", { code: "unsafe_editing_context" });
+      throw new SharedDescriptionError("Open the gallery directly in a new tab to edit shared annotations.", { code: "unsafe_editing_context" });
     }
-  }
-
-  function normalizeRecord(mediaId, value) {
-    const description = cleanDescription(value?.description);
-    const deleted = value?.deleted === true;
-    const revision = Number(value?.revision);
-    const updatedAt = String(value?.updated_at || "");
-    if (!mediaId || (!deleted && !description) || !Number.isInteger(revision) || revision < 1 || !Number.isFinite(Date.parse(updatedAt))) return null;
-    return Object.freeze({ media_id: mediaId, description: deleted ? "" : description, deleted, revision, updated_at: updatedAt });
   }
 
   function notify(reason) {
     window.dispatchEvent(new CustomEvent(CHANGE_EVENT, {
-      detail: { reason, status, count: records.size, authenticated: Boolean(activeSession()), error: errorMessage }
+      detail: {
+        reason,
+        status,
+        counts: { descriptions: descriptions.size, people: people.size, tags: tags.size, drawings: drawings.size },
+        authenticated: Boolean(activeSession()),
+        error: errorMessage,
+      },
     }));
   }
 
   async function apiFetch(path, options = {}) {
-    if (!apiUrl) throw new SharedDescriptionError("Shared descriptions are not configured for this build.", { code: "sync_disabled" });
+    if (!apiUrl) throw new SharedDescriptionError("Shared annotations are not configured for this build.", { code: "sync_disabled" });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12_000);
     try {
-      const response = await fetch(`${apiUrl}${path}`, {
-        credentials: "omit",
-        ...options,
-        signal: controller.signal,
-      });
+      const response = await fetch(`${apiUrl}${path}`, { credentials: "omit", ...options, signal: controller.signal });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
-        if (response.status === 401 && payload?.error?.code !== "invalid_editor_code") saveSession(null);
-        throw new SharedDescriptionError(payload?.error?.message || `Shared-description service returned HTTP ${response.status}.`, {
+        if (response.status === 401 && payload?.error?.code !== "invalid_editor_code") session = null;
+        throw new SharedDescriptionError(payload?.error?.message || `Shared-annotation service returned HTTP ${response.status}.`, {
           status: response.status,
           code: payload?.error?.code,
           current: payload?.current,
@@ -8034,14 +8194,43 @@ Teams earn points by successful completion of design reviews, designing and asse
       return payload;
     } catch (error) {
       if (error instanceof SharedDescriptionError) throw error;
-      const message = error?.name === "AbortError" ? "The shared-description service timed out." : "The shared-description service is offline.";
+      const message = error?.name === "AbortError" ? "The shared-annotation service timed out." : "The shared-annotation service is offline.";
       throw new SharedDescriptionError(message, { code: "network_error" });
     } finally {
       clearTimeout(timer);
     }
   }
 
-  async function refreshDescriptions(options = {}) {
+  function readCollection(target, source, normalizer) {
+    const next = new Map();
+    Object.entries(source || {}).forEach(([id, raw]) => {
+      const record = normalizer(id, raw);
+      if (!record) return;
+      const previous = target.get(id);
+      next.set(id, previous && previous.revision > record.revision ? previous : record);
+    });
+    target.forEach((record, id) => { if (!next.has(id)) next.set(id, record); });
+    target.clear();
+    next.forEach((record, id) => target.set(id, record));
+  }
+
+  function readDrawingSummaries(source) {
+    const next = new Map();
+    Object.entries(source || {}).forEach(([mediaId, raw]) => {
+      const summary = normalizeDrawing(mediaId, raw);
+      if (!summary) return;
+      const previous = drawings.get(mediaId);
+      if (previous && previous.revision > summary.revision) next.set(mediaId, previous);
+      else if (previous?.loaded && previous.revision === summary.revision) next.set(mediaId, previous);
+      else if (!summary.deleted && previous?.loaded) next.set(mediaId, Object.freeze({ ...summary, strokes: previous.strokes, loaded: false }));
+      else next.set(mediaId, summary);
+    });
+    drawings.forEach((record, mediaId) => { if (!next.has(mediaId)) next.set(mediaId, record); });
+    drawings.clear();
+    next.forEach((record, mediaId) => drawings.set(mediaId, record));
+  }
+
+  async function refreshAnnotations(options = {}) {
     if (!apiUrl) {
       notify("disabled");
       return status;
@@ -8050,15 +8239,14 @@ Teams earn points by successful completion of design reviews, designing and asse
     status = "loading";
     errorMessage = "";
     try {
-      const payload = await apiFetch("/v1/descriptions", options.fresh ? { cache: "no-store" } : {});
-      if (payload?.schema !== SCHEMA || Number(payload.schema_version) !== 1 || payload.site_id !== SITE_ID || typeof payload.descriptions !== "object") {
-        throw new SharedDescriptionError("The shared-description service returned incompatible data.", { code: "invalid_snapshot" });
+      const payload = await apiFetch("/v2/snapshot", options.fresh ? { cache: "no-store" } : {});
+      if (payload?.schema !== SCHEMA || Number(payload.schema_version) !== 2 || payload.site_id !== SITE_ID) {
+        throw new SharedDescriptionError("The shared-annotation service returned incompatible data.", { code: "invalid_snapshot" });
       }
-      records.clear();
-      Object.entries(payload.descriptions || {}).forEach(([mediaId, raw]) => {
-        const record = normalizeRecord(mediaId, raw);
-        if (record) records.set(mediaId, record);
-      });
+      readCollection(descriptions, payload.descriptions, normalizeDescription);
+      readCollection(people, payload.custom_people, normalizePerson);
+      readCollection(tags, payload.tags, normalizeTag);
+      readDrawingSummaries(payload.drawings);
       status = "ready";
       notify("snapshot");
     } catch (error) {
@@ -8070,23 +8258,28 @@ Teams earn points by successful completion of design reviews, designing and asse
   }
 
   function startRefresh(options) {
-    const pending = refreshDescriptions(options);
+    const pending = refreshAnnotations(options);
     refreshPromise = pending;
-    pending.finally(() => {
-      if (refreshPromise === pending) refreshPromise = null;
-    });
+    pending.then(
+      () => { if (refreshPromise === pending) refreshPromise = null; },
+      () => { if (refreshPromise === pending) refreshPromise = null; }
+    );
     return pending;
   }
 
   function refresh(options = {}) {
-    if (refreshPromise) {
-      return options.fresh ? refreshPromise.then(() => startRefresh(options)) : refreshPromise;
-    }
+    if (refreshPromise) return options.fresh ? refreshPromise.then(() => startRefresh(options)) : refreshPromise;
     return startRefresh(options);
   }
 
   function refreshIfStale() {
     if (apiUrl && Date.now() - lastRefreshAt >= 15_000) void refresh();
+  }
+
+  function updateVisiblePoll() {
+    clearInterval(visiblePoll);
+    visiblePoll = null;
+    if (apiUrl && document.visibilityState === "visible") visiblePoll = setInterval(refreshIfStale, 30_000);
   }
 
   async function authenticate(editorCode) {
@@ -8103,9 +8296,9 @@ Teams earn points by successful completion of design reviews, designing and asse
           body: JSON.stringify({ editor_code: String(editorCode || "") }),
         });
         if (typeof payload.token !== "string" || !Number.isFinite(Date.parse(payload.expires_at || ""))) {
-          throw new SharedDescriptionError("The shared-description service returned an invalid editing session.", { code: "invalid_session_response" });
+          throw new SharedDescriptionError("The shared-annotation service returned an invalid editing session.", { code: "invalid_session_response" });
         }
-        saveSession({ token: payload.token, expires_at: payload.expires_at });
+        session = { token: payload.token, expires_at: payload.expires_at };
         notify("authenticated");
         return true;
       } finally {
@@ -8120,95 +8313,182 @@ Teams earn points by successful completion of design reviews, designing and asse
     if (activeSession()) return true;
     if (authenticationPromise && await authenticationPromise) return true;
     const editorCode = await editorCodeProvider();
-    if (!editorCode) throw new SharedDescriptionError("The description remains saved on this device; publishing was cancelled.", { code: "authentication_cancelled" });
+    if (!editorCode) throw new SharedDescriptionError("The change remains saved on this device; publishing was cancelled.", { code: "authentication_cancelled" });
     return authenticate(editorCode);
   }
 
-  function rememberConflict(mediaId, error) {
+  function expectedRevision(options, current) {
+    const supplied = Number(options?.expectedRevision);
+    return Number.isInteger(supplied) && supplied >= 0 ? supplied : (current?.revision || 0);
+  }
+
+  function authorizationHeaders() {
+    const token = activeSession()?.token;
+    if (!token) throw new SharedDescriptionError("Enter the separate editor code before publishing.", { code: "session_required" });
+    return { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+  }
+
+  function rememberConflict(target, id, normalizer, error) {
     if (!(error instanceof SharedDescriptionError) || error.code !== "revision_conflict") return;
-    const latest = normalizeRecord(mediaId, error.current);
-    if (latest) records.set(mediaId, latest);
-    else records.delete(mediaId);
+    const latest = normalizer(id, error.current);
+    const previous = target.get(id);
+    if (latest && (!previous || latest.revision >= previous.revision)) target.set(id, latest);
     notify("conflict");
   }
 
-  async function save(mediaId, description, options = {}) {
+  async function mutate({ target, id, path, method = "PUT", body, normalizer, responseKey, options = {} }) {
     requireEditingContext();
-    let current = records.get(mediaId) || null;
-    const cleaned = cleanDescription(description);
-    const suppliedRevision = Number(options.expectedRevision);
-    const expectedRevision = Number.isInteger(suppliedRevision) && suppliedRevision >= 0
-      ? suppliedRevision
-      : (current?.revision || 0);
-    const token = activeSession()?.token;
-    if (!token) throw new SharedDescriptionError("Enter the separate editor code before publishing.", { code: "session_required" });
+    const expected = expectedRevision(options, target.get(id) || null);
     let payload;
-    if (!cleaned) {
-      // A failed or unfinished initial snapshot cannot prove that there is
-      // nothing to delete. Refresh before treating an empty edit as a no-op.
-      if (!current && status !== "ready") {
-        await refresh();
-        if (status !== "ready") {
-          throw new SharedDescriptionError(errorMessage || "The shared-description service is offline.", { code: "snapshot_unavailable" });
-        }
-        current = records.get(mediaId) || null;
-      }
-      try {
-        payload = await apiFetch(`/v1/descriptions/${encodeURIComponent(mediaId)}`, {
-          method: "DELETE",
-          cache: "no-store",
-          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ expected_revision: expectedRevision }),
-        });
-      } catch (error) {
-        rememberConflict(mediaId, error);
-        throw error;
-      }
-      const tombstone = normalizeRecord(mediaId, payload.description);
-      if (tombstone) records.set(mediaId, tombstone);
-      else records.delete(mediaId);
-      notify("deleted");
-      return null;
-    }
     try {
-      payload = await apiFetch(`/v1/descriptions/${encodeURIComponent(mediaId)}`, {
-        method: "PUT",
+      payload = await apiFetch(path, {
+        method,
         cache: "no-store",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ description: cleaned, expected_revision: expectedRevision }),
+        headers: authorizationHeaders(),
+        body: JSON.stringify({ ...(body || {}), expected_revision: expected }),
       });
     } catch (error) {
-      rememberConflict(mediaId, error);
+      rememberConflict(target, id, normalizer, error);
       throw error;
     }
-    const saved = normalizeRecord(mediaId, payload.description);
-    if (!saved) throw new SharedDescriptionError("The service returned an invalid saved description.", { code: "invalid_save_response" });
-    records.set(mediaId, saved);
-    notify("saved");
-    return saved;
+    const record = normalizer(id, payload?.[responseKey]);
+    if (!record && method === "DELETE") {
+      notify("deleted");
+      setTimeout(() => { void refresh({ fresh: true }); }, 0);
+      return null;
+    }
+    if (!record) throw new SharedDescriptionError("The service returned an invalid saved annotation.", { code: "invalid_save_response" });
+    const previous = target.get(id);
+    const applied = previous && previous.revision > record.revision ? previous : record;
+    target.set(id, applied);
+    notify(method === "DELETE" ? "deleted" : "saved");
+    setTimeout(() => { void refresh({ fresh: true }); }, 0);
+    return applied.deleted ? null : applied;
+  }
+
+  async function save(mediaId, description, options = {}) {
+    const id = String(mediaId || "");
+    const cleaned = cleanText(description);
+    return mutate({
+      target: descriptions,
+      id,
+      path: `/v1/descriptions/${encodeURIComponent(id)}`,
+      method: cleaned ? "PUT" : "DELETE",
+      body: cleaned ? { description: cleaned } : null,
+      normalizer: normalizeDescription,
+      responseKey: "description",
+      options,
+    });
+  }
+
+  function savePerson(personId, person, options = {}) {
+    const id = String(personId || "");
+    return mutate({
+      target: people,
+      id,
+      path: `/v2/people/${encodeURIComponent(id)}`,
+      body: {
+        display_name: cleanText(person?.display_name, 120),
+        summary: cleanText(person?.summary, 5000),
+        profile_url: safeUrl(person?.profile_url),
+      },
+      normalizer: normalizePerson,
+      responseKey: "person",
+      options,
+    });
+  }
+
+  function deletePerson(personId, options = {}) {
+    const id = String(personId || "");
+    return mutate({ target: people, id, path: `/v2/people/${encodeURIComponent(id)}`, method: "DELETE", normalizer: normalizePerson, responseKey: "person", options });
+  }
+
+  function saveTag(tagId, tag, options = {}) {
+    const id = String(tagId || "");
+    return mutate({
+      target: tags,
+      id,
+      path: `/v2/tags/${encodeURIComponent(id)}`,
+      body: {
+        media_id: cleanText(tag?.media_id, 600),
+        person_id: cleanText(tag?.person_id, 180),
+        x: Number(tag?.x),
+        y: Number(tag?.y),
+      },
+      normalizer: normalizeTag,
+      responseKey: "tag",
+      options,
+    });
+  }
+
+  function deleteTag(tagId, options = {}) {
+    const id = String(tagId || "");
+    return mutate({ target: tags, id, path: `/v2/tags/${encodeURIComponent(id)}`, method: "DELETE", normalizer: normalizeTag, responseKey: "tag", options });
+  }
+
+  function loadDrawing(mediaId, options = {}) {
+    const id = String(mediaId || "");
+    const cached = drawings.get(id);
+    if (cached?.loaded && !options.fresh) return Promise.resolve(cached);
+    if (drawingPromises.has(id)) return drawingPromises.get(id);
+    const pending = (async () => {
+      const payload = await apiFetch(`/v2/drawings/${encodeURIComponent(id)}`, options.fresh ? { cache: "no-store" } : {});
+      const drawing = payload?.drawing === null
+        ? Object.freeze({ media_id: id, strokes: Object.freeze([]), loaded: true, persisted: false, deleted: false, revision: 0, updated_at: "" })
+        : normalizeDrawing(id, payload?.drawing);
+      if (!drawing || !drawing.loaded) throw new SharedDescriptionError("The service returned an invalid drawing layer.", { code: "invalid_drawing_response" });
+      const current = drawings.get(id);
+      const applied = current && current.revision > drawing.revision ? current : drawing;
+      drawings.set(id, applied);
+      notify("drawing_loaded");
+      return applied;
+    })();
+    drawingPromises.set(id, pending);
+    pending.then(() => drawingPromises.delete(id), () => drawingPromises.delete(id));
+    return pending;
+  }
+
+  function saveDrawing(mediaId, strokes, options = {}) {
+    const id = String(mediaId || "");
+    const cleaned = cleanStrokes(strokes);
+    if (new TextEncoder().encode(JSON.stringify(cleaned)).byteLength > 512_000) {
+      throw new SharedDescriptionError("This drawing is too detailed to publish. Undo or clear some strokes; the full draft remains on this device.", { code: "drawing_too_large" });
+    }
+    return mutate({
+      target: drawings,
+      id,
+      path: `/v2/drawings/${encodeURIComponent(id)}`,
+      method: cleaned.length ? "PUT" : "DELETE",
+      body: cleaned.length ? { strokes: cleaned } : null,
+      normalizer: normalizeDrawing,
+      responseKey: "drawing",
+      options,
+    });
   }
 
   function logout() {
-    saveSession(null);
+    session = null;
     notify("logout");
   }
 
+  function serializeMap(map, serializer = record => ({ ...record })) {
+    return Object.fromEntries([...map.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, record]) => [id, serializer(record)]));
+  }
+
   function exportSnapshot() {
-    const descriptions = {};
-    [...records.entries()].sort(([first], [second]) => first.localeCompare(second)).forEach(([mediaId, record]) => {
-      descriptions[mediaId] = {
-        description: record.description,
-        deleted: record.deleted,
-        revision: record.revision,
-        updated_at: record.updated_at,
-      };
-    });
     return {
       schema: SCHEMA,
-      schema_version: 1,
+      schema_version: 2,
       site_id: SITE_ID,
       service_status: status,
-      descriptions,
+      read_only: true,
+      descriptions: serializeMap(descriptions),
+      custom_people: serializeMap(people),
+      tags: serializeMap(tags),
+      drawings: Object.fromEntries([...drawings.entries()]
+        .filter(([, record]) => record.persisted !== false)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([id, record]) => [id, { media_id: record.media_id, deleted: record.deleted, revision: record.revision, updated_at: record.updated_at }])),
     };
   }
 
@@ -8216,7 +8496,9 @@ Teams earn points by successful completion of design reviews, designing and asse
   window.addEventListener("focus", refreshIfStale);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") refreshIfStale();
+    updateVisiblePoll();
   });
+  updateVisiblePoll();
   const ready = refresh();
   window.UCMSharedDescriptions = Object.freeze({
     siteId: SITE_ID,
@@ -8227,12 +8509,23 @@ Teams earn points by successful completion of design reviews, designing and asse
     get error() { return errorMessage; },
     get authenticated() { return Boolean(activeSession()); },
     get editingContextAllowed() { return editingContextAllowed(); },
-    get count() { return records.size; },
-    get(mediaId) { return records.get(String(mediaId || "")) || null; },
+    get count() { return descriptions.size; },
+    get(mediaId) { return descriptions.get(String(mediaId || "")) || null; },
+    getPerson(personId) { return people.get(String(personId || "")) || null; },
+    getPeople() { return [...people.values()].filter(record => !record.deleted); },
+    getTag(tagId) { return tags.get(String(tagId || "")) || null; },
+    getTags(mediaId) { return [...tags.values()].filter(record => !record.deleted && (!mediaId || record.media_id === String(mediaId))); },
+    getDrawing(mediaId) { return drawings.get(String(mediaId || "")) || null; },
+    loadDrawing,
     refresh,
     authenticate,
     ensureSession,
     save,
+    savePerson,
+    deletePerson,
+    saveTag,
+    deleteTag,
+    saveDrawing,
     logout,
     exportSnapshot,
     ready,
@@ -8510,8 +8803,8 @@ Teams earn points by successful completion of design reviews, designing and asse
 
   const SCHEMA = "fsaherc-person-annotations";
   const SCHEMA_VERSION = 1;
-  const SHARED_DESCRIPTION_SCHEMA = "fsaherc-shared-image-descriptions";
-  const SHARED_DESCRIPTION_SCHEMA_VERSION = 1;
+  const SHARED_ANNOTATION_SCHEMA = "fsaherc-shared-gallery";
+  const SHARED_ANNOTATION_SCHEMA_VERSION = 2;
   const SITE_ID = "fsaherc.ucm-2026-herc-rover-gallery";
   const STORAGE_KEY = `${SITE_ID}.annotations.v1`;
   const UI_PREFERENCES_KEY = `${SITE_ID}.ui.v1`;
@@ -8560,6 +8853,9 @@ Teams earn points by successful completion of design reviews, designing and asse
   const penSizeOutput = document.querySelector("#pen-size-output");
   const penUndo = document.querySelector("#pen-undo");
   const penClear = document.querySelector("#pen-clear");
+  const penSave = document.querySelector("#pen-save");
+  const penSaveStatus = document.querySelector("#pen-save-status");
+  const penScopeBadge = document.querySelector("#pen-scope-badge");
   const personOptions = document.querySelector("#person-options");
   const peopleManager = document.querySelector("#people-manager");
   const managerClose = document.querySelector("#manager-close");
@@ -8575,8 +8871,11 @@ Teams earn points by successful completion of design reviews, designing and asse
   const profileSources = document.querySelector("#profile-sources");
   const profileEvidenceNotes = document.querySelector("#profile-evidence-notes");
   const profileNotes = document.querySelector("#profile-notes");
+  const customProfileSummary = document.querySelector("#custom-profile-summary");
+  const customSummaryField = document.querySelector("#custom-summary-field");
   const customProfileUrl = document.querySelector("#custom-profile-url");
   const customProfileField = document.querySelector("#custom-profile-field");
+  const profileSaveStatus = document.querySelector("#profile-save-status");
   const saveProfile = document.querySelector("#save-profile");
   const filterProfile = document.querySelector("#filter-profile");
   const deleteCustomPerson = document.querySelector("#delete-custom-person");
@@ -8594,6 +8893,10 @@ Teams earn points by successful completion of design reviews, designing and asse
   const editorCodeCancel = document.querySelector("#editor-code-cancel");
   const editorCodeSubmit = document.querySelector("#editor-code-submit");
   const descriptionConflictDialog = document.querySelector("#description-conflict-dialog");
+  const descriptionConflictTitle = document.querySelector("#description-conflict-title");
+  const descriptionConflictHelp = document.querySelector("#description-conflict-help");
+  const descriptionConflictLocalHeading = document.querySelector("#description-conflict-local-heading");
+  const descriptionConflictSharedHeading = document.querySelector("#description-conflict-shared-heading");
   const descriptionConflictLocal = document.querySelector("#description-conflict-local");
   const descriptionConflictShared = document.querySelector("#description-conflict-shared");
   const descriptionConflictCancel = document.querySelector("#description-conflict-cancel");
@@ -8607,18 +8910,26 @@ Teams earn points by successful completion of design reviews, designing and asse
   let activePersonFilter = "";
   let annotationMode = false;
   let editingTagId = null;
+  let editingTagBaseRevision = 0;
   let pendingPoint = null;
   let selectedProfileId = seededPeople[0]?.id || null;
+  let profileEditingPersonId = null;
+  let profileEditingBaseRevision = 0;
+  let profileLastStatus = null;
   let importMode = "merge";
   let stageGesture = null;
   let touchCount = 0;
   let tagSaveInProgress = false;
   let descriptionSaveInProgress = false;
+  let profileSaveInProgress = false;
+  let penSaveInProgress = false;
   let descriptionPanelPreferredOpen = loadDescriptionPanelPreference();
   let penMode = false;
   let penColor = "#ffd166";
   let penThickness = 5;
   let penStrokes = [];
+  let penMediaKey = "";
+  let penBaseRevision = 0;
   let activePenStroke = null;
   let activePenPointer = null;
   let editorCodeResolver = null;
@@ -8694,18 +9005,50 @@ Teams earn points by successful completion of design reviews, designing and asse
     if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
   }
 
-  function requestDescriptionConflict(localDraft, sharedVersion) {
+  function requestSharedConflict(kind, localDraft, sharedVersion) {
     if (descriptionConflictResolver) return Promise.resolve("cancel");
     descriptionConflictPreviousFocus = document.activeElement;
-    descriptionConflictLocal.textContent = localDraft || "(Empty description)";
-    descriptionConflictShared.textContent = sharedVersion || "(The shared description was removed.)";
+    descriptionConflictTitle.textContent = `${kind} changed elsewhere`;
+    descriptionConflictHelp.textContent = "Compare both versions. Nothing shared will be replaced until you choose.";
+    descriptionConflictLocalHeading.textContent = "Your device draft";
+    descriptionConflictSharedHeading.textContent = "Current shared version";
+    descriptionConflictLocal.textContent = localDraft || `(Empty ${kind.toLocaleLowerCase()})`;
+    descriptionConflictShared.textContent = sharedVersion || `(The shared ${kind.toLocaleLowerCase()} was removed.)`;
     descriptionConflictDialog.showModal();
     requestAnimationFrame(() => descriptionConflictCancel.focus({ preventScroll: true }));
     return new Promise(resolve => { descriptionConflictResolver = resolve; });
   }
 
+  function requestDescriptionConflict(localDraft, sharedVersion) {
+    return requestSharedConflict("Description", localDraft, sharedVersion);
+  }
+
   function nextPaint() {
     return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  }
+
+  function setTagWriteBusy(busy) {
+    tagSaveInProgress = Boolean(busy);
+    tagName.disabled = tagSaveInProgress;
+    tagDelete.disabled = tagSaveInProgress;
+    tagCancel.disabled = tagSaveInProgress;
+    tagSave.disabled = tagSaveInProgress;
+    addCenteredTag.disabled = tagSaveInProgress || !taggable(currentImage);
+    renderMarkers();
+    renderTagList();
+  }
+
+  function setProfileWriteBusy(busy) {
+    profileSaveInProgress = Boolean(busy);
+    saveProfile.disabled = profileSaveInProgress;
+    deleteCustomPerson.disabled = profileSaveInProgress;
+    addCustomPerson.disabled = profileSaveInProgress;
+    peopleSearch.disabled = profileSaveInProgress;
+    profileName.disabled = profileSaveInProgress || !personById(selectedProfileId)?.custom;
+    customProfileSummary.disabled = profileSaveInProgress;
+    customProfileUrl.disabled = profileSaveInProgress;
+    profileNotes.disabled = profileSaveInProgress;
+    renderPeopleList();
   }
 
   function makeId(prefix) {
@@ -8756,8 +9099,15 @@ Teams earn points by successful completion of design reviews, designing and asse
     return {
       id,
       display_name: displayName,
+      summary: cleanText(person?.summary),
       profile_url: safeUrl(person?.profile_url),
       personal_notes: cleanText(person?.personal_notes),
+      shared_details_consented: person?.shared_details_consented === true,
+      shared_publish_attempted: typeof person?.shared_publish_attempted === "boolean" ? person.shared_publish_attempted : null,
+      deleted: person?.deleted === true,
+      shared_base_revision: Number.isSafeInteger(person?.shared_base_revision) && person.shared_base_revision >= 0
+        ? person.shared_base_revision
+        : null,
       created_at: cleanText(person?.created_at, 40) || timestamp,
       updated_at: cleanText(person?.updated_at, 40) || timestamp
     };
@@ -8799,8 +9149,42 @@ Teams earn points by successful completion of design reviews, designing and asse
       display_name: displayName,
       x: clamp(x),
       y: clamp(y),
+      deleted: tag?.deleted === true,
+      shared_base_revision: Number.isSafeInteger(tag?.shared_base_revision) && tag.shared_base_revision >= 0
+        ? tag.shared_base_revision
+        : null,
       created_at: cleanText(tag.created_at, 40) || now(),
       updated_at: cleanText(tag.updated_at, 40) || now()
+    };
+  }
+
+  function normalizeStroke(stroke) {
+    const color = cleanText(stroke?.color, 20).toLowerCase();
+    const width = Number(stroke?.width);
+    if (!/^#[0-9a-f]{6}$/u.test(color) || !Number.isFinite(width) || width < .0001 || width > .1 || !Array.isArray(stroke?.points)) return null;
+    const points = stroke.points.map(point => ({ x: Number(point?.x), y: Number(point?.y) }))
+      .filter(point => Number.isFinite(point.x) && Number.isFinite(point.y) && point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1)
+      .slice(0, 2000);
+    return points.length ? { color, width, points } : null;
+  }
+
+  function normalizeDrawingDraft(drawing) {
+    if (!drawing || typeof drawing !== "object") return null;
+    let remainingPoints = 20_000;
+    const strokes = [];
+    for (const raw of (Array.isArray(drawing.strokes) ? drawing.strokes : []).slice(0, 200)) {
+      const stroke = normalizeStroke(raw);
+      if (!stroke || remainingPoints <= 0) continue;
+      stroke.points = stroke.points.slice(0, remainingPoints);
+      remainingPoints -= stroke.points.length;
+      if (stroke.points.length) strokes.push(stroke);
+    }
+    return {
+      strokes,
+      updated_at: cleanText(drawing.updated_at, 40) || now(),
+      shared_base_revision: Number.isSafeInteger(drawing.shared_base_revision) && drawing.shared_base_revision >= 0
+        ? drawing.shared_base_revision
+        : null,
     };
   }
 
@@ -8813,10 +9197,13 @@ Teams earn points by successful completion of design reviews, designing and asse
     normalized.updated_at = cleanText(raw.updated_at, 40) || normalized.updated_at;
     Object.entries(raw.custom_people || {}).forEach(([id, person]) => {
       const record = normalizePerson(person, id);
-      if (record) normalized.custom_people[record.id] = record;
+      if (record) {
+        normalized.custom_people[record.id] = record;
+        if (record.personal_notes) normalized.person_notes[record.id] = { notes: record.personal_notes, updated_at: record.updated_at };
+      }
     });
     Object.entries(raw.person_notes || {}).forEach(([personId, note]) => {
-      if (!seedById.has(personId)) return;
+      if (!cleanText(personId, 180)) return;
       normalized.person_notes[personId] = {
         notes: cleanText(note?.notes),
         updated_at: cleanText(note?.updated_at, 40) || now()
@@ -8833,7 +9220,8 @@ Teams earn points by successful completion of design reviews, designing and asse
         description_updated_at: cleanText(entry.description_updated_at, 40),
         description_base_revision: Number.isSafeInteger(entry.description_base_revision) && entry.description_base_revision >= 0
           ? entry.description_base_revision
-          : null
+          : null,
+        drawing: normalizeDrawingDraft(entry.drawing),
       };
     });
     return normalized;
@@ -8889,22 +9277,33 @@ Teams earn points by successful completion of design reviews, designing and asse
   }
 
   function allPeople() {
-    const custom = Object.values(state.custom_people).map(person => ({ ...person, custom: true, evidence_status: "personal" }));
-    return [...seededPeople.map(person => ({ ...person, custom: false })), ...custom]
+    const byId = new Map(seededPeople.map(person => [person.id, { ...person, custom: false }]));
+    (sharedDescriptions?.getPeople?.() || []).forEach(person => {
+      byId.set(person.id, { ...person, custom: true, shared: true, evidence_status: "shared" });
+    });
+    Object.values(state.custom_people).forEach(person => {
+      byId.set(person.id, {
+        ...person,
+        custom: true,
+        shared: false,
+        pending: true,
+        pendingDeletion: person.deleted === true,
+        evidence_status: person.deleted ? "pending deletion" : "device draft",
+      });
+    });
+    return [...byId.values()]
       .sort((first, second) => first.display_name.localeCompare(second.display_name));
   }
 
   function personById(personId) {
-    const seeded = seedById.get(personId);
-    return seeded ? { ...seeded, custom: false } : state.custom_people[personId] ? { ...state.custom_people[personId], custom: true, evidence_status: "personal" } : null;
+    return allPeople().find(person => person.id === personId) || null;
   }
 
   function personByName(name) {
     const normalized = cleanText(name, 120).toLocaleLowerCase();
     const seeded = seedByName.get(normalized);
     if (seeded) return seeded;
-    const custom = Object.values(state.custom_people).find(person => person.display_name.toLocaleLowerCase() === normalized);
-    return custom ? { ...custom, custom: true, evidence_status: "personal" } : null;
+    return allPeople().find(person => person.display_name.toLocaleLowerCase() === normalized) || null;
   }
 
   function duplicatePersonName(name, excludedId = "") {
@@ -8912,7 +9311,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     if (!normalized) return null;
     const seeded = seedByName.get(normalized);
     if (seeded && seeded.id !== excludedId) return seeded;
-    return Object.values(state.custom_people).find(person => person.id !== excludedId && person.display_name.toLocaleLowerCase() === normalized) || null;
+    return allPeople().find(person => person.id !== excludedId && person.display_name.toLocaleLowerCase() === normalized) || null;
   }
 
   function availableCustomName(baseName = "New person") {
@@ -8935,8 +9334,12 @@ Teams earn points by successful completion of design reviews, designing and asse
     const custom = {
       id: makeId("person"),
       display_name: cleaned,
+      summary: "",
       profile_url: "",
       personal_notes: "",
+      shared_base_revision: 0,
+      shared_details_consented: false,
+      shared_publish_attempted: false,
       created_at: timestamp,
       updated_at: timestamp
     };
@@ -8979,7 +9382,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     const identity = identityFor(link);
     if (!identity) return null;
     const key = mediaKey(identity);
-    if (create && !state.media[key]) state.media[key] = { identity, tags: [], description: "", description_updated_at: "", description_base_revision: null };
+    if (create && !state.media[key]) state.media[key] = { identity, tags: [], description: "", description_updated_at: "", description_base_revision: null, drawing: null };
     return state.media[key] || null;
   }
 
@@ -8997,7 +9400,19 @@ Teams earn points by successful completion of design reviews, designing and asse
   }
 
   function currentTags() {
-    return taggable(currentImage) ? entryForLink(currentImage)?.tags || [] : [];
+    return tagsForLink(currentImage);
+  }
+
+  function tagsForLink(link) {
+    const identity = taggable(link) ? identityFor(link) : null;
+    if (!identity) return [];
+    const key = mediaKey(identity);
+    const merged = new Map((sharedDescriptions?.getTags?.(key) || []).map(tag => [tag.id, { ...tag, scope: "shared" }]));
+    (entryForLink(link)?.tags || []).forEach(tag => {
+      if (tag.deleted) merged.delete(tag.id);
+      else merged.set(tag.id, { ...tag, media_id: key, scope: "local" });
+    });
+    return [...merged.values()].sort((first, second) => String(first.created_at || first.updated_at).localeCompare(String(second.created_at || second.updated_at)) || first.id.localeCompare(second.id));
   }
 
   function findTag(tagId) {
@@ -9006,7 +9421,12 @@ Teams earn points by successful completion of design reviews, designing and asse
 
   function tagCountsByPerson() {
     const counts = new Map();
-    Object.values(state.media).forEach(entry => entry.tags.forEach(tag => counts.set(tag.person_id, (counts.get(tag.person_id) || 0) + 1)));
+    const merged = new Map((sharedDescriptions?.getTags?.() || []).map(tag => [tag.id, tag]));
+    Object.values(state.media).forEach(entry => entry.tags.forEach(tag => {
+      if (tag.deleted) merged.delete(tag.id);
+      else merged.set(tag.id, tag);
+    }));
+    merged.forEach(tag => counts.set(tag.person_id, (counts.get(tag.person_id) || 0) + 1));
     return counts;
   }
 
@@ -9015,6 +9435,92 @@ Teams earn points by successful completion of design reviews, designing and asse
     if (options.className) element.className = options.className;
     if (options.text !== undefined) element.textContent = options.text;
     return element;
+  }
+
+  function sharedServiceReady() {
+    return Boolean(sharedDescriptions?.enabled && sharedDescriptions.status === "ready");
+  }
+
+  function formatPersonForConflict(person) {
+    if (!person || person.deleted) return "(Person removed)";
+    return [person.display_name, person.summary, person.profile_url].filter(Boolean).join("\n\n");
+  }
+
+  function formatTagForConflict(tag) {
+    if (!tag || tag.deleted) return "(Tag removed)";
+    return `${displayName(tag.person_id, tag.display_name)}\nPosition: ${(Number(tag.x) * 100).toFixed(1)}%, ${(Number(tag.y) * 100).toFixed(1)}%`;
+  }
+
+  function formatDrawingForConflict(drawing) {
+    if (!drawing || drawing.deleted || !drawing.strokes?.length) return "(Drawing cleared)";
+    const points = drawing.strokes.reduce((sum, stroke) => sum + (stroke.points?.length || 0), 0);
+    return `${drawing.strokes.length} ${drawing.strokes.length === 1 ? "stroke" : "strokes"}, ${points} saved points`;
+  }
+
+  async function publishWithConflict({ kind, draft, baseRevision, currentRecord, save, format }) {
+    let expected = Number.isSafeInteger(baseRevision) && baseRevision >= 0 ? baseRevision : null;
+    if (expected === null) {
+      await sharedDescriptions.refresh({ fresh: true });
+      if (sharedDescriptions.status !== "ready") throw new sharedDescriptions.SharedDescriptionError(
+        sharedDescriptions.error || "The shared snapshot is unavailable.",
+        { code: "snapshot_unavailable" }
+      );
+      let current = currentRecord();
+      if (current?.loaded === false && current.media_id && sharedDescriptions.loadDrawing) {
+        current = await sharedDescriptions.loadDrawing(current.media_id, { fresh: true });
+      }
+      const action = await requestSharedConflict(kind, format(draft), format(current));
+      if (action === "shared") return { outcome: "shared", record: current };
+      if (action !== "replace") return { outcome: "kept", record: current };
+      expected = current?.revision || 0;
+    }
+    try {
+      return { outcome: "published", record: await save(expected) };
+    } catch (error) {
+      if (error?.code !== "revision_conflict") throw error;
+      const action = await requestSharedConflict(kind, format(draft), format(error.current));
+      if (action === "shared") return { outcome: "shared", record: error.current };
+      if (action !== "replace") return { outcome: "kept", record: error.current };
+      try {
+        return { outcome: "published", record: await save(error.current?.revision || 0) };
+      } catch (replacementError) {
+        if (replacementError?.code === "revision_conflict") {
+          throw new sharedDescriptions.SharedDescriptionError(`The shared ${kind.toLocaleLowerCase()} changed again. Your device draft was kept; compare again before replacing it.`, { code: "repeated_revision_conflict", current: replacementError.current });
+        }
+        throw replacementError;
+      }
+    }
+  }
+
+  async function publishPendingCustomPerson(personId) {
+    const draft = state.custom_people[personId];
+    if (!draft || draft.deleted) return personById(personId);
+    if (!draft.shared_details_consented && (cleanText(draft.summary) || safeUrl(draft.profile_url))) {
+      throw new sharedDescriptions.SharedDescriptionError("This custom person has older private profile details. Open People & data and choose Save details before publishing the tag.", { code: "profile_consent_required" });
+    }
+    draft.shared_publish_attempted = true;
+    persist("");
+    const publicDraft = Object.freeze({
+      ...draft,
+      summary: draft.shared_details_consented ? draft.summary : "",
+      profile_url: draft.shared_details_consented ? draft.profile_url : "",
+    });
+    const result = await publishWithConflict({
+      kind: "Custom person",
+      draft: publicDraft,
+      baseRevision: draft.shared_base_revision,
+      currentRecord: () => sharedDescriptions.getPerson(personId),
+      save: expectedRevision => sharedDescriptions.savePerson(personId, publicDraft, { expectedRevision }),
+      format: formatPersonForConflict,
+    });
+    if (result.outcome === "kept") {
+      throw new sharedDescriptions.SharedDescriptionError("The custom person draft was kept on this device, so the tag was not published.", { code: "dependency_not_published" });
+    }
+    const published = result.record || sharedDescriptions.getPerson(personId);
+    if (!published || published.deleted) throw new sharedDescriptions.SharedDescriptionError("The selected custom person is no longer shared. The tag remains a device draft.", { code: "person_not_available" });
+    if (state.custom_people[personId] === draft) delete state.custom_people[personId];
+    persist("");
+    return published;
   }
 
   function appendLinkedRecord(list, label, url, confidence, note) {
@@ -9065,12 +9571,12 @@ Teams earn points by successful completion of design reviews, designing and asse
       const localSearchTerms = new Set();
       post.querySelectorAll(".media-item").forEach(item => {
         const link = item.querySelector(".gallery-image");
-        const entry = identityFor(link) ? entryForLink(link) : null;
-        const tags = taggable(link) ? entry?.tags || [] : [];
+        const tags = tagsForLink(link);
         tags.forEach(tag => names.add(displayName(tag.person_id, tag.display_name)));
         const tagNames = [...new Set(tags.map(tag => displayName(tag.person_id, tag.display_name)))];
+        const taggedPersonSummaries = tags.map(tag => personById(tag.person_id)?.summary || "").filter(Boolean);
         const description = descriptionForLink(link).description;
-        const itemSearch = [...tagNames, description].filter(Boolean).join(" ").toLocaleLowerCase();
+        const itemSearch = [...tagNames, ...taggedPersonSummaries, description].filter(Boolean).join(" ").toLocaleLowerCase();
         item.dataset.annotationSearch = itemSearch;
         if (itemSearch) localSearchTerms.add(itemSearch);
         item.classList.toggle("has-person-tags", tags.length > 0);
@@ -9179,23 +9685,113 @@ Teams earn points by successful completion of design reviews, designing and asse
     leader.style.transform = `rotate(${Math.atan2(targetY, targetX)}rad)`;
   }
 
-  function removeTag(tagId) {
-    const entry = entryForLink(currentImage);
-    const tag = entry?.tags.find(candidate => candidate.id === tagId);
+  function localTagDraft(tag, sourceEntry = entryForLink(currentImage, true)) {
+    const entry = sourceEntry;
+    if (!entry || !tag) return null;
+    let draft = entry.tags.find(candidate => candidate.id === tag.id);
+    if (!draft) {
+      draft = {
+        id: tag.id,
+        person_id: tag.person_id,
+        display_name: tag.display_name,
+        x: tag.x,
+        y: tag.y,
+        created_at: tag.created_at || tag.updated_at || now(),
+        updated_at: now(),
+        shared_base_revision: Number(tag.revision) || 0,
+        deleted: false,
+      };
+      entry.tags.push(draft);
+    }
+    return draft;
+  }
+
+  async function removeTag(tagId) {
+    if (tagSaveInProgress) {
+      announce("Wait for the current tag change to finish before removing a tag");
+      return;
+    }
+    const entry = entryForLink(currentImage, true);
+    const tag = findTag(tagId);
     if (!tag) return;
     const name = displayName(tag.person_id, tag.display_name);
     if (!confirm(`Remove the tag for ${name} from this image?`)) return;
-    entry.tags = entry.tags.filter(candidate => candidate.id !== tagId);
+    const draft = localTagDraft(tag);
+    draft.deleted = true;
+    draft.updated_at = now();
+    persist("");
     showTagList();
-    persist(`Removed ${name} from this image`);
+    await publishTagRemoval(draft, name, entry);
+  }
+
+  async function publishTagRemoval(draft, name, sourceEntry = entryForLink(currentImage, true)) {
+    if (tagSaveInProgress) {
+      announce("Wait for the current tag change to finish before publishing another one");
+      return;
+    }
+    setTagWriteBusy(true);
+    const tagId = draft.id;
+    const sourceMediaId = sourceEntry?.identity ? mediaKey(sourceEntry.identity) : "";
+    const sourceIsCurrent = () => {
+      const identity = identityFor(currentImage);
+      return Boolean(identity && mediaKey(identity) === sourceMediaId);
+    };
+    const submittedDraft = Object.freeze({ ...draft });
+    tagSaveStatus.textContent = "Removed here; publishing for everyone...";
+    tagSaveStatus.dataset.state = "saving";
+    try {
+      if (!sharedDescriptions?.enabled) throw new Error("Shared service is not configured. The removal remains on this device.");
+      if (!await requestEditorAuthentication()) throw new Error("Publishing was cancelled. The removal remains on this device.");
+      const result = await publishWithConflict({
+        kind: "Person tag",
+        draft: submittedDraft,
+        baseRevision: submittedDraft.shared_base_revision,
+        currentRecord: () => sharedDescriptions.getTag(tagId),
+        save: expectedRevision => sharedDescriptions.deleteTag(tagId, { expectedRevision }),
+        format: formatTagForConflict,
+      });
+      const submittedDraftIsCurrent = state.media[sourceMediaId] === sourceEntry
+        && sourceEntry?.tags?.find(candidate => candidate.id === tagId) === draft
+        && draft.deleted;
+      if ((result.outcome === "published" || result.outcome === "shared") && submittedDraftIsCurrent) {
+        sourceEntry.tags = sourceEntry.tags.filter(candidate => candidate.id !== tagId);
+      }
+      persist("");
+      const message = result.outcome !== "kept" && !submittedDraftIsCurrent
+        ? `Published the submitted removal for ${name}; a newer device draft was kept`
+        : result.outcome === "published" ? `Removed ${name} for everyone` : result.outcome === "shared" ? "Used the current shared tag" : "Removal kept on this device; shared tag unchanged";
+      if (sourceIsCurrent()) {
+        tagSaveStatus.textContent = message;
+        tagSaveStatus.dataset.state = result.outcome === "kept" ? "error" : "saved";
+      }
+      announce(message);
+    } catch (error) {
+      const message = `${error?.message || "Publishing failed"} The removal remains saved on this device.`;
+      if (sourceIsCurrent()) {
+        tagSaveStatus.textContent = message;
+        tagSaveStatus.dataset.state = "error";
+      }
+      announce(message);
+    } finally {
+      setTagWriteBusy(false);
+      if (!sourceIsCurrent()) {
+        tagSaveStatus.textContent = sharedServiceReady() ? "Ready to save for everyone" : (sharedDescriptions?.enabled ? "Shared service offline; changes stay on this device" : "Ready / this device only");
+        tagSaveStatus.dataset.state = "ready";
+      }
+    }
   }
 
   function moveTagFromClient(tag, clientX, clientY) {
+    if (tagSaveInProgress) return false;
     const point = pointFromClient(clientX, clientY);
     if (!point) return false;
+    const draft = localTagDraft(tag);
+    if (!draft) return false;
+    draft.x = point.x;
+    draft.y = point.y;
+    draft.updated_at = now();
     tag.x = point.x;
     tag.y = point.y;
-    tag.updated_at = now();
     positionMarkers();
     return true;
   }
@@ -9205,6 +9801,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     let suppressClick = false;
     pin.addEventListener("pointerdown", event => {
       event.stopPropagation();
+      if (tagSaveInProgress) return;
       drag = { x: event.clientX, y: event.clientY, moved: false };
       pin.setPointerCapture(event.pointerId);
     });
@@ -9219,7 +9816,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     pin.addEventListener("pointerup", event => {
       if (!drag) return;
       suppressClick = drag.moved;
-      if (drag.moved) persist(`Moved ${displayName(tag.person_id, tag.display_name)}`, { focusTagId: tag.id });
+      if (drag.moved) persist(`Moved ${displayName(tag.person_id, tag.display_name)} on this device; choose Edit and Save tag to publish`, { focusTagId: tag.id });
       drag = null;
       setTimeout(() => { suppressClick = false; }, 0);
     });
@@ -9228,16 +9825,22 @@ Teams earn points by successful completion of design reviews, designing and asse
       if (!suppressClick) openTagEditor(tag);
     });
     pin.addEventListener("keydown", event => {
+      if (tagSaveInProgress) {
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Enter", "Delete", "Backspace"].includes(event.key)) event.preventDefault();
+        return;
+      }
       if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
         event.preventDefault();
         event.stopPropagation();
         const step = event.shiftKey ? .02 : .005;
-        if (event.key === "ArrowLeft") tag.x = clamp(tag.x - step);
-        if (event.key === "ArrowRight") tag.x = clamp(tag.x + step);
-        if (event.key === "ArrowUp") tag.y = clamp(tag.y - step);
-        if (event.key === "ArrowDown") tag.y = clamp(tag.y + step);
-        tag.updated_at = now();
-        persist(`Moved ${displayName(tag.person_id, tag.display_name)}`, { focusTagId: tag.id });
+        const draft = localTagDraft(tag);
+        if (!draft) return;
+        if (event.key === "ArrowLeft") draft.x = clamp(draft.x - step);
+        if (event.key === "ArrowRight") draft.x = clamp(draft.x + step);
+        if (event.key === "ArrowUp") draft.y = clamp(draft.y - step);
+        if (event.key === "ArrowDown") draft.y = clamp(draft.y + step);
+        draft.updated_at = now();
+        persist(`Moved ${displayName(tag.person_id, tag.display_name)} on this device; choose Edit and Save tag to publish`, { focusTagId: tag.id });
       } else if (event.key === "Enter") {
         event.preventDefault();
         event.stopPropagation();
@@ -9268,6 +9871,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       marker.append(leader);
       const pin = createElement("button", { className: "annotation-pin" });
       pin.type = "button";
+      pin.disabled = tagSaveInProgress;
       pin.setAttribute("aria-label", `Edit or move the tag for ${name}. Use arrow keys to reposition; press Delete to remove.`);
       pin.title = `Edit or drag ${name}`;
       const indexBadge = createElement("span", { className: "annotation-index", text: String(index + 1) });
@@ -9280,6 +9884,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       const details = createElement("span", { className: "annotation-details" });
       const label = createElement("button", { className: "annotation-label", text: name });
       label.type = "button";
+      label.disabled = tagSaveInProgress;
       label.dataset.confidence = profile?.confidence || "";
       label.title = `Open the gallery profile for ${name}`;
       label.addEventListener("click", event => {
@@ -9305,7 +9910,8 @@ Teams earn points by successful completion of design reviews, designing and asse
   function renderTagList() {
     tagList.replaceChildren();
     const tags = currentTags();
-    if (!tags.length) {
+    const pendingRemovals = (entryForLink(currentImage)?.tags || []).filter(tag => tag.deleted);
+    if (!tags.length && !pendingRemovals.length) {
       const empty = createElement("li", { className: "tag-list-empty", text: "No people are tagged in this image." });
       tagList.append(empty);
     }
@@ -9315,6 +9921,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       item.append(createElement("span", { text: `${index + 1}. ${name}` }));
       const edit = createElement("button", { text: "Edit" });
       edit.type = "button";
+      edit.disabled = tagSaveInProgress;
       edit.addEventListener("click", () => openTagEditor(tag));
       item.append(edit);
       const profile = primaryProfile(tag.person_id);
@@ -9328,8 +9935,28 @@ Teams earn points by successful completion of design reviews, designing and asse
       }
       tagList.append(item);
     });
-    addCenteredTag.disabled = !taggable(currentImage);
-    tagListButton.textContent = `Image tags (${tags.length})`;
+    pendingRemovals.forEach(draft => {
+      const name = displayName(draft.person_id, draft.display_name);
+      const item = createElement("li");
+      item.append(createElement("span", { text: `${name} / removal pending on this device` }));
+      const retry = createElement("button", { text: "Publish removal" });
+      retry.type = "button";
+      retry.disabled = tagSaveInProgress;
+      retry.addEventListener("click", () => publishTagRemoval(draft, name, entryForLink(currentImage, true)));
+      item.append(retry);
+      const undo = createElement("button", { text: "Undo" });
+      undo.type = "button";
+      undo.disabled = tagSaveInProgress;
+      undo.addEventListener("click", () => {
+        const entry = entryForLink(currentImage);
+        entry.tags = entry.tags.filter(tag => tag.id !== draft.id);
+        persist(`Cancelled the pending removal for ${name}`);
+      });
+      item.append(undo);
+      tagList.append(item);
+    });
+    addCenteredTag.disabled = tagSaveInProgress || !taggable(currentImage);
+    tagListButton.textContent = `Image tags (${tags.length}${pendingRemovals.length ? ` + ${pendingRemovals.length} pending` : ""})`;
   }
 
   function showTagList() {
@@ -9361,15 +9988,15 @@ Teams earn points by successful completion of design reviews, designing and asse
     const person = personByName(tagName.value);
     if (!person) {
       const customName = cleanText(tagName.value, 120);
-      tagSelectionStatus.textContent = customName ? `New local person: ${customName}` : "No person selected";
+      tagSelectionStatus.textContent = customName ? `New shared person draft: ${customName}` : "No person selected";
       tagSelectionStatus.dataset.state = customName ? "new" : "empty";
-      tagPersonContext.textContent = customName ? "A new device-local person record will be created. You can add notes and a public profile link in People & data." : "Choose a researched roster name or type a custom name.";
+      tagPersonContext.textContent = customName ? "A custom person will be saved locally first, then published with this tag. Add a shared bio or profile link under People & data." : "Choose a researched roster name or type a custom name.";
       return;
     }
     tagSelectionStatus.textContent = `Selected: ${person.display_name}`;
     tagSelectionStatus.dataset.state = "selected";
     if (person.custom) {
-      tagPersonContext.textContent = "Custom local person. Personal notes and links stay in this browser unless exported.";
+      tagPersonContext.textContent = person.pending ? "Custom person draft on this device. Name, bio, and public link can be published; personal notes stay local." : "Shared custom person. Personal notes still stay only in this browser.";
       return;
     }
     const role = person.roles?.find(candidate => candidate.confidence === "verified") || person.roles?.[0];
@@ -9377,6 +10004,10 @@ Teams earn points by successful completion of design reviews, designing and asse
   }
 
   function openTagEditor(tag = null, point = null) {
+    if (tagSaveInProgress) {
+      announce("Wait for the current tag change to finish before editing another tag");
+      return;
+    }
     if (!taggable(currentImage)) {
       announce("Person tagging is unavailable for video cover frames");
       return;
@@ -9384,6 +10015,9 @@ Teams earn points by successful completion of design reviews, designing and asse
     setPenMode(false);
     closeDescriptionPanel();
     editingTagId = tag?.id || null;
+    editingTagBaseRevision = Number.isSafeInteger(tag?.shared_base_revision)
+      ? tag.shared_base_revision
+      : (Number(tag?.revision) || 0);
     pendingPoint = point || (tag ? { x: tag.x, y: tag.y } : { x: .5, y: .5 });
     tagFormTitle.textContent = tag ? "Edit person tag" : "Add person tag";
     tagName.value = tag ? displayName(tag.person_id, tag.display_name) : "";
@@ -9391,9 +10025,9 @@ Teams earn points by successful completion of design reviews, designing and asse
     tagListView.hidden = true;
     tagForm.hidden = false;
     tagPanel.hidden = false;
-    tagSaveStatus.textContent = "Ready / this device only";
+    tagSaveStatus.textContent = sharedServiceReady() ? "Ready to save for everyone" : (sharedDescriptions?.enabled ? "Shared service offline; changes stay on this device" : "Ready / this device only");
     tagSaveStatus.dataset.state = "ready";
-    tagSave.disabled = false;
+    tagSave.disabled = tagSaveInProgress;
     tagSave.removeAttribute("aria-busy");
     describeNameInput();
     renderMarkers();
@@ -9425,6 +10059,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       setAnnotationMode(false);
       closeTagPanel();
     }
+    loadPenDrawing(!penMode);
     renderMarkers();
     renderTagList();
     renderViewerDescription();
@@ -9465,9 +10100,10 @@ Teams earn points by successful completion of design reviews, designing and asse
     descriptionToggle.setAttribute("aria-pressed", "false");
     descriptionToggle.setAttribute("aria-expanded", "false");
     descriptionToggle.title = currentDescription() ? "Open the image description editor" : "Add a searchable image description";
-    descriptionSaveInProgress = false;
-    descriptionSave.disabled = false;
-    descriptionSave.removeAttribute("aria-busy");
+    if (!descriptionSaveInProgress) {
+      descriptionSave.disabled = false;
+      descriptionSave.removeAttribute("aria-busy");
+    }
     if (wasOpen && options.restoreFocus !== false && viewer.open && !descriptionToggle.disabled) descriptionToggle.focus({ preventScroll: true });
   }
 
@@ -9482,24 +10118,116 @@ Teams earn points by successful completion of design reviews, designing and asse
     if (entry && !entry.description_updated_at && entry.description_base_revision === null && currentIdentity) {
       entry.description_base_revision = sharedDescriptions?.get(mediaKey(currentIdentity))?.revision || 0;
     }
-    imageDescription.value = currentDescription();
+    if (!descriptionSaveInProgress) imageDescription.value = currentDescription();
     const sharedReady = sharedDescriptions?.enabled && sharedDescriptions.status === "ready";
-    descriptionSaveStatus.textContent = sharedReady
-      ? (sharedDescriptions.authenticated ? "Ready to save for everyone" : "Ready; the separate editor code is required to publish")
-      : (sharedDescriptions?.enabled ? "Shared service offline; changes stay on this device" : "Ready / this device only");
-    descriptionSaveStatus.dataset.state = "ready";
-    if (descriptionScopeBadge) descriptionScopeBadge.textContent = sharedReady ? "Shared" : "This device only";
+    const descriptionRecord = descriptionForLink(currentImage);
+    descriptionSaveStatus.textContent = descriptionSaveInProgress
+      ? "Publishing this description for everyone..."
+      : sharedReady
+        ? (sharedDescriptions.authenticated ? "Ready to save for everyone" : "Ready; the separate editor code is required to publish")
+        : (sharedDescriptions?.enabled ? "Shared service offline; changes stay on this device" : "Ready / this device only");
+    descriptionSaveStatus.dataset.state = descriptionSaveInProgress ? "saving" : "ready";
+    if (descriptionScopeBadge) descriptionScopeBadge.textContent = descriptionRecord.scope === "local"
+      ? "Device draft"
+      : (descriptionRecord.scope === "shared" ? "Shared" : (sharedReady ? "Shared / empty" : "This device only"));
     descriptionPanel.hidden = false;
     descriptionToggle.setAttribute("aria-pressed", "true");
     descriptionToggle.setAttribute("aria-expanded", "true");
     descriptionToggle.title = "Close the image description editor";
     positionDescriptionPanel();
-    if (options.focus !== false) imageDescription.focus({ preventScroll: true });
+    if (options.focus !== false && !imageDescription.disabled) imageDescription.focus({ preventScroll: true });
   }
 
   function updatePenButtons() {
-    penUndo.disabled = penStrokes.length === 0;
-    penClear.disabled = penStrokes.length === 0;
+    penUndo.disabled = penSaveInProgress || penStrokes.length === 0;
+    penClear.disabled = penSaveInProgress || penStrokes.length === 0;
+    penColorButtons.forEach(button => { button.disabled = penSaveInProgress; });
+    penSize.disabled = penSaveInProgress;
+    penCanvas.setAttribute("aria-disabled", String(penSaveInProgress));
+    if (penSave) penSave.disabled = !identityFor(currentImage) || penSaveInProgress;
+  }
+
+  function cloneStrokes(strokes) {
+    return (strokes || []).map(stroke => ({
+      color: stroke.color,
+      width: Number(stroke.width),
+      points: (stroke.points || []).map(point => ({ x: Number(point.x), y: Number(point.y) })),
+    }));
+  }
+
+  function drawingForLink(link) {
+    const identity = identityFor(link);
+    if (!identity) return { strokes: [], scope: "none", revision: 0 };
+    const entry = entryForLink(link);
+    if (entry?.drawing) return { strokes: cloneStrokes(entry.drawing.strokes), scope: "local", revision: entry.drawing.shared_base_revision };
+    const shared = sharedDescriptions?.getDrawing?.(mediaKey(identity));
+    return shared && !shared.deleted
+      ? { strokes: cloneStrokes(shared.strokes), scope: "shared", revision: shared.revision }
+      : { strokes: [], scope: "none", revision: shared?.revision || 0 };
+  }
+
+  function loadPenDrawing(force = false) {
+    const identity = identityFor(currentImage);
+    const key = identity ? mediaKey(identity) : "";
+    const localDraft = entryForLink(currentImage)?.drawing;
+    const currentShared = key ? sharedDescriptions?.getDrawing?.(key) : null;
+    const needsSharedReload = Boolean(
+      currentShared && !currentShared.deleted && !currentShared.loaded && !localDraft && activePenPointer === null
+    );
+    if (!force && penMediaKey === key && !needsSharedReload) return;
+    penMediaKey = key;
+    const drawing = drawingForLink(currentImage);
+    const sharedRecord = currentShared;
+    penBaseRevision = sharedRecord && !sharedRecord.loaded
+      ? null
+      : (Number.isSafeInteger(drawing.revision) ? drawing.revision : null);
+    penStrokes = cloneStrokes(drawing.strokes);
+    const sharedReady = sharedServiceReady();
+    if (penScopeBadge) penScopeBadge.textContent = drawing.scope === "local" ? "Device draft" : sharedReady ? "Shared" : "This device only";
+    if (penSaveStatus) {
+      penSaveStatus.textContent = drawing.scope === "local"
+        ? "Unpublished drawing saved on this device"
+        : sharedReady ? "Ready to save for everyone" : (sharedDescriptions?.enabled ? "Shared service offline" : "Ready / this device only");
+      penSaveStatus.dataset.state = drawing.scope === "local" ? "saving" : "ready";
+    }
+    if (sharedRecord && !sharedRecord.deleted && !sharedRecord.loaded && !entryForLink(currentImage)?.drawing) {
+      if (penSaveStatus) {
+        penSaveStatus.textContent = "Loading the shared drawing...";
+        penSaveStatus.dataset.state = "saving";
+      }
+      void sharedDescriptions.loadDrawing(key, { fresh: true }).then(() => {
+        const currentIdentity = identityFor(currentImage);
+        if (!currentIdentity || mediaKey(currentIdentity) !== key || entryForLink(currentImage)?.drawing || activePenPointer !== null) return;
+        loadPenDrawing(true);
+        renderPenCanvas();
+      }).catch(error => {
+        if (identityFor(currentImage) && mediaKey(identityFor(currentImage)) === key && penSaveStatus) {
+          penSaveStatus.textContent = `${error?.message || "Shared drawing could not be loaded"} Other annotations remain available.`;
+          penSaveStatus.dataset.state = "error";
+        }
+      });
+    }
+  }
+
+  function persistPenDraft(message = "Drawing draft saved on this device") {
+    const entry = entryForLink(currentImage, true);
+    const identity = identityFor(currentImage);
+    if (!entry || !identity) return false;
+    const previousBase = entry.drawing?.shared_base_revision;
+    entry.drawing = {
+      strokes: cloneStrokes(penStrokes),
+      updated_at: now(),
+      shared_base_revision: entry.drawing
+        ? previousBase
+        : (Number.isSafeInteger(penBaseRevision) ? penBaseRevision : null),
+    };
+    const saved = persist("");
+    if (penScopeBadge) penScopeBadge.textContent = "Device draft";
+    if (penSaveStatus) {
+      penSaveStatus.textContent = saved ? message : "Drawing is held in memory; local storage failed";
+      penSaveStatus.dataset.state = saved ? "saving" : "error";
+    }
+    return saved;
   }
 
   function renderPenCanvas() {
@@ -9558,6 +10286,7 @@ Teams earn points by successful completion of design reviews, designing and asse
       closeDescriptionPanel({ restoreFocus: false });
     }
     penMode = next;
+    if (penMode) loadPenDrawing();
     penToggle.setAttribute("aria-pressed", String(penMode));
     penToggle.classList.toggle("is-active", penMode);
     penControls.hidden = !penMode;
@@ -9571,6 +10300,8 @@ Teams earn points by successful completion of design reviews, designing and asse
   function resetPenDrawing() {
     penMode = false;
     penStrokes = [];
+    penMediaKey = "";
+    penBaseRevision = 0;
     activePenStroke = null;
     activePenPointer = null;
     penToggle.setAttribute("aria-pressed", "false");
@@ -9588,18 +10319,20 @@ Teams earn points by successful completion of design reviews, designing and asse
     const counts = tagCountsByPerson();
     peopleList.replaceChildren();
     allPeople().forEach(person => {
-      const roleText = person.custom ? "Custom local person" : (person.roles || []).map(role => role.label).join(" ");
+      const roleText = person.custom ? (person.pendingDeletion ? "Deletion pending" : person.pending ? "Custom person draft" : "Shared custom person") : (person.roles || []).map(role => role.label).join(" ");
       const searchable = `${person.display_name} ${person.summary || ""} ${roleText}`.toLocaleLowerCase();
       if (query && !searchable.includes(query)) return;
       const item = createElement("li");
       const button = document.createElement("button");
       button.type = "button";
+      button.disabled = profileSaveInProgress;
       button.setAttribute("aria-current", String(person.id === selectedProfileId));
       button.append(createElement("strong", { text: person.display_name }));
       const count = counts.get(person.id) || 0;
-      button.append(createElement("span", { text: `${person.custom ? "Personal entry" : roleText || "Sourced roster entry"} / ${count} ${count === 1 ? "tag" : "tags"}` }));
+      button.append(createElement("span", { text: `${person.custom ? roleText : roleText || "Sourced roster entry"} / ${count} ${count === 1 ? "tag" : "tags"}` }));
       button.addEventListener("click", () => {
         selectedProfileId = person.id;
+        profileLastStatus = null;
         renderPeopleList();
         renderProfile();
       });
@@ -9609,6 +10342,10 @@ Teams earn points by successful completion of design reviews, designing and asse
   }
 
   function openPersonProfile(personId) {
+    if (profileSaveInProgress && personId !== profileEditingPersonId) {
+      announce("Wait for the current profile change to finish before opening another person");
+      return;
+    }
     selectedProfileId = personId;
     if (!peopleManager.open) peopleManager.showModal();
     renderManager();
@@ -9619,11 +10356,22 @@ Teams earn points by successful completion of design reviews, designing and asse
     const person = personById(selectedProfileId) || allPeople()[0];
     if (!person) return;
     selectedProfileId = person.id;
+    profileEditingPersonId = person.id;
+    profileEditingBaseRevision = Number(sharedDescriptions?.getPerson?.(person.id)?.revision || person.revision || person.shared_base_revision || 0);
     profileName.value = person.display_name;
-    profileName.disabled = !person.custom;
-    profileStatus.textContent = person.custom ? "Personal entry" : `${person.evidence_status || "unspecified"} public evidence`;
-    profileStatus.dataset.status = person.evidence_status || "personal";
-    profileSummary.textContent = person.custom ? "This person was added in this browser and is not part of the sourced UCM roster." : cleanText(person.summary, 5000);
+    profileName.disabled = profileSaveInProgress || !person.custom;
+    if (!profileSaveInProgress) {
+      profileStatus.textContent = person.custom ? (person.pendingDeletion ? "Deletion pending on this device" : person.pending ? "Device draft / not yet shared" : "Shared custom profile") : `${person.evidence_status || "unspecified"} public evidence`;
+      profileStatus.dataset.status = person.custom ? (person.pending ? "saving" : "shared") : (person.evidence_status || "personal");
+      if (profileSaveStatus) {
+        const remembered = profileLastStatus?.personId === person.id ? profileLastStatus : null;
+        profileSaveStatus.textContent = remembered?.message || (person.custom
+          ? (person.pendingDeletion ? "Choose Delete custom person to retry publication" : person.pending ? "Unpublished custom profile saved on this device" : "Ready to save public details for everyone")
+          : "Personal notes save on this device only");
+        profileSaveStatus.dataset.state = remembered?.state || (person.pending ? "saving" : "ready");
+      }
+    }
+    profileSummary.textContent = person.custom ? "This is a community-added profile, separate from the sourced UCM roster." : cleanText(person.summary, 5000);
     profileCaution.hidden = person.custom;
     profileCaution.textContent = person.custom ? "" : "Sourced facts and links are read-only. Confidence labels describe identity or role evidence; partial and uncertain records must not be treated as confirmed.";
 
@@ -9636,18 +10384,27 @@ Teams earn points by successful completion of design reviews, designing and asse
     profileEvidenceNotes.replaceChildren();
     (person.notes || []).forEach(note => profileEvidenceNotes.append(createElement("li", { text: cleanText(note, 2000) })));
 
-    const localNotes = person.custom ? person.personal_notes : state.person_notes[person.id]?.notes;
+    const localNotes = state.person_notes[person.id]?.notes ?? person.personal_notes;
     profileNotes.value = localNotes || "";
+    customSummaryField.hidden = !person.custom;
+    customProfileSummary.value = person.custom ? person.summary || "" : "";
+    customProfileSummary.disabled = profileSaveInProgress;
     customProfileField.hidden = !person.custom;
     customProfileUrl.value = person.custom ? person.profile_url || "" : "";
+    customProfileUrl.disabled = profileSaveInProgress;
+    profileNotes.disabled = profileSaveInProgress;
     deleteCustomPerson.hidden = !person.custom;
+    deleteCustomPerson.disabled = profileSaveInProgress;
+    saveProfile.disabled = profileSaveInProgress;
+    addCustomPerson.disabled = profileSaveInProgress;
     filterProfile.disabled = !(tagCountsByPerson().get(person.id) > 0);
   }
 
   function renderManager() {
     if (!peopleManager.open) return;
     renderPeopleList();
-    renderProfile();
+    const profileFieldActive = [profileName, customProfileSummary, customProfileUrl, profileNotes].includes(document.activeElement);
+    if (!profileFieldActive) renderProfile();
   }
 
   function renderAnnotationState() {
@@ -9658,10 +10415,23 @@ Teams earn points by successful completion of design reviews, designing and asse
     applyFilters();
   }
 
-  function saveProfileEdits() {
+  async function saveProfileEdits() {
+    if (profileSaveInProgress) return;
     const person = personById(selectedProfileId);
     if (!person) return;
-    if (person.custom) {
+    const notes = cleanText(profileNotes.value);
+    state.person_notes[person.id] = { notes, updated_at: now() };
+    if (!person.custom) {
+      persist(`Saved personal notes for ${person.display_name}`);
+      if (profileSaveStatus) {
+        profileSaveStatus.textContent = "Personal notes saved on this device only";
+        profileSaveStatus.dataset.state = "saved";
+      }
+      profileLastStatus = { personId: person.id, message: "Personal notes saved on this device only", state: "saved" };
+      return;
+    }
+
+    {
       const name = cleanText(profileName.value, 120);
       if (!name) {
         announce("A custom person needs a display name");
@@ -9682,72 +10452,199 @@ Teams earn points by successful completion of design reviews, designing and asse
         customProfileUrl.focus();
         return;
       }
-      const record = state.custom_people[person.id];
-      record.display_name = name;
-      record.profile_url = url;
-      record.personal_notes = cleanText(profileNotes.value);
-      record.updated_at = now();
-    } else {
-      state.person_notes[person.id] = { notes: cleanText(profileNotes.value), updated_at: now() };
+      const currentShared = sharedDescriptions?.getPerson?.(person.id);
+      const previousRecord = state.custom_people[person.id] || {
+        id: person.id,
+        created_at: person.updated_at || now(),
+        shared_base_revision: profileEditingPersonId === person.id ? profileEditingBaseRevision : (currentShared?.revision || person.revision || 0),
+      };
+      const record = {
+        ...previousRecord,
+        display_name: name,
+        summary: cleanText(customProfileSummary.value),
+        profile_url: url,
+        shared_details_consented: true,
+        shared_publish_attempted: typeof previousRecord.shared_publish_attempted === "boolean"
+          ? previousRecord.shared_publish_attempted
+          : Boolean(currentShared || previousRecord.shared_base_revision),
+        deleted: false,
+        updated_at: now(),
+      };
+      delete record.personal_notes;
+      state.custom_people[person.id] = record;
     }
-    persist(`Saved personal notes for ${person.custom ? cleanText(profileName.value, 120) : person.display_name}`);
+    persist("");
+    setProfileWriteBusy(true);
+    saveProfile.setAttribute("aria-busy", "true");
+    saveProfile.textContent = "Saving...";
+    profileStatus.textContent = "Saved here; publishing for everyone...";
+    profileStatus.dataset.status = "saving";
+    if (profileSaveStatus) {
+      profileSaveStatus.textContent = "Custom profile draft saved on this device";
+      profileSaveStatus.dataset.state = "saving";
+    }
+    const draft = state.custom_people[person.id];
+    try {
+      if (!sharedDescriptions?.enabled) throw new Error("Shared service is not configured.");
+      if (!await requestEditorAuthentication()) throw new Error("Publishing was cancelled.");
+      draft.shared_publish_attempted = true;
+      persist("");
+      const submittedDraft = Object.freeze({ ...draft });
+      const result = await publishWithConflict({
+        kind: "Custom person",
+        draft: submittedDraft,
+        baseRevision: submittedDraft.shared_base_revision,
+        currentRecord: () => sharedDescriptions.getPerson(person.id),
+        save: expectedRevision => sharedDescriptions.savePerson(person.id, submittedDraft, { expectedRevision }),
+        format: formatPersonForConflict,
+      });
+      const submittedDraftIsCurrent = state.custom_people[person.id] === draft;
+      if ((result.outcome === "published" || result.outcome === "shared") && submittedDraftIsCurrent) delete state.custom_people[person.id];
+      persist("");
+      const message = result.outcome !== "kept" && !submittedDraftIsCurrent
+        ? "Published the submitted custom profile; a newer device draft was kept"
+        : result.outcome === "published"
+        ? "Custom profile saved for everyone; personal notes remain on this device"
+        : result.outcome === "shared" ? "Using the shared profile; personal notes remain on this device" : "Profile draft kept on this device; shared profile unchanged";
+      profileStatus.textContent = message;
+      profileStatus.dataset.status = result.outcome === "kept" ? "error" : "shared";
+      if (profileSaveStatus) {
+        profileSaveStatus.textContent = message;
+        profileSaveStatus.dataset.state = result.outcome === "kept" ? "error" : "saved";
+      }
+      profileLastStatus = { personId: person.id, message, state: result.outcome === "kept" ? "error" : "saved" };
+      announce(message);
+    } catch (error) {
+      const message = `${error?.message || "Publishing failed"} The custom profile draft and personal notes remain saved on this device.`;
+      profileStatus.textContent = message;
+      profileStatus.dataset.status = "error";
+      if (profileSaveStatus) {
+        profileSaveStatus.textContent = message;
+        profileSaveStatus.dataset.state = "error";
+      }
+      profileLastStatus = { personId: person.id, message, state: "error" };
+      announce(message);
+    } finally {
+      setProfileWriteBusy(false);
+      saveProfile.removeAttribute("aria-busy");
+      saveProfile.textContent = "Save details";
+    }
   }
 
   function addCustomPersonRecord() {
+    if (profileSaveInProgress) return;
     const timestamp = now();
     const person = {
       id: makeId("person"),
       display_name: availableCustomName(),
+      summary: "",
       profile_url: "",
-      personal_notes: "",
+      shared_base_revision: 0,
+      shared_details_consented: false,
+      shared_publish_attempted: false,
       created_at: timestamp,
       updated_at: timestamp
     };
     state.custom_people[person.id] = person;
     selectedProfileId = person.id;
-    persist("Created a device-local person entry");
+    profileLastStatus = null;
+    persist("Created a custom person draft on this device");
     profileName.focus();
     profileName.select();
   }
 
-  function deleteCustomPersonRecord() {
-    const person = state.custom_people[selectedProfileId];
+  async function deleteCustomPersonRecord() {
+    if (profileSaveInProgress) {
+      announce("Wait for the current profile change to finish before deleting a person");
+      return;
+    }
+    const person = personById(selectedProfileId);
+    if (!person?.custom) return;
+    const local = state.custom_people[person.id];
+    const shared = sharedDescriptions?.getPerson?.(person.id);
     if (!person) return;
     const tagCount = tagCountsByPerson().get(person.id) || 0;
-    if (!confirm(`Delete ${person.display_name} and ${tagCount} linked ${tagCount === 1 ? "tag" : "tags"}? This cannot be undone.`)) return;
-    Object.values(state.media).forEach(entry => {
-      entry.tags = entry.tags.filter(tag => tag.person_id !== person.id);
-    });
-    delete state.custom_people[person.id];
-    selectedProfileId = seededPeople[0]?.id || null;
-    persist(`Deleted ${person.display_name}`);
+    if (tagCount) {
+      announce(`Remove the ${tagCount} linked ${tagCount === 1 ? "tag" : "tags"} before deleting ${person.display_name}.`);
+      return;
+    }
+    if (!confirm(`Delete the custom profile for ${person.display_name} for everyone? Personal notes on this device will also be removed.`)) return;
+    if (!shared && local?.shared_base_revision === 0 && local.shared_publish_attempted === false) {
+      delete state.custom_people[person.id];
+      delete state.person_notes[person.id];
+      selectedProfileId = seededPeople[0]?.id || null;
+      persist(`Deleted the unpublished profile for ${person.display_name}`);
+      return;
+    }
+    const draft = local || { ...person, shared_base_revision: shared?.revision || person.revision || null };
+    draft.deleted = true;
+    draft.updated_at = now();
+    state.custom_people[person.id] = draft;
+    persist("");
+    setProfileWriteBusy(true);
+    deleteCustomPerson.textContent = "Deleting...";
+    deleteCustomPerson.setAttribute("aria-busy", "true");
+    const submittedDraft = Object.freeze({ ...draft });
+    try {
+      if (!sharedDescriptions?.enabled) throw new Error("Shared service is not configured.");
+      if (!await requestEditorAuthentication()) throw new Error("Publishing was cancelled.");
+      const result = await publishWithConflict({
+        kind: "Custom person",
+        draft: submittedDraft,
+        baseRevision: submittedDraft.shared_base_revision,
+        currentRecord: () => sharedDescriptions.getPerson(person.id),
+        save: expectedRevision => sharedDescriptions.deletePerson(person.id, { expectedRevision }),
+        format: formatPersonForConflict,
+      });
+      const submittedDraftIsCurrent = state.custom_people[person.id] === draft && draft.deleted;
+      if ((result.outcome === "published" || result.outcome === "shared") && submittedDraftIsCurrent) delete state.custom_people[person.id];
+      if (result.outcome === "published" && submittedDraftIsCurrent) delete state.person_notes[person.id];
+      if (submittedDraftIsCurrent && result.outcome !== "kept") selectedProfileId = seededPeople[0]?.id || null;
+      persist("");
+      const message = result.outcome !== "kept" && !submittedDraftIsCurrent
+        ? `Published the submitted deletion for ${person.display_name}; a newer device draft was kept`
+        : result.outcome === "published" ? `Deleted ${person.display_name} for everyone` : result.outcome === "shared" ? "Used the current shared profile" : "Deletion kept on this device; shared profile unchanged";
+      announce(message);
+    } catch (error) {
+      announce(`${error?.message || "Publishing failed"} The deletion remains saved on this device.`);
+    } finally {
+      setProfileWriteBusy(false);
+      deleteCustomPerson.removeAttribute("aria-busy");
+      deleteCustomPerson.textContent = "Delete custom person";
+    }
   }
 
   function sharedDescriptionExportSnapshot() {
     const snapshot = sharedDescriptions?.exportSnapshot?.() || {
-      schema: SHARED_DESCRIPTION_SCHEMA,
-      schema_version: SHARED_DESCRIPTION_SCHEMA_VERSION,
+      schema: SHARED_ANNOTATION_SCHEMA,
+      schema_version: SHARED_ANNOTATION_SCHEMA_VERSION,
       site_id: SITE_ID,
       service_status: "disabled",
       descriptions: {},
+      custom_people: {},
+      tags: {},
+      drawings: {},
     };
     return {
-      schema: SHARED_DESCRIPTION_SCHEMA,
-      schema_version: SHARED_DESCRIPTION_SCHEMA_VERSION,
+      ...snapshot,
+      schema: SHARED_ANNOTATION_SCHEMA,
+      schema_version: SHARED_ANNOTATION_SCHEMA_VERSION,
       site_id: SITE_ID,
       captured_at: now(),
       read_only: true,
       import_behavior: "ignored_by_annotation_import_and_never_republished",
       service_status: cleanText(snapshot.service_status, 40) || "unknown",
-      descriptions: snapshot.descriptions && typeof snapshot.descriptions === "object" ? snapshot.descriptions : {},
     };
   }
 
-  function importedSharedDescriptionCount(raw) {
-    const snapshot = raw?.shared_descriptions_read_only;
-    if (!snapshot || snapshot.schema !== SHARED_DESCRIPTION_SCHEMA || Number(snapshot.schema_version) !== SHARED_DESCRIPTION_SCHEMA_VERSION) return 0;
-    if (snapshot.site_id !== SITE_ID || snapshot.read_only !== true || !snapshot.descriptions || typeof snapshot.descriptions !== "object") return 0;
-    return Object.values(snapshot.descriptions).filter(record => cleanText(record?.description)).length;
+  function importedSharedAnnotationCount(raw) {
+    const snapshot = raw?.shared_annotations_read_only;
+    if (snapshot?.schema === SHARED_ANNOTATION_SCHEMA && Number(snapshot.schema_version) === SHARED_ANNOTATION_SCHEMA_VERSION && snapshot.site_id === SITE_ID && snapshot.read_only === true) {
+      return ["descriptions", "custom_people", "tags", "drawings"].reduce((sum, key) => sum + Object.values(snapshot[key] || {}).filter(record => !record?.deleted).length, 0);
+    }
+    const legacy = raw?.shared_descriptions_read_only;
+    if (legacy?.site_id !== SITE_ID || legacy?.read_only !== true) return 0;
+    return Object.values(legacy.descriptions || {}).filter(record => cleanText(record?.description)).length;
   }
 
   async function exportData() {
@@ -9755,8 +10652,8 @@ Teams earn points by successful completion of design reviews, designing and asse
     const exported = JSON.parse(JSON.stringify(state));
     exported.exported_at = now();
     exported.source_url = SOURCE_URL;
-    exported.shared_descriptions_read_only = sharedDescriptionExportSnapshot();
-    const sharedCount = Object.values(exported.shared_descriptions_read_only.descriptions).filter(record => !record?.deleted).length;
+    exported.shared_annotations_read_only = sharedDescriptionExportSnapshot();
+    const sharedCount = ["descriptions", "custom_people", "tags", "drawings"].reduce((sum, key) => sum + Object.values(exported.shared_annotations_read_only[key] || {}).filter(record => !record?.deleted).length, 0);
     const blob = new Blob([`${JSON.stringify(exported, null, 2)}\n`], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -9766,7 +10663,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    announce(`Exported local annotations and ${sharedCount} shared ${sharedCount === 1 ? "description" : "descriptions"} as a read-only JSON snapshot`);
+    announce(`Exported local drafts plus ${sharedCount} shared records as a read-only snapshot`);
   }
 
   function sameTag(first, second) {
@@ -9788,29 +10685,42 @@ Teams earn points by successful completion of design reviews, designing and asse
         conflicts += 1;
       } else if (sameName) {
         personMap.set(person.id, sameName.id);
-        if (!sameName.personal_notes && person.personal_notes) sameName.personal_notes = person.personal_notes;
-        if (!sameName.profile_url && person.profile_url) sameName.profile_url = person.profile_url;
+        const mergedPerson = {
+          ...sameName,
+          personal_notes: sameName.personal_notes || person.personal_notes,
+          profile_url: sameName.profile_url || person.profile_url,
+        };
+        if (mergedPerson.personal_notes !== sameName.personal_notes || mergedPerson.profile_url !== sameName.profile_url) {
+          state.custom_people[sameName.id] = mergedPerson;
+        }
       } else {
         state.custom_people[person.id] = person;
         personMap.set(person.id, person.id);
       }
     });
     Object.entries(imported.person_notes).forEach(([personId, note]) => {
-      const current = state.person_notes[personId];
-      if (!current || (!current.notes && note.notes) || String(note.updated_at) > String(current.updated_at)) state.person_notes[personId] = note;
+      const mappedPersonId = personMap.get(personId) || personId;
+      const current = state.person_notes[mappedPersonId];
+      if (!current || (!current.notes && note.notes) || String(note.updated_at) > String(current.updated_at)) state.person_notes[mappedPersonId] = note;
     });
     Object.values(imported.media).forEach(importedEntry => {
       const key = mediaKey(importedEntry.identity);
-      const target = state.media[key] || (state.media[key] = { identity: importedEntry.identity, tags: [], description: "", description_updated_at: "", description_base_revision: null });
+      const existing = state.media[key];
+      const target = existing
+        ? { ...existing, tags: [...existing.tags] }
+        : { identity: importedEntry.identity, tags: [], description: "", description_updated_at: "", description_base_revision: null, drawing: null };
+      let changed = !existing;
       if (importedEntry.description_updated_at && (!target.description_updated_at || String(importedEntry.description_updated_at) > String(target.description_updated_at))) {
         target.description = importedEntry.description;
         target.description_updated_at = importedEntry.description_updated_at;
         target.description_base_revision = importedEntry.description_base_revision;
+        changed = true;
         updatedDescriptions += 1;
       } else if (importedEntry.description && !target.description) {
         target.description = importedEntry.description;
         target.description_updated_at = importedEntry.description_updated_at || now();
         target.description_base_revision = importedEntry.description_base_revision;
+        changed = true;
         updatedDescriptions += 1;
       }
       importedEntry.tags.forEach(importedTag => {
@@ -9823,8 +10733,14 @@ Teams earn points by successful completion of design reviews, designing and asse
           conflicts += 1;
         }
         target.tags.push(mapped);
+        changed = true;
         addedTags += 1;
       });
+      if (importedEntry.drawing && (!target.drawing || String(importedEntry.drawing.updated_at) > String(target.drawing.updated_at))) {
+        target.drawing = importedEntry.drawing;
+        changed = true;
+      }
+      if (changed) state.media[key] = target;
     });
     return { addedTags, conflicts, updatedDescriptions };
   }
@@ -9835,18 +10751,18 @@ Teams earn points by successful completion of design reviews, designing and asse
     if (!file) return;
     try {
       const raw = JSON.parse(await file.text());
-      const ignoredSharedCount = importedSharedDescriptionCount(raw);
+      const ignoredSharedCount = importedSharedAnnotationCount(raw);
       const imported = normalizeState(raw);
       const importedTagCount = Object.values(imported.media).reduce((sum, entry) => sum + entry.tags.length, 0);
       const importedDescriptionCount = Object.values(imported.media).filter(entry => cleanText(entry.description)).length;
       const sharedNotice = ignoredSharedCount
-        ? ` The file's ${ignoredSharedCount} read-only shared ${ignoredSharedCount === 1 ? "description" : "descriptions"} will be ignored and never republished.`
+        ? ` The file's ${ignoredSharedCount} read-only shared records will be ignored and never republished.`
         : "";
       const question = importMode === "replace"
         ? `Replace all current local annotations with ${importedTagCount} person tags and ${importedDescriptionCount} image descriptions from ${file.name}?${sharedNotice}`
         : `Merge ${importedTagCount} person tags and ${importedDescriptionCount} image descriptions from ${file.name} into the current annotations?${sharedNotice}`;
       if (!confirm(question)) return;
-      const ignoredSuffix = ignoredSharedCount ? `; ignored ${ignoredSharedCount} read-only shared descriptions` : "";
+      const ignoredSuffix = ignoredSharedCount ? `; ignored ${ignoredSharedCount} read-only shared records` : "";
       if (importMode === "replace") {
         state = imported;
         persist(`Replaced local data with ${importedTagCount} tags and ${importedDescriptionCount} descriptions${ignoredSuffix}`);
@@ -9882,7 +10798,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     const localMatches = !query || (item.dataset.annotationSearch || "").includes(query);
     if (!sourceMatches && !localMatches) return false;
     if (!activePersonFilter) return true;
-    return taggable(link) && Boolean(entryForLink(link)?.tags.some(tag => tag.person_id === activePersonFilter));
+    return taggable(link) && tagsForLink(link).some(tag => tag.person_id === activePersonFilter);
   };
   window.annotationPersonFilterActive = () => Boolean(activePersonFilter);
   window.annotationLocalSearchActive = () => {
@@ -9971,55 +10887,107 @@ Teams earn points by successful completion of design reviews, designing and asse
     }
     const entry = entryForLink(currentImage, true);
     if (!entry) return;
-    tagSaveInProgress = true;
-    tagSave.disabled = true;
+    const submittedEditingTagId = editingTagId;
+    const submittedEditingBaseRevision = editingTagBaseRevision;
+    const submittedPendingPoint = { x: pendingPoint?.x ?? .5, y: pendingPoint?.y ?? .5 };
+    const submittedSourceTag = submittedEditingTagId ? findTag(submittedEditingTagId) : null;
+    if (submittedEditingTagId && !submittedSourceTag) {
+      announce("That tag is no longer available to edit");
+      return;
+    }
+    setTagWriteBusy(true);
     tagSave.setAttribute("aria-busy", "true");
     tagSave.textContent = "Saving...";
-    tagSaveStatus.textContent = `Saving ${person.display_name} on this device...`;
+    tagSaveStatus.textContent = `Saving ${person.display_name} as a device draft...`;
     tagSaveStatus.dataset.state = "saving";
-    await nextPaint();
-    await new Promise(resolve => setTimeout(resolve, 120));
     const timestamp = now();
-    let savedTagId = editingTagId;
-    if (editingTagId) {
-      const tag = entry.tags.find(candidate => candidate.id === editingTagId);
+    let savedTagId = submittedEditingTagId;
+    let tag;
+    if (submittedEditingTagId) {
+      tag = localTagDraft(submittedSourceTag, entry);
       if (!tag) {
-        tagSaveInProgress = false;
-        tagSave.disabled = false;
+        setTagWriteBusy(false);
         tagSave.removeAttribute("aria-busy");
         tagSave.textContent = "Save tag";
         return;
       }
       tag.person_id = person.id;
       tag.display_name = person.display_name;
+      tag.deleted = false;
+      tag.shared_base_revision = submittedEditingBaseRevision;
       tag.updated_at = timestamp;
     } else {
-      const tag = {
+      tag = {
         id: makeId("tag"),
         person_id: person.id,
         display_name: person.display_name,
-        x: clamp(pendingPoint?.x ?? .5),
-        y: clamp(pendingPoint?.y ?? .5),
+        x: clamp(submittedPendingPoint.x),
+        y: clamp(submittedPendingPoint.y),
         created_at: timestamp,
-        updated_at: timestamp
+        updated_at: timestamp,
+        deleted: false,
+        shared_base_revision: 0,
       };
       entry.tags.push(tag);
       savedTagId = tag.id;
     }
+    const savedMediaId = mediaKey(entry.identity);
+    const savedImageIsCurrent = () => {
+      const identity = identityFor(currentImage);
+      return Boolean(identity && mediaKey(identity) === savedMediaId);
+    };
+    const submittedTag = Object.freeze({ ...tag, media_id: savedMediaId });
     const saved = persist("");
-    tagSaveStatus.textContent = saved ? `Saved ${person.display_name} on this device` : `Not saved to storage; ${person.display_name} is held in memory only`;
-    tagSaveStatus.dataset.state = saved ? "saved" : "error";
-    tagSaveInProgress = false;
-    tagSave.disabled = false;
-    tagSave.removeAttribute("aria-busy");
-    tagSave.textContent = "Save tag";
-    if (saved) {
-      announce(`Saved the tag for ${person.display_name} on this device`);
-      showTagList();
-    } else {
-      editingTagId = savedTagId;
-      tagDelete.hidden = false;
-      renderMarkers();
+    let message = saved ? `Tag draft saved here; publishing ${person.display_name} for everyone...` : `Tag held in memory; publishing while local storage is unavailable...`;
+    let messageState = "saving";
+    tagSaveStatus.textContent = message;
+    tagSaveStatus.dataset.state = messageState;
+    tagSave.textContent = "Publishing...";
+    await nextPaint();
+    try {
+      if (!sharedDescriptions?.enabled) throw new Error("Shared service is not configured.");
+      if (!await requestEditorAuthentication()) throw new Error("Publishing was cancelled.");
+      await publishPendingCustomPerson(person.id);
+      const result = await publishWithConflict({
+        kind: "Person tag",
+        draft: submittedTag,
+        baseRevision: submittedTag.shared_base_revision,
+        currentRecord: () => sharedDescriptions.getTag(savedTagId),
+        save: expectedRevision => sharedDescriptions.saveTag(savedTagId, submittedTag, { expectedRevision }),
+        format: formatTagForConflict,
+      });
+      const submittedDraftIsCurrent = state.media[savedMediaId] === entry && entry.tags.find(candidate => candidate.id === savedTagId) === tag;
+      if ((result.outcome === "published" || result.outcome === "shared") && submittedDraftIsCurrent) {
+        entry.tags = entry.tags.filter(candidate => candidate.id !== savedTagId);
+      }
+      persist("");
+      message = result.outcome !== "kept" && !submittedDraftIsCurrent
+        ? `Published the submitted tag for ${person.display_name}; a newer device draft was kept`
+        : result.outcome === "published"
+        ? `Saved the tag for ${person.display_name} for everyone`
+        : result.outcome === "shared" ? "Used the current shared tag" : "Tag draft kept on this device; shared tag unchanged";
+      messageState = result.outcome === "kept" ? "error" : "saved";
+    } catch (error) {
+      message = `${error?.message || "Publishing failed"} The tag draft remains saved on this device.`;
+      messageState = "error";
+    } finally {
+      if (savedImageIsCurrent()) {
+        tagSaveStatus.textContent = message;
+        tagSaveStatus.dataset.state = messageState;
+      } else {
+        tagSaveStatus.textContent = sharedServiceReady() ? "Ready to save for everyone" : (sharedDescriptions?.enabled ? "Shared service offline; changes stay on this device" : "Ready / this device only");
+        tagSaveStatus.dataset.state = "ready";
+      }
+      setTagWriteBusy(false);
+      tagSave.removeAttribute("aria-busy");
+      tagSave.textContent = "Save tag";
+      announce(message);
+      if (messageState === "saved" && savedImageIsCurrent()) showTagList();
+      else if (savedImageIsCurrent()) {
+        editingTagId = savedTagId;
+        tagDelete.hidden = false;
+        renderMarkers();
+      }
     }
   });
 
@@ -10087,31 +11055,40 @@ Teams earn points by successful completion of design reviews, designing and asse
     const entry = entryForLink(currentImage, true);
     if (!entry || !savedIdentity) return;
     const savedMediaKey = mediaKey(savedIdentity);
+    const submittedDescription = cleanText(imageDescription.value);
+    const submittedBaseRevision = entry.description_base_revision;
+    const hadUnbasedDraft = Boolean(entry.description_updated_at) && submittedBaseRevision === null;
     descriptionSaveInProgress = true;
+    imageDescription.disabled = true;
     descriptionSave.disabled = true;
     descriptionSave.setAttribute("aria-busy", "true");
     descriptionSave.textContent = "Saving...";
     descriptionSaveStatus.textContent = "Saving description on this device...";
     descriptionSaveStatus.dataset.state = "saving";
-    await nextPaint();
-    await new Promise(resolve => setTimeout(resolve, 120));
-    const hadUnbasedDraft = Boolean(entry.description_updated_at) && entry.description_base_revision === null;
-    entry.description = cleanText(imageDescription.value);
-    entry.description_updated_at = now();
+    const submittedDraftTimestamp = now();
+    entry.description = submittedDescription;
+    entry.description_updated_at = submittedDraftTimestamp;
     const saved = persist("");
     let finalMessage = saved ? "Description saved on this device" : "Description is held in memory only; storage save failed";
     let finalState = saved ? "saved" : "error";
+    await nextPaint();
+    await new Promise(resolve => setTimeout(resolve, 120));
 
     if (sharedDescriptions?.enabled) {
       descriptionSave.textContent = "Publishing...";
       descriptionSaveStatus.textContent = saved ? "Saved here; publishing for everyone..." : "Publishing while local storage is unavailable...";
       const acceptPublished = (published, message) => {
-        entry.description = "";
-        entry.description_updated_at = "";
-        entry.description_base_revision = null;
+        const submittedDraftIsCurrent = state.media[savedMediaKey] === entry
+          && entry.description === submittedDescription
+          && entry.description_updated_at === submittedDraftTimestamp
+          && entry.description_base_revision === submittedBaseRevision;
+        if (submittedDraftIsCurrent) {
+          entry.description = "";
+          entry.description_updated_at = "";
+          entry.description_base_revision = null;
+        }
         persist("");
-        if (identityFor(currentImage) && mediaKey(identityFor(currentImage)) === savedMediaKey) imageDescription.value = published?.description || "";
-        finalMessage = message;
+        finalMessage = submittedDraftIsCurrent ? message : "Published the submitted description; a newer device draft was kept";
         finalState = "saved";
       };
       try {
@@ -10126,28 +11103,28 @@ Teams earn points by successful completion of design reviews, designing and asse
             );
           }
           const currentShared = sharedDescriptions.get(savedMediaKey);
-          const action = await requestDescriptionConflict(entry.description, currentShared?.description || "");
+          const action = await requestDescriptionConflict(submittedDescription, currentShared?.description || "");
           if (action === "shared") {
             acceptPublished(currentShared, currentShared && !currentShared.deleted ? "Device draft discarded; using the shared description" : "Device draft discarded; the shared description is empty");
           } else if (action === "replace") {
-            const published = await sharedDescriptions.save(savedMediaKey, entry.description, { expectedRevision: currentShared?.revision || 0 });
+            const published = await sharedDescriptions.save(savedMediaKey, submittedDescription, { expectedRevision: currentShared?.revision || 0 });
             acceptPublished(published, published ? "Shared description deliberately replaced with your draft" : "Shared description deliberately removed");
           } else {
             finalMessage = "Your device draft was kept. Nothing shared was changed.";
             finalState = "error";
           }
         } else {
-          const published = await sharedDescriptions.save(savedMediaKey, entry.description, { expectedRevision: entry.description_base_revision });
+          const published = await sharedDescriptions.save(savedMediaKey, submittedDescription, { expectedRevision: submittedBaseRevision });
           acceptPublished(published, published ? "Description saved for everyone" : "Shared description removed for everyone");
         }
       } catch (error) {
         if (error?.code === "revision_conflict") {
-          const action = await requestDescriptionConflict(entry.description, error.current?.description || "");
+          const action = await requestDescriptionConflict(submittedDescription, error.current?.description || "");
           if (action === "shared") {
             acceptPublished(error.current, error.current && !error.current.deleted ? "Device draft discarded; using the newer shared description" : "Device draft discarded; the shared description was removed");
           } else if (action === "replace") {
             try {
-              const published = await sharedDescriptions.save(savedMediaKey, entry.description, { expectedRevision: error.current?.revision || 0 });
+              const published = await sharedDescriptions.save(savedMediaKey, submittedDescription, { expectedRevision: error.current?.revision || 0 });
               acceptPublished(published, published ? "Newer shared description deliberately replaced with your draft" : "Shared description deliberately removed");
             } catch (replacementError) {
               finalMessage = replacementError?.code === "revision_conflict"
@@ -10168,9 +11145,26 @@ Teams earn points by successful completion of design reviews, designing and asse
       }
     }
 
-    descriptionSaveStatus.textContent = finalMessage;
-    descriptionSaveStatus.dataset.state = finalState;
     descriptionSaveInProgress = false;
+    const currentIdentity = identityFor(currentImage);
+    const stillViewingSubmittedImage = currentIdentity && mediaKey(currentIdentity) === savedMediaKey;
+    if (stillViewingSubmittedImage) {
+      descriptionSaveStatus.textContent = finalMessage;
+      descriptionSaveStatus.dataset.state = finalState;
+    } else {
+      imageDescription.value = currentDescription();
+      const ready = sharedDescriptions?.enabled && sharedDescriptions.status === "ready";
+      descriptionSaveStatus.textContent = ready
+        ? (sharedDescriptions.authenticated ? "Ready to save for everyone" : "Ready; the separate editor code is required to publish")
+        : (sharedDescriptions?.enabled ? "Shared service offline; changes stay on this device" : "Ready / this device only");
+      descriptionSaveStatus.dataset.state = "ready";
+    }
+    const visibleRecord = descriptionForLink(currentImage);
+    imageDescription.value = visibleRecord.description;
+    if (descriptionScopeBadge) descriptionScopeBadge.textContent = visibleRecord.scope === "local"
+      ? "Device draft"
+      : (visibleRecord.scope === "shared" ? "Shared" : (sharedDescriptions?.status === "ready" ? "Shared / empty" : "This device only"));
+    imageDescription.disabled = false;
     descriptionSave.disabled = false;
     descriptionSave.removeAttribute("aria-busy");
     descriptionSave.textContent = "Save description";
@@ -10179,27 +11173,96 @@ Teams earn points by successful completion of design reviews, designing and asse
 
   penToggle.addEventListener("click", () => setPenMode(!penMode));
   penColorButtons.forEach(button => button.addEventListener("click", () => {
+    if (penSaveInProgress) return;
     penColor = button.dataset.penColor;
     penColorButtons.forEach(candidate => candidate.setAttribute("aria-pressed", String(candidate === button)));
   }));
   penSize.addEventListener("input", () => {
+    if (penSaveInProgress) return;
     penThickness = Number(penSize.value);
     penSizeOutput.textContent = `${penThickness} px`;
   });
   penUndo.addEventListener("click", () => {
+    if (penSaveInProgress) return;
     penStrokes.pop();
+    persistPenDraft("Undo saved as a device draft; choose Save drawing to publish");
     renderPenCanvas();
-    announce("Undid the last temporary pen stroke");
+    announce("Undid the last stroke on this device; choose Save drawing to publish");
   });
   penClear.addEventListener("click", () => {
+    if (penSaveInProgress) return;
     penStrokes = [];
     activePenStroke = null;
+    persistPenDraft("Cleared on this device; choose Save drawing to clear it for everyone");
     renderPenCanvas();
-    announce("Cleared the temporary pen drawing");
+    announce("Cleared the drawing on this device; choose Save drawing to publish");
+  });
+  penSave.addEventListener("click", async () => {
+    if (penSaveInProgress || !identityFor(currentImage)) return;
+    persistPenDraft("Drawing draft saved on this device");
+    const identity = identityFor(currentImage);
+    const key = mediaKey(identity);
+    const entry = entryForLink(currentImage, true);
+    const draft = entry.drawing;
+    const submittedDraft = Object.freeze({ ...draft, strokes: cloneStrokes(draft.strokes) });
+    const stillViewingSubmittedImage = () => {
+      const currentIdentity = identityFor(currentImage);
+      return Boolean(currentIdentity && mediaKey(currentIdentity) === key);
+    };
+    penSaveInProgress = true;
+    penSave.disabled = true;
+    penSave.setAttribute("aria-busy", "true");
+    penSave.textContent = "Saving...";
+    penSaveStatus.textContent = "Drawing saved here; publishing for everyone...";
+    penSaveStatus.dataset.state = "saving";
+    updatePenButtons();
+    try {
+      if (!sharedDescriptions?.enabled) throw new Error("Shared service is not configured.");
+      if (!await requestEditorAuthentication()) throw new Error("Publishing was cancelled.");
+      const result = await publishWithConflict({
+        kind: "Drawing",
+        draft: submittedDraft,
+        baseRevision: submittedDraft.shared_base_revision,
+        currentRecord: () => sharedDescriptions.getDrawing(key),
+        save: expectedRevision => sharedDescriptions.saveDrawing(key, submittedDraft.strokes, { expectedRevision }),
+        format: formatDrawingForConflict,
+      });
+      const submittedDraftIsCurrent = state.media[key] === entry && entry.drawing === draft;
+      if ((result.outcome === "published" || result.outcome === "shared") && submittedDraftIsCurrent) entry.drawing = null;
+      persist("");
+      if (stillViewingSubmittedImage()) loadPenDrawing(true);
+      const message = result.outcome !== "kept" && !submittedDraftIsCurrent
+        ? "Published the submitted drawing; a newer device draft was kept"
+        : result.outcome === "published"
+        ? (submittedDraft.strokes.length ? "Drawing saved for everyone" : "Drawing cleared for everyone")
+        : result.outcome === "shared" ? "Using the current shared drawing" : "Drawing draft kept on this device; shared drawing unchanged";
+      if (stillViewingSubmittedImage()) {
+        penSaveStatus.textContent = message;
+        penSaveStatus.dataset.state = result.outcome === "kept" ? "error" : "saved";
+        if (penScopeBadge) penScopeBadge.textContent = result.outcome === "kept" || !submittedDraftIsCurrent ? "Device draft" : "Shared";
+      }
+      announce(message);
+    } catch (error) {
+      const message = `${error?.message || "Publishing failed"} The drawing draft remains saved on this device.`;
+      if (stillViewingSubmittedImage()) {
+        loadPenDrawing(true);
+        penSaveStatus.textContent = message;
+        penSaveStatus.dataset.state = "error";
+        if (penScopeBadge) penScopeBadge.textContent = "Device draft";
+      }
+      announce(message);
+    } finally {
+      penSaveInProgress = false;
+      penSave.removeAttribute("aria-busy");
+      penSave.textContent = "Save drawing";
+      updatePenButtons();
+      if (!stillViewingSubmittedImage() && identityFor(currentImage)) loadPenDrawing(true);
+      renderPenCanvas();
+    }
   });
 
   penCanvas.addEventListener("pointerdown", event => {
-    if (!penMode || activePenPointer !== null) return;
+    if (!penMode || penSaveInProgress || activePenPointer !== null) return;
     const point = pointFromClient(event.clientX, event.clientY);
     if (!point) {
       announce("Start the pen inside the displayed image");
@@ -10211,7 +11274,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     const metrics = imageMetrics();
     activePenStroke = {
       color: penColor,
-      width: penThickness / Math.max(1, Math.min(metrics.width, metrics.height)),
+      width: Math.min(.1, Math.max(.0001, penThickness / Math.max(1, Math.min(metrics.width, metrics.height)))),
       points: [point]
     };
     penStrokes.push(activePenStroke);
@@ -10228,7 +11291,8 @@ Teams earn points by successful completion of design reviews, designing and asse
       return;
     }
     const previous = activePenStroke.points.at(-1);
-    if (Math.hypot(point.x - previous.x, point.y - previous.y) >= .0005) activePenStroke.points.push(point);
+    const totalPoints = penStrokes.reduce((sum, stroke) => sum + stroke.points.length, 0);
+    if (activePenStroke.points.length < 2000 && totalPoints < 20_000 && Math.hypot(point.x - previous.x, point.y - previous.y) >= .0005) activePenStroke.points.push(point);
     renderPenCanvas();
   });
   const endPenStroke = event => {
@@ -10237,6 +11301,7 @@ Teams earn points by successful completion of design reviews, designing and asse
     event.stopPropagation();
     activePenPointer = null;
     activePenStroke = null;
+    persistPenDraft("Drawing draft saved on this device; choose Save drawing to publish");
     renderPenCanvas();
   };
   penCanvas.addEventListener("pointerup", endPenStroke);
