@@ -12,7 +12,9 @@
     "schema": "fsaherc-person-annotations",
     "schema_version": 1,
     "site_id": "fsaherc.ucm-2026-herc-rover-gallery",
-    "storage": "Browser localStorage; no person tags, image descriptions, or personal notes are uploaded by this static site",
+    "local_storage": "Person tags, image-description drafts, custom people, and personal notes remain in browser localStorage",
+    "shared_descriptions": "Cloudflare Worker API with separate-editor-code writes and public reads",
+    "shared_description_api_url": "https://fsaherc-ucm-gallery-api.omerbahadireksi.workers.dev",
     "people_directory": "data/people.json"
   },
   "access_gate": {
@@ -39,5 +41,5 @@
       "videos": 0
     }
   },
-  "generated_at": "2026-08-21T19:10:36Z"
+  "generated_at": "2026-08-21T20:34:15Z"
 }
